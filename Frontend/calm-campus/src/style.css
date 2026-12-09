@@ -4136,9 +4136,10857 @@ input {
   }
 }
 
+/* Emotion-specific activity pages */
+
+.emotion-activity-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+  padding: 35px 0 70px;
+}
+
+.emotion-back-btn {
+  border: none;
+  background: transparent;
+  color: #267f70;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.emotion-page-heading {
+  text-align: center;
+  margin: 25px auto 35px;
+}
+
+.emotion-page-emoji {
+  font-size: 48px;
+}
+
+.emotion-page-heading h1 {
+  margin: 12px 0;
+  color: #174d48;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.emotion-page-heading p {
+  color: #65827a;
+  font-size: 16px;
+}
+
+.emotion-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.emotion-activity-card {
+  background: #ffffff;
+  border: 1.5px solid #a8d9cb;
+  border-radius: 20px;
+  padding: 28px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.emotion-activity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(25, 113, 92, 0.12);
+}
+
+.emotion-activity-card h2 {
+  color: #195e53;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.emotion-activity-card p {
+  color: #6b817a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.emotion-activity-card span {
+  display: inline-block;
+  margin-top: 12px;
+  color: #218a75;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .emotion-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.emotion-activity-container {
+  flex: 1;
+  min-width: 0;
+}
+@keyframes calmFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emotion-activity-card {
+  animation: calmFadeIn 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emotion-activity-card {
+    animation: none;
+  }
+}
+/* Emotion activity layout improvements */
+
+.checkin-page:has(.emotion-activity-container) {
+  display: block;
+  min-height: calc(100vh - 80px);
+}
+
+.emotion-activity-container {
+  width: min(100% - 40px, 1050px);
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 20px 0 65px;
+}
+
+.emotion-back-btn {
+  display: block;
+  margin: 0 0 20px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.emotion-page-heading {
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.emotion-page-emoji {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.emotion-page-heading h1 {
+  margin: 0 0 10px;
+}
+
+.emotion-page-heading p {
+  margin: 0;
+}
+
+.emotion-activity-grid {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.emotion-activity-card {
+  min-height: 160px;
+}
+/* ========================================
+   EMOTION PAGES — TOP-ALIGNED LAYOUT
+======================================== */
+
+.emotion-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #e7f8f1 0%,
+    #f8fdfa 50%,
+    #e2f7ef 100%
+  );
+}
+
+.emotion-activity-container {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 40px, 1050px);
+  max-width: 1050px;
+
+  margin: 0 auto;
+  padding: 18px 0 60px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+/* Back button at upper-left */
+.emotion-back-btn {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: #267f70;
+  cursor: pointer;
+}
+
+/* Heading near top */
+.emotion-page-heading {
+  width: 100%;
+  margin: 0 0 24px;
+  padding: 0;
+  text-align: center;
+}
+
+.emotion-page-emoji {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+
+.emotion-page-heading h1 {
+  margin: 0 0 8px;
+  color: #174d48;
+}
+
+.emotion-page-heading p {
+  margin: 0;
+  color: #65827a;
+}
+
+/* Activity cards */
+.emotion-activity-grid {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .emotion-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================
+   EMOTION PAGE — FINAL TOP ALIGNMENT
+========================================== */
+
+.emotion-page {
+  position: relative;
+  display: block;
+  min-height: calc(100vh - 80px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.emotion-topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 18px 30px 0;
+}
+
+.emotion-back-btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: #267f70;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.emotion-activity-container {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 40px, 1050px);
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 0 50px;
+  display: block;
+}
+
+.emotion-page-heading {
+  width: 100%;
+  margin: 0 auto 24px;
+  padding: 0;
+  text-align: center;
+}
+
+.emotion-page-heading h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 40px);
+  color: #174d48;
+}
+
+.emotion-page-emoji {
+  display: inline-block;
+  font-size: 32px;
+  margin: 0;
+  line-height: 1;
+}
+
+.emotion-page-heading p {
+  margin: 0;
+  color: #65827a;
+  font-size: 16px;
+}
+
+.emotion-activity-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .emotion-topbar {
+    padding: 12px 18px 0;
+  }
+
+  .emotion-activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .emotion-page-heading h1 {
+    gap: 8px;
+  }
+}
+/* Extra spacing below the emotion heading */
+
+.emotion-page-heading {
+  margin-bottom: 48px;
+}
+
+/* Bottom-right Explore Hobbies button */
+
+.emotion-bottom-actions {
+  width: 100%;
+  max-width: 900px;
+  margin: 32px auto 0;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+.emotion-explore-hobbies-btn {
+  padding: 13px 26px;
+  border: none;
+  border-radius: 12px;
+
+  background: #218b75;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.emotion-explore-hobbies-btn:hover {
+  background: #176f5d;
+  transform: translateY(-2px);
+}
+
+.emotion-explore-hobbies-btn:focus-visible {
+  outline: 3px solid #174d48;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .emotion-page-heading {
+    margin-bottom: 32px;
+  }
+
+  .emotion-bottom-actions {
+    margin-top: 24px;
+  }
+}
+
+/* ==========================================
+   CALMCAMPUS COLLAPSIBLE SIDEBAR
+========================================== */
+
+.cc-app-layout.cc-sidebar-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  background: #f7fcfa;
+}
+
+.cc-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 245px;
+  width: 245px;
+  height: 100vh;
+  height: 100dvh;
+  background: #e6f7f0;
+  border-right: 1px solid #a8d9cb;
+  transition: width 0.25s ease, flex-basis 0.25s ease;
+  z-index: 100;
+}
+
+.cc-sidebar-collapsed {
+  flex-basis: 76px;
+  width: 76px;
+}
+
+.cc-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 90px;
+  padding: 18px 15px;
+}
+
+.cc-sidebar-logo {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cc-sidebar-logo .calmcampus-logo {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+}
+
+.cc-sidebar-toggle,
+.cc-sidebar-mobile-close {
+  border: 0;
+  background: transparent;
+  color: #236f61;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 9px;
+}
+
+.cc-sidebar-toggle:hover {
+  background: #d2efe4;
+}
+
+.cc-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.cc-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #245f55;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+a.cc-sidebar-link:hover {
+  background: #d3efe4;
+}
+
+.cc-sidebar-link.active {
+  background: #c3eadd;
+  color: #116b5b;
+}
+
+.cc-sidebar-coming {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.cc-sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-width: 24px;
+  font-size: 23px;
+}
+
+.cc-sidebar-collapsed .cc-sidebar-header {
+  justify-content: center;
+  padding: 18px 8px;
+}
+
+.cc-sidebar-collapsed .cc-sidebar-link {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.cc-sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 12px 25px;
+  border-top: 1px solid #c7e7db;
+}
+
+.cc-sidebar-exit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  color: #236f61;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.cc-sidebar-exit:hover {
+  background: #d3efe4;
+}
+
+.cc-sidebar-collapsed .cc-sidebar-exit {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+/* Main content beside sidebar */
+
+.cc-sidebar-layout .cc-main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f7fcfa;
+}
+
+.cc-sidebar-layout .cc-main-content > main {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Remove legacy mobile bottom-navbar spacing */
+
+.cc-sidebar-layout {
+  padding-bottom: 0 !important;
+}
+
+/* Mobile navigation */
+
+.cc-mobile-menu-btn,
+.cc-sidebar-mobile-close,
+.cc-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .cc-app-layout.cc-sidebar-layout {
+    display: block;
+    padding: 0 !important;
+  }
+
+  .cc-mobile-menu-btn {
+    display: block;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 90;
+    border: 1px solid #a8d9cb;
+    background: #e6f7f0;
+    color: #176b5b;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 21px;
+    cursor: pointer;
+  }
+
+  .cc-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 8px 0 25px rgba(18, 89, 73, 0.12);
+  }
+
+  .cc-sidebar.cc-sidebar-mobile-open {
+    transform: translateX(0);
+  }
+
+  .cc-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    border: 0;
+    background: rgba(10, 42, 35, 0.35);
+  }
+
+  .cc-sidebar-mobile-close {
+    display: block;
+  }
+
+  .cc-sidebar-toggle {
+    display: none;
+  }
+
+  .cc-sidebar-collapsed,
+  .cc-sidebar-collapsed.cc-sidebar-mobile-open {
+    width: 245px;
+  }
+
+  .cc-sidebar-collapsed .cc-sidebar-header {
+    justify-content: space-between;
+  }
+
+  .cc-sidebar-collapsed .cc-sidebar-link,
+  .cc-sidebar-collapsed .cc-sidebar-exit {
+    justify-content: flex-start;
+  }
+
+  .cc-sidebar-layout .cc-main-content {
+    width: 100%;
+    min-height: 100dvh;
+    padding-top: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-sidebar {
+    transition: none;
+  }
+}
+.cc-sidebar-logo .calmcampus-logo {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+/* Guided Meditation Audio */
+
+.guided-meditation-section {
+  text-align: center;
+  width: 100%;
+}
+
+.meditation-audio-card {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(231, 249, 240, 0.92);
+  border: 1px solid #b8e3d1;
+  box-shadow: 0 8px 24px rgba(40, 120, 90, 0.08);
+  text-align: center;
+}
+
+.meditation-audio-icon {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.meditation-audio-card h3 {
+  color: #276f5d;
+  margin-bottom: 10px;
+}
+
+.meditation-audio-card p {
+  color: #5d7d70;
+  margin-bottom: 20px;
+}
+
+.meditation-audio-player {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* =========================================
+   GUIDED MEDITATION AUDIO
+========================================= */
+
+.cc-meditation-audio-box {
+  margin-top: 22px;
+  padding: 20px;
+  background: #effaf5;
+  border: 1px solid #c5e8da;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.cc-meditation-headphones {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.cc-meditation-audio-box h4 {
+  margin: 0 0 16px;
+  color: #175e53;
+  font-size: 17px;
+}
+
+.cc-meditation-audio-player {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.cc-meditation-audio-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #66847b;
+}
+
+.cc-meditation-completed {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.cc-audio-error {
+  color: #a33b3b;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   BACK BUTTON — TOP LEFT
+========================================= */
+
+.cc-calm-page {
+  position: relative;
+}
+
+.cc-calm-page .cc-calm-container {
+  position: static;
+}
+
+.cc-calm-page .cc-calm-back {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .cc-calm-page .cc-calm-back {
+    top: 16px;
+    left: 70px;
+  }
+}
+/* Simplified Guided Meditation Player */
+
+.cc-calm-card .cc-meditation-content {
+  margin-top: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+}
+
+.cc-meditation-audio-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 54px;
+  margin: 0 auto;
+}
+
+.cc-meditation-audio-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #66847b;
+}
+
+.cc-meditation-completed {
+  margin-top: 20px;
+  text-align: center;
+}
+/* =========================================
+   STRESS RELIEF PAGE SPACING
+========================================= */
+
+/* Space between heading and activity cards */
+.cc-calm-page .cc-calm-heading {
+  margin-bottom: 40px;
+}
+
+/* Space between the two activity cards */
+.cc-calm-page .cc-calm-grid {
+  gap: 24px;
+}
+
+/* Space between activity cards and bottom buttons */
+.cc-calm-page .cc-calm-bottom {
+  margin-top: 35px;
+  padding-bottom: 24px;
+}
+
+/* Responsive spacing for mobile */
+@media (max-width: 768px) {
+  .cc-calm-page .cc-calm-heading {
+    margin-bottom: 25px;
+  }
+
+  .cc-calm-page .cc-calm-grid {
+    gap: 20px;
+  }
+
+  .cc-calm-page .cc-calm-bottom {
+    margin-top: 25px;
+    padding-bottom: 20px;
+  }
+}
+
+/* ==========================================
+   CALMCAMPUS — LONELY PAGE
+========================================== */
+
+.cc-lonely-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 30px 35px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-lonely-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.cc-lonely-back:hover {
+  color: #005c52;
+}
+
+/* Page heading */
+
+.cc-lonely-heading {
+  text-align: center;
+  padding-top: 40px;
+  margin-bottom: 50px;
+}
+
+.cc-lonely-heading h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 750;
+  color: #103e49;
+  margin: 0 0 12px;
+}
+
+.cc-lonely-heading p {
+  color: #608089;
+  font-size: 17px;
+  margin: 0;
+}
+
+/* Three cards in one row */
+
+.cc-lonely-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1350px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* Activity cards */
+
+.cc-lonely-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #c3e5dd;
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: 0 5px 18px rgba(28, 100, 83, 0.07);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.cc-lonely-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 26px rgba(28, 100, 83, 0.13);
+}
+
+/* Activity photographs */
+
+.cc-lonely-image-wrapper {
+  width: 100%;
+  height: clamp(180px, 18vw, 280px);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.cc-lonely-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.cc-lonely-card:hover .cc-lonely-image {
+  transform: scale(1.035);
+}
+
+/* Individual photo positioning */
+
+.cc-lonely-card.connect .cc-lonely-image {
+  object-position: center 43%;
+}
+
+.cc-lonely-card.companion .cc-lonely-image {
+  object-position: center;
+}
+
+.cc-lonely-card.walking .cc-lonely-image {
+  object-position: center 40%;
+}
+
+/* Card content */
+
+.cc-lonely-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 8px 8px;
+}
+
+.cc-lonely-card-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.cc-lonely-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.cc-lonely-card-info h2 {
+  font-size: clamp(18px, 1.5vw, 24px);
+  color: #153e46;
+  margin: 3px 0 7px;
+  font-weight: 700;
+}
+
+.cc-lonely-card-info p {
+  color: #687e86;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Card action buttons */
+
+.cc-lonely-action {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding: 15px 12px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* Talk to Someone — mint green */
+
+.cc-lonely-card.connect .cc-lonely-icon,
+.cc-lonely-card.connect .cc-lonely-action {
+  background: #dcf3eb;
+  color: #00695e;
+}
+
+.cc-lonely-card.connect .cc-lonely-action:hover {
+  background: #bde8db;
+}
+
+/* Calm Companion — lavender */
+
+.cc-lonely-card.companion .cc-lonely-icon,
+.cc-lonely-card.companion .cc-lonely-action {
+  background: #f0e4fa;
+  color: #74539d;
+}
+
+.cc-lonely-card.companion .cc-lonely-action:hover {
+  background: #e4d2f5;
+}
+
+/* Walking — warm peach */
+
+.cc-lonely-card.walking .cc-lonely-icon,
+.cc-lonely-card.walking .cc-lonely-action {
+  background: #fff0d9;
+  color: #92621b;
+}
+
+.cc-lonely-card.walking .cc-lonely-action:hover {
+  background: #ffe3b9;
+}
+
+/* Explore Hobbies — rightmost bottom corner */
+
+.cc-lonely-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.cc-lonely-hobbies {
+  background: #0aa497;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.cc-lonely-hobbies:hover {
+  background: #008b80;
+  transform: translateY(-2px);
+}
+
+.cc-lonely-page button:focus-visible {
+  outline: 3px solid #247c70;
+  outline-offset: 4px;
+}
+
+/* Tablet and smaller laptops */
+
+@media (max-width: 1100px) {
+  .cc-lonely-page {
+    padding: 25px;
+  }
+
+  .cc-lonely-grid {
+    gap: 16px;
+  }
+
+  .cc-lonely-card-info {
+    flex-direction: column;
+  }
+
+  .cc-lonely-heading {
+    margin-bottom: 30px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-lonely-page {
+    min-height: calc(100dvh - 55px);
+    padding: 20px 16px 25px;
+  }
+
+  .cc-lonely-heading {
+    padding-top: 45px;
+    margin-bottom: 30px;
+  }
+
+  .cc-lonely-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 22px;
+  }
+
+  .cc-lonely-image-wrapper {
+    height: 230px;
+  }
+
+  .cc-lonely-card-info {
+    flex-direction: row;
+  }
+
+  .cc-lonely-bottom {
+    padding-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-lonely-card,
+  .cc-lonely-image,
+  .cc-lonely-action,
+  .cc-lonely-hobbies {
+    transition: none;
+  }
+
+  .cc-lonely-card:hover,
+  .cc-lonely-card:hover .cc-lonely-image,
+  .cc-lonely-hobbies:hover {
+    transform: none;
+  }
+}
+/* ==========================================
+   LONELY PAGE — COMPACT LAYOUT
+========================================== */
+
+.cc-lonely-page {
+  min-height: 100dvh;
+  padding: 20px 30px;
+}
+
+/* Reduce unnecessary space above the cards */
+.cc-lonely-heading {
+  padding-top: 25px;
+  margin-bottom: 30px;
+}
+
+/* Keep the cards centered */
+.cc-lonely-grid {
+  max-width: 1200px;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+/* Smaller photographs */
+.cc-lonely-image-wrapper {
+  height: clamp(150px, 24vh, 210px);
+}
+
+/* Make the cards more compact */
+.cc-lonely-card {
+  padding: 10px;
+  border-radius: 22px;
+}
+
+.cc-lonely-card-content {
+  padding: 16px 8px 8px;
+}
+
+.cc-lonely-card-info {
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Slightly smaller icons */
+.cc-lonely-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 23px;
+}
+
+/* Card headings */
+.cc-lonely-card-info h2 {
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.cc-lonely-card-info p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Compact activity buttons */
+.cc-lonely-action {
+  padding: 12px;
+  font-size: 15px;
+}
+
+/* Explore Hobbies at bottom-right */
+.cc-lonely-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cc-lonely-hobbies {
+  padding: 13px 25px;
+}
+
+/* Fix robot photograph cropping */
+.cc-lonely-card.companion .cc-lonely-image {
+  object-position: center 18%;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .cc-lonely-page {
+    min-height: calc(100dvh - 55px);
+    padding: 20px 16px;
+  }
+
+  .cc-lonely-heading {
+    padding-top: 45px;
+  }
+
+  .cc-lonely-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .cc-lonely-image-wrapper {
+    height: 200px;
+  }
+}
+
+/* =====================================
+   CALM CAMPUS — LONELY PAGE
+   Matching the Sad Page Aesthetic
+===================================== */
+
+.cc-lonely-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 32px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-lonely-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-lonely-heading {
+  text-align: center;
+  padding-top: 38px;
+  margin-bottom: 55px;
+}
+
+.cc-lonely-heading h1 {
+  margin: 0 0 14px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+}
+
+.cc-lonely-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Three activity cards */
+
+.cc-lonely-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Individual card */
+
+.cc-lonely-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+/* Card images */
+
+.cc-lonely-image {
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-lonely-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.cc-lonely-card:hover .cc-lonely-image img {
+  transform: scale(1.035);
+}
+
+/* Card content */
+
+.cc-lonely-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 17px 8px 8px;
+}
+
+.cc-lonely-card-body h2 {
+  margin: 0 0 10px;
+  color: #103e49;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cc-lonely-card-body p {
+  flex: 1;
+  margin: 0 0 22px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Activity buttons */
+
+.cc-lonely-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 12px;
+
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+
+  color: #075c55;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-lonely-card-button:hover {
+  background: #dff4e9;
+}
+
+/* Explore Hobbies */
+
+.cc-lonely-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.cc-lonely-explore {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-lonely-explore:hover {
+  background: #078b80;
+}
+
+/* Short laptop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-lonely-heading {
+    padding-top: 20px;
+    margin-bottom: 28px;
+  }
+
+  .cc-lonely-image {
+    height: 135px;
+  }
+
+  .cc-lonely-card-body {
+    padding-top: 12px;
+  }
+
+  .cc-lonely-card-body p {
+    margin-bottom: 14px;
+  }
+
+  .cc-lonely-bottom {
+    padding-top: 16px;
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+  .cc-lonely-grid {
+    gap: 18px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-lonely-page {
+    padding: 18px 16px;
+  }
+
+  .cc-lonely-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-lonely-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-lonely-heading p {
+    font-size: 14px;
+  }
+
+  .cc-lonely-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 18px;
+  }
+
+  .cc-lonely-image {
+    height: 180px;
+  }
+
+  .cc-lonely-bottom {
+    justify-content: center;
+    padding-top: 24px;
+  }
+}
+
+/* ==========================================
+   CALMCAMPUS — TALK TO SOMEONE
+========================================== */
+
+.cc-talk-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 25px 30px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-talk-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.cc-talk-back:hover {
+  color: #005c52;
+}
+
+/* Heading */
+
+.cc-talk-heading {
+  text-align: center;
+  padding-top: 8px;
+  margin-bottom: 30px;
+}
+
+.cc-talk-heading-emoji {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.cc-talk-heading h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 750;
+  color: #103e49;
+  margin: 0 0 10px;
+}
+
+.cc-talk-heading p {
+  color: #608089;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Main content */
+
+.cc-talk-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Four communication cards */
+
+.cc-talk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cc-talk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #c3e5dd;
+  border-radius: 20px;
+  padding: 20px 12px 14px;
+  min-width: 0;
+  box-shadow: 0 5px 18px rgba(28, 100, 83, 0.05);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.cc-talk-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(28, 100, 83, 0.1);
+}
+
+/* Platform icons */
+
+.cc-talk-platform-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.cc-talk-card h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #103e49;
+  margin: 0 0 8px;
+}
+
+.cc-talk-card p {
+  font-size: 13px;
+  color: #687e86;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+/* Platform buttons */
+
+.cc-talk-platform-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: auto;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.cc-talk-platform-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* Phone */
+
+.cc-talk-card.phone .cc-talk-platform-icon,
+.cc-talk-card.phone .cc-talk-platform-btn {
+  background: #dff3e6;
+  color: #238449;
+}
+
+/* WhatsApp */
+
+.cc-talk-card.whatsapp .cc-talk-platform-icon,
+.cc-talk-card.whatsapp .cc-talk-platform-btn {
+  background: #dcf5e5;
+  color: #168548;
+}
+
+/* Instagram */
+
+.cc-talk-card.instagram .cc-talk-platform-icon {
+  background: linear-gradient(
+    145deg,
+    #833ab4,
+    #e1306c,
+    #fcb045
+  );
+  color: #ffffff;
+}
+
+.cc-talk-card.instagram .cc-talk-platform-btn {
+  background: #f8e5f0;
+  color: #a43d78;
+}
+
+/* Messenger */
+
+.cc-talk-card.messenger .cc-talk-platform-icon,
+.cc-talk-card.messenger .cc-talk-platform-btn {
+  background: #e5edfc;
+  color: #316cd0;
+}
+
+/* Conversation starters */
+
+.cc-talk-starters {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #c3e5dd;
+  border-radius: 22px;
+}
+
+.cc-talk-starters h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #103e49;
+  margin: 0 0 6px;
+}
+
+.cc-talk-starters > p {
+  font-size: 14px;
+  color: #687e86;
+  margin: 0 0 15px;
+}
+
+.cc-talk-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-talk-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 15px;
+  background: #eff8f4;
+  border: 1px solid #e1f0ea;
+  border-radius: 12px;
+}
+
+.cc-talk-message > span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #37665d;
+}
+
+.cc-talk-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  background: transparent;
+  color: #008578;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-talk-copy:hover {
+  background: #d6eee4;
+}
+
+/* Accessible copy confirmation */
+
+.cc-talk-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Phone call section */
+
+.cc-talk-phone-panel {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid #c3e5dd;
+  border-radius: 18px;
+}
+
+.cc-talk-phone-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cc-talk-phone-heading h3 {
+  font-size: 18px;
+  color: #103e49;
+  margin: 0;
+}
+
+.cc-talk-close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 26px;
+  color: #687e86;
+}
+
+.cc-talk-phone-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cc-talk-phone-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #b9ded2;
+  border-radius: 10px;
+  font-size: 15px;
+  outline-color: #0aa497;
+}
+
+.cc-talk-phone-form button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #0aa497;
+  border-radius: 10px;
+  color: white;
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-talk-phone-note {
+  font-size: 12px;
+  color: #687e86;
+  margin: 12px 0 0;
+}
+
+.cc-talk-error {
+  color: #a13b3b;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Bottom navigation */
+
+.cc-talk-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.cc-talk-skip {
+  margin-right: auto;
+  background: transparent;
+  border: none;
+  color: #557b75;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cc-talk-skip:hover {
+  text-decoration: underline;
+}
+
+.cc-talk-hobbies,
+.cc-talk-finish {
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cc-talk-hobbies {
+  border: 1px solid #0aa497;
+  color: #008578;
+  background: transparent;
+}
+
+.cc-talk-finish {
+  border: 1px solid #0aa497;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+.cc-talk-hobbies:hover {
+  background: #dbf0e8;
+}
+
+.cc-talk-finish:hover {
+  background: #008b80;
+}
+
+.cc-talk-page button:focus-visible {
+  outline: 3px solid #247c70;
+  outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .cc-talk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-talk-page {
+    padding: 20px 16px;
+  }
+
+  .cc-talk-heading {
+    padding-top: 40px;
+  }
+
+  .cc-talk-grid {
+    gap: 12px;
+  }
+
+  .cc-talk-card {
+    padding: 15px 10px;
+  }
+
+  .cc-talk-card h2 {
+    font-size: 17px;
+  }
+
+  .cc-talk-starters {
+    padding: 16px;
+  }
+
+  .cc-talk-message {
+    padding: 10px;
+  }
+
+  .cc-talk-bottom {
+    justify-content: center;
+  }
+
+  .cc-talk-skip {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .cc-talk-hobbies,
+  .cc-talk-finish {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-talk-card,
+  .cc-talk-platform-btn {
+    transition: none;
+  }
+
+  .cc-talk-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   CALMCAMPUS — SIMPLE CALM COMPANION
+========================================== */
+
+.cc-cc-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Top navigation */
+
+.cc-cc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.cc-cc-back,
+.cc-cc-restart {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.cc-cc-back:hover,
+.cc-cc-restart:hover {
+  color: #005c52;
+}
+
+/* Main container */
+
+.cc-cc-container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Greeting */
+
+.cc-cc-heading {
+  text-align: center;
+  margin: 10px 0 32px;
+}
+
+.cc-cc-avatar {
+  display: block;
+  width: 105px;
+  height: 105px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  margin: 0 auto 18px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 12px rgba(28, 100, 83, 0.08);
+}
+
+.cc-cc-heading h1 {
+  color: #103e49;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+
+.cc-cc-heading p {
+  font-size: 16px;
+  color: #608089;
+  margin: 0;
+}
+
+/* Welcome screen */
+
+.cc-cc-welcome {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.cc-cc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* Simple conversation choices */
+
+.cc-cc-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 17px 20px;
+  background: #ffffff;
+  border: 1px solid #cfe3da;
+  border-radius: 13px;
+  color: #32584e;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.cc-cc-option:hover {
+  background: #f2faf6;
+  border-color: #8cc9b7;
+}
+
+.cc-cc-option svg {
+  flex-shrink: 0;
+  color: #65988a;
+  font-size: 18px;
+}
+
+.cc-cc-hint {
+  font-size: 13px;
+  color: #608079;
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+/* Conversation card */
+
+.cc-cc-conversation {
+  background: #ffffff;
+  border: 1px solid #d2e6dc;
+  border-radius: 20px;
+  padding: 25px;
+  animation: ccCompanionFade 0.3s ease;
+}
+
+.cc-cc-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 310px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b4dcd0 transparent;
+}
+
+/* Message bubbles */
+
+.cc-cc-message {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.cc-cc-message.user {
+  justify-content: flex-end;
+}
+
+.cc-cc-message.bot {
+  justify-content: flex-start;
+}
+
+.cc-cc-bubble {
+  max-width: 85%;
+  padding: 13px 17px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #32584e;
+  overflow-wrap: anywhere;
+}
+
+.cc-cc-message.user .cc-cc-bubble {
+  background: #dcf0e5;
+  border-radius: 16px 16px 4px 16px;
+}
+
+.cc-cc-message.bot .cc-cc-bubble {
+  background: #f1f4f2;
+  border-radius: 16px 16px 16px 4px;
+}
+
+/* Follow-up choices */
+
+.cc-cc-followups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cc-cc-followups .cc-cc-option {
+  padding: 13px 16px;
+  font-size: 14px;
+}
+
+/* Recommended activities */
+
+.cc-cc-recommendations {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.cc-cc-recommendation {
+  width: 100%;
+  background: #e8f4ed;
+  border: none;
+  border-radius: 12px;
+  color: #176b5c;
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-cc-recommendation:hover {
+  background: #d5ede0;
+}
+
+.cc-cc-another {
+  align-self: flex-start;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  padding: 5px 0;
+  color: #008578;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cc-cc-another:hover {
+  text-decoration: underline;
+}
+
+/* Small informational text */
+
+.cc-cc-disclaimer {
+  max-width: 480px;
+  margin: 24px auto 0;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: #648079;
+}
+
+/* Bottom-right navigation */
+
+.cc-cc-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 25px;
+  width: 100%;
+}
+
+.cc-cc-hobbies,
+.cc-cc-finish {
+  padding: 12px 24px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-cc-hobbies {
+  background: transparent;
+  color: #008578;
+}
+
+.cc-cc-hobbies:hover {
+  background: #dcf0e5;
+}
+
+.cc-cc-finish {
+  background: #0aa497;
+  color: #ffffff;
+}
+
+.cc-cc-finish:hover {
+  background: #008b80;
+}
+
+/* Keyboard accessibility */
+
+.cc-cc-page button:focus-visible {
+  outline: 3px solid #247c70;
+  outline-offset: 3px;
+}
+
+/* Gentle conversation transition */
+
+@keyframes ccCompanionFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-cc-page {
+    padding: 20px 16px;
+  }
+
+  .cc-cc-heading {
+    margin: 20px 0 28px;
+  }
+
+  .cc-cc-avatar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .cc-cc-heading h1 {
+    font-size: 27px;
+  }
+
+  .cc-cc-option {
+    font-size: 14px;
+    padding: 16px;
+  }
+
+  .cc-cc-conversation {
+    padding: 16px;
+  }
+
+  .cc-cc-messages {
+    max-height: 350px;
+  }
+
+  .cc-cc-bubble {
+    font-size: 14px;
+    max-width: 90%;
+  }
+
+  .cc-cc-bottom {
+    justify-content: center;
+  }
+
+  .cc-cc-hobbies,
+  .cc-cc-finish {
+    font-size: 13px;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-cc-conversation {
+    animation: none;
+  }
+
+  .cc-cc-option {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   CALMCAMPUS — SIMPLE WALKING PAGE
+========================================== */
+
+.cc-simple-walk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-simple-walk-back {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-simple-walk-back:hover {
+  color: #005c52;
+}
+
+/* Page heading */
+
+.cc-simple-walk-heading {
+  text-align: center;
+  padding-top: 20px;
+  margin-bottom: 25px;
+}
+
+.cc-simple-walk-heading h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  color: #103e49;
+  margin: 0 0 10px;
+}
+
+.cc-simple-walk-heading p {
+  color: #608089;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Main content */
+
+.cc-simple-walk-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Rectangular photograph */
+
+.cc-simple-walk-image {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 43%;
+  border-radius: 16px;
+}
+
+/* Timer */
+
+.cc-simple-walk-time {
+  font-size: 52px;
+  font-weight: 600;
+  color: #27594c;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin-top: 20px;
+}
+
+.cc-simple-walk-status {
+  font-size: 14px;
+  color: #608089;
+  margin: 10px 0 18px;
+}
+
+/* Duration selection */
+
+.cc-simple-walk-durations {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.cc-simple-walk-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #58776e;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cc-simple-walk-duration input {
+  accent-color: #0aa497;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.cc-simple-walk-duration.active {
+  font-weight: 600;
+  color: #176b5c;
+}
+
+.cc-simple-walk-duration:has(input:disabled) {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* Timer controls */
+
+.cc-simple-walk-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cc-simple-walk-start {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-width: 190px;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-simple-walk-start:hover {
+  background: #008b80;
+}
+
+.cc-simple-walk-reset {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid #b7dacf;
+  border-radius: 25px;
+  background: transparent;
+  color: #008578;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cc-simple-walk-reset:hover {
+  background: #dcf0e5;
+}
+
+/* Small reminder */
+
+.cc-simple-walk-note {
+  font-size: 13px;
+  color: #68847c;
+  text-align: center;
+  line-height: 1.6;
+  margin: 20px 0 0;
+}
+
+/* Bottom navigation */
+
+.cc-simple-walk-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.cc-simple-walk-hobbies,
+.cc-simple-walk-finish {
+  padding: 12px 25px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-simple-walk-hobbies {
+  color: #008578;
+  background: transparent;
+}
+
+.cc-simple-walk-hobbies:hover {
+  background: #dcf0e5;
+}
+
+.cc-simple-walk-finish {
+  background: #0aa497;
+  color: #ffffff;
+}
+
+.cc-simple-walk-finish:hover {
+  background: #008b80;
+}
+
+/* Keyboard accessibility */
+
+.cc-simple-walk button:focus-visible,
+.cc-simple-walk input:focus-visible {
+  outline: 3px solid #247c70;
+  outline-offset: 3px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .cc-simple-walk {
+    padding: 20px 16px;
+  }
+
+  .cc-simple-walk-heading {
+    padding-top: 45px;
+    margin-bottom: 25px;
+  }
+
+  .cc-simple-walk-image {
+    width: 280px;
+    height: 200px;
+  }
+
+  .cc-simple-walk-time {
+    font-size: 46px;
+  }
+
+  .cc-simple-walk-durations {
+    gap: 18px;
+  }
+
+  .cc-simple-walk-bottom {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .cc-simple-walk-hobbies,
+  .cc-simple-walk-finish {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+.cc-simple-walk-image {
+  width: 320x;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 43%;
+  border-radius: 16px;
+}
+
+/* ==========================================
+   CALMCAMPUS — NATURE WALKING PAGE
+========================================== */
+
+.cc-nature-walk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 16px 30px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-nature-walk-back {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-nature-walk-back:hover {
+  color: #005c52;
+}
+
+/* Page heading */
+
+.cc-nature-walk-heading {
+  text-align: center;
+  padding-top: 15px;
+  margin-bottom: 22px;
+}
+
+.cc-nature-walk-heading h1 {
+  color: #103e49;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.cc-nature-walk-heading p {
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Main content */
+
+.cc-nature-walk-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* Horizontal sunset photograph */
+
+.cc-nature-walk-banner {
+  width: 100%;
+  height: clamp(140px, 28dvh, 240px);
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cc-nature-walk-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+}
+
+/* Walking session card */
+
+.cc-nature-walk-card {
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+/* Session layout */
+
+.cc-nature-walk-session {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 18px;
+}
+
+/* Duration settings */
+
+.cc-nature-walk-settings h2 {
+  color: #103e49;
+  font-size: 21px;
+  font-weight: 650;
+  margin: 0 0 7px;
+}
+
+.cc-nature-walk-settings p {
+  color: #608089;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+/* Duration selection */
+
+.cc-nature-walk-durations {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.cc-nature-walk-duration {
+  padding: 9px 19px;
+  border: 1px solid #d0e5db;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #527b6b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-nature-walk-duration.active {
+  background: #dcf0e5;
+  border-color: #96cbb0;
+  color: #27694f;
+  font-weight: 650;
+}
+
+.cc-nature-walk-duration:not(:disabled):hover {
+  background: #eff8f2;
+}
+
+.cc-nature-walk-duration:disabled {
+  cursor: default;
+}
+
+.cc-nature-walk-duration:disabled:not(.active) {
+  opacity: 0.5;
+}
+
+/* Digital countdown timer */
+
+.cc-nature-walk-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-left: 1px solid #e1eee7;
+  padding: 8px 0 8px 20px;
+}
+
+.cc-nature-walk-time {
+  color: #27594c;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  line-height: 1.15;
+}
+
+.cc-nature-walk-status {
+  color: #68847c;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Walking controls */
+
+.cc-nature-walk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cc-nature-walk-start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 9px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-nature-walk-start:hover {
+  background: #008b80;
+}
+
+.cc-nature-walk-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: 1px solid #c3e5dd;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #008578;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cc-nature-walk-reset:hover {
+  background: #eff8f2;
+}
+
+/* Small reminder */
+
+.cc-nature-walk-note {
+  margin: 0;
+  color: #68847c;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Bottom-right navigation */
+
+.cc-nature-walk-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.cc-nature-walk-hobbies,
+.cc-nature-walk-finish {
+  padding: 12px 24px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-nature-walk-hobbies {
+  background: transparent;
+  color: #008578;
+}
+
+.cc-nature-walk-hobbies:hover {
+  background: #dcf0e5;
+}
+
+.cc-nature-walk-finish {
+  background: #0aa497;
+  color: #ffffff;
+}
+
+.cc-nature-walk-finish:hover {
+  background: #008b80;
+}
+
+/* Keyboard accessibility */
+
+.cc-nature-walk button:focus-visible {
+  outline: 3px solid #247c70;
+  outline-offset: 3px;
+}
+
+/* Compact laptop screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+
+  .cc-nature-walk {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .cc-nature-walk-heading {
+    padding-top: 8px;
+    margin-bottom: 16px;
+  }
+
+  .cc-nature-walk-heading h1 {
+    font-size: 30px;
+  }
+
+  .cc-nature-walk-banner {
+    height: clamp(130px, 26dvh, 185px);
+  }
+
+  .cc-nature-walk-content {
+    gap: 12px;
+  }
+
+  .cc-nature-walk-card {
+    padding: 16px 22px;
+  }
+
+  .cc-nature-walk-session {
+    margin-bottom: 14px;
+  }
+
+  .cc-nature-walk-time {
+    font-size: 48px;
+  }
+
+  .cc-nature-walk-bottom {
+    padding-top: 14px;
+  }
+}
+
+/* Shorter desktop screens */
+
+@media (min-width: 769px) and (max-height: 650px) {
+
+  .cc-nature-walk-heading {
+    margin-bottom: 12px;
+  }
+
+  .cc-nature-walk-banner {
+    height: 125px;
+  }
+
+  .cc-nature-walk-card {
+    padding: 12px 20px;
+  }
+
+  .cc-nature-walk-settings p {
+    margin-bottom: 10px;
+  }
+
+  .cc-nature-walk-time {
+    font-size: 42px;
+  }
+
+  .cc-nature-walk-content {
+    gap: 10px;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+  .cc-nature-walk {
+    padding: 16px;
+  }
+
+  .cc-nature-walk-heading {
+    padding-top: 40px;
+    margin-bottom: 20px;
+  }
+
+  .cc-nature-walk-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-nature-walk-heading p {
+    font-size: 14px;
+  }
+
+  .cc-nature-walk-banner {
+    height: 160px;
+  }
+
+  .cc-nature-walk-card {
+    padding: 18px;
+  }
+
+  .cc-nature-walk-session {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cc-nature-walk-settings {
+    text-align: center;
+  }
+
+  .cc-nature-walk-durations {
+    justify-content: center;
+  }
+
+  .cc-nature-walk-duration {
+    padding: 9px 15px;
+  }
+
+  .cc-nature-walk-timer {
+    border-left: none;
+    border-top: 1px solid #e1eee7;
+    padding: 16px 0 0;
+  }
+
+  .cc-nature-walk-time {
+    font-size: 46px;
+  }
+
+  .cc-nature-walk-bottom {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .cc-nature-walk-hobbies,
+  .cc-nature-walk-finish {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-nature-walk-duration {
+    transition: none;
+  }
+}
+.cc-nature-walk-banner img {
+  object-fit: cover;
+  object-position: center 43%;
+}
+.cc-nature-walk-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(160px, 34dvh, 280px);
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cc-nature-walk-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./assets/walk-sunset.jpg")
+    center center / cover no-repeat;
+  filter: blur(25px);
+  transform: scale(1.15);
+}
+
+.cc-nature-walk-banner img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+}
+@media (min-width: 769px) {
+  .cc-nature-walk-content {
+    max-width: 800px;
+    gap: 14px;
+  }
+
+  .cc-nature-walk-banner {
+    height: clamp(150px, 34dvh, 280px);
+  }
+
+  .cc-nature-walk-heading {
+    margin-bottom: 20px;
+  }
+
+  .cc-nature-walk-card {
+    padding: 16px 22px;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 650px) {
+  .cc-nature-walk-banner {
+    height: 150px;
+  }
+}
+/* Updated walking photograph */
+
+.cc-nature-walk-content {
+  max-width: 820px;
+  gap: 16px;
+}
+
+.cc-nature-walk-banner {
+  position: relative;
+  width: 100%;
+  height: clamp(160px, 32dvh, 280px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.cc-nature-walk-banner::before {
+  display: none;
+}
+
+.cc-nature-walk-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  border-radius: 18px;
+  filter: none;
+  transform: none;
+}
+
+/* Keep everything visible on laptop screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .cc-nature-walk-banner {
+    height: 200px;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 650px) {
+  .cc-nature-walk-banner {
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-nature-walk-banner {
+    height: 170px;
+  }
+}
+/* Walking page — improved spacing and image size */
+
+.cc-nature-walk-heading {
+  margin-bottom: 35px;
+}
+
+.cc-nature-walk-content {
+  max-width: 590px;
+  gap: 18px;
+}
+
+/* Larger rectangular photograph */
+
+.cc-nature-walk-banner {
+  width: 100%;
+  height: clamp(180px, 34dvh, 290px);
+  border-radius: 18px;
+}
+
+.cc-nature-walk-banner img {
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+/* Slightly narrower walking session box */
+
+.cc-nature-walk-card {
+  width: 100%;
+  max-width: 630px;
+  margin: 0 auto;
+  padding: 16px 22px;
+}
+
+/* Keep the page compact on laptops */
+
+@media (min-width: 780-px) and (max-height: 800px) {
+  .cc-nature-walk-banner {
+    height: 230px;
+  }
+}
+
+@media (min-width: 795px) and (max-height: 650px) {
+  .cc-nature-walk-heading {
+    margin-bottom: 25px;
+  }
+
+  .cc-nature-walk-banner {
+    height: 175px;
+  }
+
+  .cc-nature-walk-content {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  .cc-nature-walk-banner {
+    height: 190px;
+  }
+}
+/* Lonely page — smaller cards with more spacing */
+
+.cc-lonely-grid {
+  max-width: 960px;
+  gap: 32px;
+}
+
+/* Slightly smaller photographs */
+.cc-lonely-image-wrapper {
+  height: 165px;
+}
+
+/* Compact card content */
+.cc-lonely-card-content {
+  padding: 15px 8px 8px;
+}
+
+.cc-lonely-card-info h2 {
+  font-size: 18px;
+}
+
+.cc-lonely-card-info p {
+  font-size: 13px;
+}
+
+/* Keep cards responsive */
+@media (max-width: 1100px) {
+  .cc-lonely-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-lonely-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 18px;
+  }
+
+  .cc-lonely-image-wrapper {
+    height: 185px;
+  }
+}
+
+/* =====================================
+   CALM CAMPUS — SAD PAGE
+===================================== */
+
+.cc-sad-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 32px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-sad-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-sad-heading {
+  text-align: center;
+  padding-top: 38px;
+  margin-bottom: 55px;
+}
+
+.cc-sad-heading h1 {
+  margin: 0 0 14px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+}
+
+.cc-sad-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Cards */
+
+.cc-sad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.cc-sad-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+/* Images */
+
+.cc-sad-image {
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-sad-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.cc-sad-card:hover .cc-sad-image img {
+  transform: scale(1.035);
+}
+
+/* Card content */
+
+.cc-sad-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 17px 8px 8px;
+}
+
+.cc-sad-card-body h2 {
+  margin: 0 0 10px;
+  color: #103e49;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cc-sad-card-body p {
+  flex: 1;
+  margin: 0 0 22px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Activity buttons */
+
+.cc-sad-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 12px;
+
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+
+  color: #075c55;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-sad-card-button:hover {
+  background: #dff4e9;
+}
+
+/* Explore Hobbies */
+
+.cc-sad-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.cc-sad-explore {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-sad-explore:hover {
+  background: #078b80;
+}
+
+/* Laptop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-sad-heading {
+    padding-top: 20px;
+    margin-bottom: 28px;
+  }
+
+  .cc-sad-image {
+    height: 135px;
+  }
+
+  .cc-sad-card-body {
+    padding-top: 12px;
+  }
+
+  .cc-sad-card-body p {
+    margin-bottom: 14px;
+  }
+
+  .cc-sad-bottom {
+    padding-top: 16px;
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+  .cc-sad-grid {
+    gap: 18px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-sad-page {
+    padding: 18px 16px;
+  }
+
+  .cc-sad-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-sad-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-sad-heading p {
+    font-size: 14px;
+  }
+
+  .cc-sad-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 18px;
+  }
+
+  .cc-sad-image {
+    height: 180px;
+  }
+
+  .cc-sad-bottom {
+    justify-content: center;
+    padding-top: 24px;
+  }
+}
+
+/* =========================================
+   LONELY PAGE — FINAL SPACING & IMAGE FIX
+========================================= */
+
+/* More breathing room below heading */
+
+.cc-lonely-heading {
+  padding-top: 38px;
+  margin-bottom: 85px;
+}
+
+/* Keep cards compact and centered */
+
+.cc-lonely-grid {
+  max-width: 960px;
+  gap: 32px;
+}
+
+/* Make photos slightly taller to show faces */
+
+.cc-lonely-image {
+  height: 190px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-lonely-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Individual photo adjustments */
+
+/* Talk to Someone — show both faces */
+
+.cc-lonely-card:nth-child(1) .cc-lonely-image img {
+  object-position: center 15%;
+}
+
+/* Calm Companion — show more of the upper image */
+
+.cc-lonely-card:nth-child(2) .cc-lonely-image img {
+  object-position: center top;
+}
+
+/* Go for a Walk — show the person's face */
+
+.cc-lonely-card:nth-child(3) .cc-lonely-image img {
+  object-position: center 10%;
+}
+
+/* Keep card text balanced */
+
+.cc-lonely-card-body {
+  padding: 16px 8px 8px;
+}
+
+.cc-lonely-card-body p {
+  margin-bottom: 18px;
+}
+
+/* Bring Explore Hobbies closer to cards */
+
+.cc-lonely-bottom {
+  margin-top: 45px;
+  padding-top: 0;
+  justify-content: flex-end;
+}
+
+/* Short laptop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-lonely-heading {
+    padding-top: 20px;
+    margin-bottom: 45px;
+  }
+
+  .cc-lonely-image {
+    height: 155px;
+  }
+
+  .cc-lonely-bottom {
+    margin-top: 25px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-lonely-heading {
+    padding-top: 50px;
+    margin-bottom: 35px;
+  }
+
+  .cc-lonely-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 20px;
+  }
+
+  .cc-lonely-image {
+    height: 200px;
+  }
+
+  .cc-lonely-bottom {
+    margin-top: 28px;
+    justify-content: center;
+  }
+}
+/* Keep Explore Hobbies at the bottom-right */
+
+.cc-lonely-bottom {
+  margin-top: auto;
+  padding-top: 28px;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cc-lonely-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+    justify-content: center;
+  }
+}
 
 
+/* ==========================================
+   CALM CAMPUS — VENTING JOURNAL
+========================================== */
+
+.cc-journal-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 32px;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back */
+
+.cc-journal-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-journal-heading {
+  text-align: center;
+  padding-top: 24px;
+  margin-bottom: 35px;
+}
+
+.cc-journal-heading h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-journal-heading h1 svg {
+  color: #168c78;
+  font-size: 34px;
+}
+
+.cc-journal-heading p {
+  margin: 0;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Main white panel */
+
+.cc-journal-panel {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 26px;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 22px;
+  box-sizing: border-box;
+
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(30, 80, 65, 0.05);
+}
+
+/* Photograph */
+
+.cc-journal-photo {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.cc-journal-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Right writing section */
+
+.cc-journal-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+}
+
+/* Prompts */
+
+.cc-journal-prompt-area {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-journal-prompt-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 30px;
+  background: #e5f6ef;
+  color: #103e49;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-journal-prompts {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+
+  border: 1px solid #cfe5db;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(20, 70, 60, 0.12);
+}
+
+.cc-journal-prompts button {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #32584e;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cc-journal-prompts button:hover {
+  background: #e5f6ef;
+}
+
+.cc-journal-selected-prompt {
+  margin: 0;
+  color: #3f7669;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Writing area */
+
+.cc-journal-writing-box {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 235px;
+  border: 1px solid #c5d9d6;
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.cc-journal-writing-box textarea {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 20px 22px 40px;
+  box-sizing: border-box;
+
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+
+  color: #103e49;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cc-journal-writing-box textarea::placeholder {
+  color: #8298a0;
+}
+
+.cc-journal-writing-box:focus-within {
+  border-color: #0aa497;
+}
+
+.cc-journal-counter {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  color: #8298a0;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* Clear and release buttons */
+
+.cc-journal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.cc-journal-clear,
+.cc-journal-release {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-journal-clear {
+  border: 1px solid #95d5bb;
+  background: #f2fbf7;
+  color: #075c55;
+}
+
+.cc-journal-release {
+  border: none;
+  background: #008578;
+  color: #ffffff;
+}
+
+.cc-journal-clear:disabled,
+.cc-journal-release:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cc-journal-release:not(:disabled):hover {
+  background: #006f65;
+}
+
+/* Released state */
+
+.cc-journal-released {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.cc-journal-success-icon {
+  color: #0aa497;
+  font-size: 52px;
+}
+
+.cc-journal-released h2 {
+  margin: 0;
+  color: #103e49;
+  font-size: 24px;
+}
+
+.cc-journal-released p {
+  max-width: 420px;
+  margin: 0;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cc-journal-released-note {
+  font-size: 12px !important;
+}
+
+.cc-journal-write-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 11px 22px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Privacy message */
+
+.cc-journal-privacy {
+  margin: 15px auto 0;
+  color: #608089;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Bottom navigation */
+
+.cc-journal-bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-journal-explore,
+.cc-journal-finish {
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-journal-explore {
+  border: 1px solid #0aa497;
+  background: transparent;
+  color: #008578;
+}
+
+.cc-journal-finish {
+  border: 1px solid #0aa497;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+/* Short desktop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-journal-page {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .cc-journal-heading {
+    padding-top: 14px;
+    margin-bottom: 20px;
+  }
+
+  .cc-journal-panel {
+    min-height: 350px;
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .cc-journal-writing-box {
+    min-height: 175px;
+  }
+
+  .cc-journal-workspace {
+    gap: 10px;
+  }
+
+  .cc-journal-prompt-toggle {
+    padding: 11px 16px;
+  }
+
+  .cc-journal-actions button {
+    padding: 10px 18px;
+  }
+
+  .cc-journal-bottom {
+    padding-top: 14px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-journal-page {
+    padding: 18px 16px;
+  }
+
+  .cc-journal-heading {
+    padding-top: 45px;
+    margin-bottom: 24px;
+  }
+
+  .cc-journal-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-journal-heading p {
+    font-size: 14px;
+  }
+
+  .cc-journal-panel {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .cc-journal-photo {
+    height: 170px;
+  }
+
+  .cc-journal-writing-box {
+    min-height: 240px;
+  }
+
+  .cc-journal-actions {
+    flex-wrap: wrap;
+  }
+
+  .cc-journal-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 24px;
+  }
+}
+
+/* ======================================
+   VENTING JOURNAL — SPACIOUS LAYOUT
+====================================== */
+
+/* Centered main panel */
+
+.cc-journal-panel.cc-journal-panel-wide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 0;
+  gap: 18px;
+  padding: 24px 28px;
+  margin: 0 auto;
+}
+
+/* Small photo beside introduction */
+
+.cc-journal-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cc-journal-photo-small {
+  width: 115px;
+  height: 85px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.cc-journal-photo-small img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cc-journal-intro {
+  flex: 1;
+}
+
+.cc-journal-intro h2 {
+  margin: 0 0 8px;
+  color: #103e49;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.cc-journal-intro p {
+  max-width: 650px;
+  margin: 0;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Much larger writing area */
+
+.cc-journal-writing-box.cc-journal-writing-large {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 310px;
+  border: 1px solid #c5d9d6;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.cc-journal-writing-large textarea {
+  width: 100%;
+  min-height: 310px;
+  padding: 22px 24px 42px;
+  font-size: 16px;
+  line-height: 1.8;
+  resize: none;
+}
+
+/* Buttons */
+
+.cc-journal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* Keep bottom buttons at bottom-right */
+
+.cc-journal-bottom {
+  margin-top: auto;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
+
+/* Short desktop screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .cc-journal-heading {
+    margin-bottom: 22px;
+  }
+
+  .cc-journal-panel.cc-journal-panel-wide {
+    padding: 18px 22px;
+    gap: 12px;
+  }
+
+  .cc-journal-photo-small {
+    width: 100px;
+    height: 65px;
+  }
+
+  .cc-journal-writing-box.cc-journal-writing-large,
+  .cc-journal-writing-large textarea {
+    min-height: 230px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-journal-panel.cc-journal-panel-wide {
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .cc-journal-top {
+    gap: 12px;
+  }
+
+  .cc-journal-photo-small {
+    width: 85px;
+    height: 75px;
+  }
+
+  .cc-journal-intro h2 {
+    font-size: 17px;
+  }
+
+  .cc-journal-intro p {
+    font-size: 12px;
+  }
+
+  .cc-journal-writing-box.cc-journal-writing-large,
+  .cc-journal-writing-large textarea {
+    min-height: 300px;
+  }
+
+  .cc-journal-bottom {
+    justify-content: center;
+  }
+}
+/* Venting Journal — final width and spacing */
+
+.cc-journal-panel.cc-journal-panel-wide {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px;
+}
+
+/* More space between heading and writing card */
+.cc-journal-heading {
+  margin-bottom: 50px;
+}
+
+/* Keep the writing area spacious */
+.cc-journal-writing-box.cc-journal-writing-large,
+.cc-journal-writing-large textarea {
+  min-height: 310px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .cc-journal-panel.cc-journal-panel-wide {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .cc-journal-heading {
+    margin-bottom: 28px;
+  }
+}
+
+/* ======================================
+   CALM CAMPUS — COFFEE BREAK
+====================================== */
+
+.cc-coffee-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 32px;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-coffee-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-coffee-heading {
+  text-align: center;
+  padding-top: 35px;
+  margin-bottom: 55px;
+}
+
+.cc-coffee-heading h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-coffee-heading h1 svg {
+  color: #168c78;
+}
+
+.cc-coffee-heading p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Two coffee cards */
+
+.cc-coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cc-coffee-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+.cc-coffee-image {
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-coffee-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.cc-coffee-card:hover .cc-coffee-image img {
+  transform: scale(1.03);
+}
+
+/* Card content */
+
+.cc-coffee-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 9px 9px;
+}
+
+.cc-coffee-card-content h2 {
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.cc-coffee-card-content p {
+  flex: 1;
+  margin: 0 0 22px;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Card buttons */
+
+.cc-coffee-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-card-button:hover {
+  background: #dff4e9;
+}
+
+/* Recipe panel */
+
+.cc-coffee-recipe {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 26px;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+.cc-coffee-recipe-image {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.cc-coffee-recipe-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cc-coffee-recipe-content {
+  min-width: 0;
+}
+
+.cc-coffee-recipe-tag {
+  color: #168c78;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-coffee-recipe-content h2 {
+  margin: 10px 0;
+  color: #103e49;
+  font-size: 23px;
+}
+
+.cc-coffee-recipe-intro {
+  color: #608089;
+  font-size: 13px;
+}
+
+.cc-coffee-recipe-content h3 {
+  margin: 16px 0 7px;
+  color: #103e49;
+  font-size: 15px;
+}
+
+.cc-coffee-recipe-content ul,
+.cc-coffee-recipe-content ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #52716d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.cc-coffee-recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cc-coffee-recipe-back,
+.cc-coffee-recipe-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-recipe-back {
+  border: 1px solid #95d5bb;
+  background: #f2fbf7;
+  color: #075c55;
+}
+
+.cc-coffee-recipe-done {
+  border: none;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+/* Completion message */
+
+.cc-coffee-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  color: #168c78;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Bottom navigation */
+
+.cc-coffee-bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-coffee-explore,
+.cc-coffee-finish {
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-explore {
+  border: 1px solid #0aa497;
+  background: transparent;
+  color: #008578;
+}
+
+.cc-coffee-finish {
+  border: 1px solid #0aa497;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+/* Short laptop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-coffee-heading {
+    padding-top: 18px;
+    margin-bottom: 28px;
+  }
+
+  .cc-coffee-image {
+    height: 145px;
+  }
+
+  .cc-coffee-card-content {
+    padding-top: 12px;
+  }
+
+  .cc-coffee-card-content p {
+    margin-bottom: 14px;
+  }
+
+  .cc-coffee-recipe {
+    gap: 18px;
+    padding: 15px;
+  }
+
+  .cc-coffee-recipe-content h3 {
+    margin-top: 10px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-coffee-page {
+    padding: 18px 16px;
+  }
+
+  .cc-coffee-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-coffee-heading h1 {
+    font-size: 27px;
+  }
+
+  .cc-coffee-heading p {
+    font-size: 14px;
+  }
+
+  .cc-coffee-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 20px;
+  }
+
+  .cc-coffee-image {
+    height: 180px;
+  }
+
+  .cc-coffee-recipe {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .cc-coffee-recipe-image {
+    height: 170px;
+  }
+
+  .cc-coffee-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* ======================================
+   CALM CAMPUS — COFFEE BREAK
+====================================== */
+
+.cc-coffee-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 32px;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back button */
+
+.cc-coffee-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-coffee-heading {
+  text-align: center;
+  padding-top: 35px;
+  margin-bottom: 55px;
+}
+
+.cc-coffee-heading h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-coffee-heading h1 svg {
+  color: #168c78;
+}
+
+.cc-coffee-heading p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Two coffee cards */
+
+.cc-coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cc-coffee-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+.cc-coffee-image {
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-coffee-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.cc-coffee-card:hover .cc-coffee-image img {
+  transform: scale(1.03);
+}
+
+/* Card content */
+
+.cc-coffee-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 9px 9px;
+}
+
+.cc-coffee-card-content h2 {
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.cc-coffee-card-content p {
+  flex: 1;
+  margin: 0 0 22px;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Card buttons */
+
+.cc-coffee-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-card-button:hover {
+  background: #dff4e9;
+}
+
+/* Recipe panel */
+
+.cc-coffee-recipe {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 26px;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+.cc-coffee-recipe-image {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.cc-coffee-recipe-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cc-coffee-recipe-content {
+  min-width: 0;
+}
+
+.cc-coffee-recipe-tag {
+  color: #168c78;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-coffee-recipe-content h2 {
+  margin: 10px 0;
+  color: #103e49;
+  font-size: 23px;
+}
+
+.cc-coffee-recipe-intro {
+  color: #608089;
+  font-size: 13px;
+}
+
+.cc-coffee-recipe-content h3 {
+  margin: 16px 0 7px;
+  color: #103e49;
+  font-size: 15px;
+}
+
+.cc-coffee-recipe-content ul,
+.cc-coffee-recipe-content ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #52716d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.cc-coffee-recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cc-coffee-recipe-back,
+.cc-coffee-recipe-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-recipe-back {
+  border: 1px solid #95d5bb;
+  background: #f2fbf7;
+  color: #075c55;
+}
+
+.cc-coffee-recipe-done {
+  border: none;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+/* Completion message */
+
+.cc-coffee-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  color: #168c78;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Bottom navigation */
+
+.cc-coffee-bottom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-coffee-explore,
+.cc-coffee-finish {
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-coffee-explore {
+  border: 1px solid #0aa497;
+  background: transparent;
+  color: #008578;
+}
+
+.cc-coffee-finish {
+  border: 1px solid #0aa497;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+/* Short laptop screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-coffee-heading {
+    padding-top: 18px;
+    margin-bottom: 28px;
+  }
+
+  .cc-coffee-image {
+    height: 145px;
+  }
+
+  .cc-coffee-card-content {
+    padding-top: 12px;
+  }
+
+  .cc-coffee-card-content p {
+    margin-bottom: 14px;
+  }
+
+  .cc-coffee-recipe {
+    gap: 18px;
+    padding: 15px;
+  }
+
+  .cc-coffee-recipe-content h3 {
+    margin-top: 10px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-coffee-page {
+    padding: 18px 16px;
+  }
+
+  .cc-coffee-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-coffee-heading h1 {
+    font-size: 27px;
+  }
+
+  .cc-coffee-heading p {
+    font-size: 14px;
+  }
+
+  .cc-coffee-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    gap: 20px;
+  }
+
+  .cc-coffee-image {
+    height: 180px;
+  }
+
+  .cc-coffee-recipe {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+
+  .cc-coffee-recipe-image {
+    height: 170px;
+  }
+
+  .cc-coffee-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   SAD PAGE — IMAGE CROPPING FIX
+========================================== */
+
+/* Slightly taller photos to show more detail */
+.cc-sad-image {
+  height: 190px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-sad-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Stop the image from zooming on hover */
+.cc-sad-card:hover .cc-sad-image img {
+  transform: none;
+}
 
 
+/* ==========================================
+   COFFEE BREAK — IMAGE CROPPING FIX
+========================================== */
 
+.cc-coffee-image {
+  height: 215px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-coffee-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Stop image zooming */
+.cc-coffee-card:hover .cc-coffee-image img {
+  transform: none;
+}
+
+
+/* ==========================================
+   COFFEE BREAK — SMALLER ICONS
+========================================== */
+
+/* Icons inside card buttons */
+.cc-coffee-card-button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Coffee icon beside page heading */
+.cc-coffee-heading h1 svg {
+  width: 27px;
+  height: 27px;
+}
+
+/* Slightly smaller card buttons */
+.cc-coffee-card-button {
+  font-size: 13px;
+  gap: 8px;
+  padding: 11px 14px;
+}
+
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+========================================== */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-sad-image {
+    height: 160px;
+  }
+
+  .cc-coffee-image {
+    height: 170px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-sad-image {
+    height: 185px;
+  }
+
+  .cc-coffee-image {
+    height: 190px;
+  }
+}
+.cc-sad-image img,
+.cc-coffee-image img {
+  object-fit: contain;
+}
+/* ==========================================
+   SAD PAGE — MATCH LONELY PAGE PHOTOS
+========================================== */
+
+.cc-sad-image {
+  width: 100%;
+  height: 215px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.cc-sad-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: none;
+}
+
+.cc-sad-card:hover .cc-sad-image img {
+  transform: none;
+}
+
+
+/* ==========================================
+   COFFEE BREAK — MATCH LONELY PAGE PHOTOS
+========================================== */
+
+.cc-coffee-image {
+  width: 100%;
+  height: 215px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.cc-coffee-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: none;
+}
+
+.cc-coffee-card:hover .cc-coffee-image img {
+  transform: none;
+}
+
+
+/* ==========================================
+   SMALLER COFFEE PAGE ICONS
+========================================== */
+
+.cc-coffee-card-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cc-coffee-heading h1 svg {
+  width: 25px;
+  height: 25px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .cc-sad-image,
+  .cc-coffee-image {
+    height: 190px;
+  }
+}
+
+/* ======================================
+   SAD PAGE — SHORTER CARDS
+====================================== */
+
+.cc-sad-image {
+  height: 185px;
+}
+
+.cc-sad-card {
+  padding: 11px;
+}
+
+.cc-sad-card-body {
+  padding: 13px 8px 7px;
+}
+
+.cc-sad-card-body h2 {
+  margin-bottom: 7px;
+}
+
+.cc-sad-card-body p {
+  margin-bottom: 13px;
+  line-height: 1.5;
+}
+
+.cc-sad-card-button {
+  padding: 10px 12px;
+}
+
+/* ======================================
+   COFFEE PAGE — SHORTER CARDS
+====================================== */
+
+.cc-coffee-image {
+  height: 185px;
+}
+
+.cc-coffee-card {
+  padding: 11px;
+}
+
+.cc-coffee-card-content {
+  padding: 13px 8px 7px;
+}
+
+.cc-coffee-card-content h2 {
+  margin-bottom: 7px;
+  font-size: 19px;
+}
+
+.cc-coffee-card-content p {
+  margin-bottom: 13px;
+  line-height: 1.5;
+}
+
+.cc-coffee-card-button {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.cc-coffee-card-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Keep the top of the photos visible */
+
+.cc-sad-image img,
+.cc-coffee-image img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-sad-image,
+  .cc-coffee-image {
+    height: 175px;
+  }
+}
+/* ======================================
+   COFFEE BREAK — SMALLER CARDS
+====================================== */
+
+.cc-coffee-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 630px;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.cc-coffee-card {
+  padding: 11px;
+  min-width: 0;
+  border-radius: 22px;
+}
+
+/* Match Sad page photographs */
+
+.cc-coffee-image {
+  height: 185px;
+  border-radius: 15px;
+}
+
+.cc-coffee-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.cc-coffee-card:hover .cc-coffee-image img {
+  transform: none;
+}
+
+/* Compact card content */
+
+.cc-coffee-card-content {
+  padding: 13px 8px 7px;
+}
+
+.cc-coffee-card-content h2 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.cc-coffee-card-content p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 13px;
+}
+
+.cc-coffee-card-button {
+  padding: 10px 12px;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.cc-coffee-card-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Space between heading and cards */
+
+.cc-coffee-heading {
+  margin-bottom: 65px;
+}
+
+/* Keep navigation at bottom-right */
+
+.cc-coffee-bottom {
+  margin-top: auto;
+  padding-top: 28px;
+  justify-content: flex-end;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-coffee-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    gap: 24px;
+  }
+
+  .cc-coffee-image {
+    height: 175px;
+  }
+
+  .cc-coffee-heading {
+    margin-bottom: 30px;
+  }
+
+  .cc-coffee-bottom {
+    justify-content: center;
+  }
+}
+/* Coffee Break — compact cards with more spacing */
+
+.cc-coffee-grid {
+  max-width: 660px;
+  gap: 62px;
+  margin: 0 auto;
+}
+
+/* Reduce overall card height */
+
+.cc-coffee-card {
+  padding: 10px;
+}
+
+/* Slightly shorter photographs */
+
+.cc-coffee-image {
+  height: 165px;
+}
+
+.cc-coffee-image img {
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Compact card content */
+
+.cc-coffee-card-content {
+  padding: 10px 8px 6px;
+}
+
+.cc-coffee-card-content h2 {
+  margin-bottom: 6px;
+  font-size: 19px;
+}
+
+.cc-coffee-card-content p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.cc-coffee-card-button {
+  padding: 9px 12px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .cc-coffee-grid {
+    max-width: 300px;
+    gap: 24px;
+  }
+
+  .cc-coffee-image {
+    height: 165px;
+  }
+}
+/* =====================================
+   HAPPY MOOD PAGE
+===================================== */
+
+.cc-happy-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+.cc-happy-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-happy-heading {
+  text-align: center;
+  padding-top: 38px;
+  margin-bottom: 65px;
+}
+
+.cc-happy-heading h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-happy-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Activity Cards */
+
+.cc-happy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 660px;
+  gap: 62px;
+  margin: 0 auto;
+}
+
+.cc-happy-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+}
+
+/* Card Images */
+
+.cc-happy-image {
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-happy-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Card Content */
+
+.cc-happy-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px 8px 6px;
+}
+
+.cc-happy-card-body h2 {
+  margin: 0 0 7px;
+  color: #103e49;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cc-happy-card-body p {
+  flex: 1;
+  margin: 0 0 10px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Card Buttons */
+
+.cc-happy-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-happy-card-button:hover {
+  background: #dff4e9;
+}
+
+/* Bottom Navigation */
+
+.cc-happy-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.cc-happy-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-happy-explore:hover {
+  background: #008578;
+}
+
+/* Smaller Desktop Screens */
+
+@media (min-width: 769px) and (max-height: 750px) {
+  .cc-happy-heading {
+    padding-top: 25px;
+    margin-bottom: 35px;
+  }
+
+  .cc-happy-image {
+    height: 150px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-happy-page {
+    padding: 18px 16px;
+  }
+
+  .cc-happy-heading {
+    padding-top: 50px;
+    margin-bottom: 30px;
+  }
+
+  .cc-happy-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-happy-heading p {
+    font-size: 14px;
+  }
+
+  .cc-happy-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    gap: 24px;
+  }
+
+  .cc-happy-image {
+    height: 165px;
+  }
+
+  .cc-happy-bottom {
+    justify-content: center;
+    padding-top: 24px;
+  }
+}
+/* =====================================
+   DANCE IT OUT PAGE
+===================================== */
+
+.cc-dance-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back Button */
+
+.cc-dance-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-dance-heading {
+  text-align: center;
+  padding-top: 25px;
+  margin-bottom: 35px;
+}
+
+.cc-dance-heading h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-dance-heading h1 svg {
+  color: #008578;
+  width: 32px;
+  height: 32px;
+}
+
+.cc-dance-heading p {
+  margin: 0;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Main Container */
+
+.cc-dance-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Player and Playlist Cards */
+
+.cc-dance-player-card,
+.cc-dance-playlist {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+}
+
+/* YouTube Video */
+
+.cc-dance-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #182923;
+}
+
+.cc-dance-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Selected Song Information */
+
+.cc-dance-now-playing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 5px 8px;
+}
+
+.cc-dance-playing-label {
+  color: #008578;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cc-dance-now-playing h2 {
+  margin: 5px 0;
+  color: #103e49;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cc-dance-now-playing p {
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+}
+
+.cc-dance-youtube-icon {
+  flex-shrink: 0;
+  color: #e33939;
+  width: 29px;
+  height: 29px;
+}
+
+.cc-dance-youtube-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 5px;
+  margin-top: auto;
+  text-decoration: none;
+  color: #008578;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cc-dance-youtube-link:hover {
+  text-decoration: underline;
+}
+
+/* Playlist Heading */
+
+.cc-dance-playlist-heading {
+  margin-bottom: 14px;
+}
+
+.cc-dance-playlist-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 7px;
+  color: #103e49;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cc-dance-playlist-heading h2 svg {
+  color: #008578;
+}
+
+.cc-dance-playlist-heading p {
+  margin: 0;
+  color: #608089;
+  font-size: 12px;
+}
+
+/* Song List */
+
+.cc-dance-song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-dance-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #f7faf8;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.cc-dance-song:hover {
+  background: #edf7f1;
+}
+
+.cc-dance-song.active {
+  background: #dff4e9;
+  border-color: #a7d9c3;
+}
+
+.cc-dance-song-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  background: #e5f3eb;
+  border-radius: 9px;
+  color: #008578;
+}
+
+.cc-dance-song.active .cc-dance-song-icon {
+  background: #cbeadd;
+}
+
+.cc-dance-song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-dance-song-info h3 {
+  margin: 0 0 3px;
+  color: #103e49;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-dance-song-info p {
+  margin: 0;
+  color: #608089;
+  font-size: 11px;
+}
+
+.cc-dance-active-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0aa497;
+}
+
+/* Explore More Music */
+
+.cc-dance-more-music {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  margin-top: 14px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cc-dance-more-music:hover {
+  background: #dff4e9;
+  color: #075c55;
+}
+
+/* Encouraging Message */
+
+.cc-dance-message {
+  text-align: center;
+  margin: 22px auto 14px;
+}
+
+.cc-dance-message h3 {
+  margin: 0 0 7px;
+  color: #103e49;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cc-dance-message p {
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Activity Completion */
+
+.cc-dance-completion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-dance-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 22px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #dff4e9;
+  color: #008578;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-dance-done:hover {
+  background: #cdecdc;
+}
+
+.cc-dance-done.completed {
+  background: #cdecdc;
+  cursor: default;
+}
+
+.cc-dance-success {
+  margin: 0;
+  text-align: center;
+  color: #008578;
+  font-size: 12px;
+}
+
+/* Bottom Navigation */
+
+.cc-dance-bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-dance-explore,
+.cc-dance-finish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-dance-explore {
+  border: 1px solid #95d5bb;
+  background: #f2fbf7;
+  color: #008578;
+}
+
+.cc-dance-explore:hover {
+  background: #dff4e9;
+}
+
+.cc-dance-finish {
+  border: 1px solid #0aa497;
+  background: #0aa497;
+  color: #ffffff;
+}
+
+.cc-dance-finish:hover {
+  background: #008578;
+}
+
+/* Keyboard Accessibility */
+
+.cc-dance-page button:focus-visible,
+.cc-dance-page a:focus-visible,
+.cc-happy-page button:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* Smaller Desktop Screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .cc-dance-heading {
+    padding-top: 20px;
+    margin-bottom: 22px;
+  }
+
+  .cc-dance-container {
+    max-width: 820px;
+    gap: 20px;
+  }
+
+  .cc-dance-player-card,
+  .cc-dance-playlist {
+    padding: 12px;
+  }
+
+  .cc-dance-song-list {
+    gap: 6px;
+  }
+
+  .cc-dance-song {
+    padding: 6px 9px;
+  }
+
+  .cc-dance-message {
+    margin: 15px auto 10px;
+  }
+
+  .cc-dance-bottom {
+    padding-top: 18px;
+  }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+  .cc-dance-page {
+    padding: 18px 16px;
+  }
+
+  .cc-dance-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-dance-heading h1 {
+    font-size: 28px;
+    gap: 8px;
+  }
+
+  .cc-dance-heading h1 svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .cc-dance-heading p {
+    font-size: 14px;
+  }
+
+  .cc-dance-container {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 20px;
+  }
+
+  .cc-dance-player-card,
+  .cc-dance-playlist {
+    padding: 12px;
+  }
+
+  .cc-dance-now-playing h2 {
+    font-size: 19px;
+  }
+
+  .cc-dance-message h3 {
+    font-size: 15px;
+  }
+
+  .cc-dance-message p {
+    font-size: 12px;
+  }
+
+  .cc-dance-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cc-dance-explore,
+  .cc-dance-finish {
+    font-size: 12px;
+    padding: 11px 18px;
+  }
+}
+/* =====================================
+   HAPPY PAGE — FULL IMAGE DISPLAY
+===================================== */
+
+.cc-happy-grid {
+  max-width: 722px;
+  gap: 62px;
+}
+
+.cc-happy-card {
+  padding: 11px;
+  border-radius: 22px;
+}
+
+.cc-happy-image {
+  width: 100%;
+  height: 235px;
+  background: #f5faf7;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.cc-happy-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cc-happy-card:hover .cc-happy-image img {
+  transform: none;
+}
+
+.cc-happy-card-body {
+  padding: 12px 8px 7px;
+}
+
+.cc-happy-card-body h2 {
+  margin-bottom: 7px;
+}
+
+.cc-happy-card-body p {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.cc-happy-heading {
+  margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+  .cc-happy-grid {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+    gap: 24px;
+  }
+
+  .cc-happy-image {
+    height: 220px;
+  }
+
+  .cc-happy-heading {
+    margin-bottom: 30px;
+  }
+}
+/* =====================================
+   DANCE PAGE — THEATRE MODE
+===================================== */
+
+.cc-dance-page {
+  padding: 20px 32px;
+}
+
+/* Heading */
+
+.cc-dance-heading {
+  padding-top: 25px;
+  margin-bottom: 30px;
+}
+
+/* Wider theatre layout */
+
+.cc-dance-container {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  align-items: start;
+  width: 100%;
+  max-width: 1400px;
+  gap: 26px;
+  margin: 0 auto;
+}
+
+/* Remove the white card around YouTube */
+
+.cc-dance-player-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+
+/* Large standalone YouTube screen */
+
+.cc-dance-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.cc-dance-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Song information below the video */
+
+.cc-dance-now-playing {
+  padding: 15px 2px 6px;
+}
+
+.cc-dance-playing-label {
+  display: none;
+}
+
+.cc-dance-now-playing h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.cc-dance-now-playing p {
+  font-size: 14px;
+}
+
+.cc-dance-youtube-icon {
+  display: none;
+}
+
+.cc-dance-youtube-link {
+  margin-top: 4px;
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+/* Keep the playlist card */
+
+.cc-dance-playlist {
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+.cc-dance-playlist-heading {
+  margin-bottom: 16px;
+}
+
+.cc-dance-song-list {
+  gap: 10px;
+}
+
+.cc-dance-song {
+  padding: 12px 10px;
+}
+
+.cc-dance-song-info h3 {
+  font-size: 14px;
+}
+
+.cc-dance-song-info p {
+  font-size: 12px;
+}
+
+.cc-dance-more-music {
+  margin-top: 18px;
+  padding: 11px 14px;
+}
+
+/* Encouraging message */
+
+.cc-dance-message {
+  margin: 20px auto 14px;
+}
+
+.cc-dance-message h3 {
+  font-size: 16px;
+}
+
+/* Completion button */
+
+.cc-dance-completion {
+  margin-bottom: 10px;
+}
+
+/* Bottom navigation */
+
+.cc-dance-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  justify-content: flex-end;
+}
+
+/* Smaller laptop screens */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .cc-dance-container {
+    max-width: 1100px;
+    gap: 22px;
+  }
+
+  .cc-dance-heading {
+    padding-top: 20px;
+    margin-bottom: 22px;
+  }
+
+  .cc-dance-playlist {
+    padding: 14px;
+  }
+
+  .cc-dance-song {
+    padding: 8px 10px;
+  }
+
+  .cc-dance-message {
+    margin: 14px auto 10px;
+  }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .cc-dance-container {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+    gap: 20px;
+  }
+
+  .cc-dance-playlist {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-dance-page {
+    padding: 18px 16px;
+  }
+
+  .cc-dance-heading {
+    padding-top: 50px;
+    margin-bottom: 25px;
+  }
+
+  .cc-dance-video {
+    border-radius: 10px;
+  }
+
+  .cc-dance-now-playing h2 {
+    font-size: 20px;
+  }
+
+  .cc-dance-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+/* HAPPY PAGE — REFINED CARDS */
+
+.cc-happy-grid {
+  max-width: 660px;
+  gap: 62px;
+  margin: 0 auto;
+}
+
+.cc-happy-card {
+  padding: 11px;
+  border-radius: 22px;
+}
+
+.cc-happy-image {
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-happy-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cc-happy-card-body {
+  padding: 13px 8px 8px;
+}
+
+.cc-happy-card-body h2 {
+  margin-bottom: 8px;
+}
+
+.cc-happy-card-body p {
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.cc-happy-heading {
+  margin-bottom: 55px;
+}
+
+@media (max-width: 768px) {
+  .cc-happy-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    gap: 24px;
+  }
+
+  .cc-happy-image {
+    height: 195px;
+  }
+}
+/* DANCE PAGE — REFINED THEATRE MODE */
+
+.cc-dance-container {
+  display: grid;
+  grid-template-columns: minmax(0, 750px) minmax(260px, 320px);
+  max-width: 1096px;
+  width: 100%;
+  gap: 26px;
+  align-items: start;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.cc-dance-player-card {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.cc-dance-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cc-dance-message {
+  margin: 15px auto 12px;
+}
+
+.cc-dance-completion {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .cc-dance-container {
+    grid-template-columns: 1fr;
+    max-width: 700px;
+    gap: 20px;
+  }
+}
+/* Dance Page — Smaller YouTube Player */
+
+.cc-dance-container {
+  grid-template-columns: minmax(0, 562px) minmax(260px, 320px);
+  max-width: 914px;
+  gap: 32px;
+  margin: 0 auto;
+  align-items: start;
+  justify-content: center;
+}
+
+.cc-dance-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cc-dance-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 900px) {
+  .cc-dance-container {
+    grid-template-columns: 1fr;
+    max-width: 562px;
+    gap: 20px;
+  }
+}
+/* HAPPY PAGE — ORIGINAL CARD SIZE */
+
+.cc-happy-grid {
+  max-width: 660px;
+  gap: 62px;
+  margin: 0 auto;
+}
+
+.cc-happy-card {
+  padding: 10px;
+  border-radius: 22px;
+}
+
+.cc-happy-image {
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.cc-happy-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Gratitude Journal photograph */
+
+.cc-happy-card:nth-child(1) .cc-happy-image img {
+  object-position: center 40%;
+}
+
+/* Dance photograph — prioritize the face */
+
+.cc-happy-card:nth-child(2) .cc-happy-image img {
+  object-position: center 10%;
+}
+
+.cc-happy-card:hover .cc-happy-image img {
+  transform: none;
+}
+
+/* Original compact card content */
+
+.cc-happy-card-body {
+  padding: 10px 8px 6px;
+}
+
+.cc-happy-card-body h2 {
+  margin-bottom: 7px;
+}
+
+.cc-happy-card-body p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.cc-happy-card-button {
+  padding: 9px 12px;
+}
+
+.cc-happy-heading {
+  margin-bottom: 65px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .cc-happy-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    gap: 24px;
+  }
+
+  .cc-happy-image {
+    height: 165px;
+  }
+
+  .cc-happy-heading {
+    margin-bottom: 30px;
+  }
+}
+/* =========================================
+   GRATITUDE JOURNAL PAGE
+========================================= */
+
+.cc-gratitude-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back Button */
+
+.cc-gratitude-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Page Heading */
+
+.cc-gratitude-heading {
+  text-align: center;
+  padding-top: 25px;
+  margin-bottom: 40px;
+}
+
+.cc-gratitude-heading h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-gratitude-heading h1 svg {
+  color: #0aa497;
+  font-size: 36px;
+}
+
+.cc-gratitude-heading p {
+  margin: 0;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Main Two-Column Layout */
+
+.cc-gratitude-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   LEFT SIDE — GRATITUDE BENEFITS
+========================================= */
+
+.cc-gratitude-benefits {
+  min-width: 0;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+/* Photograph */
+
+.cc-gratitude-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.cc-gratitude-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Benefits Content */
+
+.cc-gratitude-benefits-content {
+  padding: 18px 7px 8px;
+}
+
+.cc-gratitude-benefits-content h2 {
+  margin: 0 0 20px;
+  color: #103e49;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cc-gratitude-benefit {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.cc-gratitude-benefit:last-child {
+  margin-bottom: 0;
+}
+
+.cc-gratitude-benefit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #d6f3e7;
+  color: #008578;
+  font-size: 23px;
+}
+
+.cc-gratitude-benefit p {
+  margin: 0;
+  color: #103e49;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RIGHT SIDE — JOURNAL PANEL
+========================================= */
+
+.cc-gratitude-journal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+}
+
+/* Date */
+
+.cc-gratitude-date {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 9px;
+  padding: 9px 15px;
+  margin-bottom: 18px;
+  border-radius: 30px;
+  background: #d6f3e7;
+  color: #075c55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-gratitude-date svg {
+  font-size: 17px;
+}
+
+/* Journal Introduction */
+
+.cc-gratitude-intro h2 {
+  margin: 0 0 8px;
+  color: #103e49;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cc-gratitude-intro p {
+  margin: 0 0 20px;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Writing Area */
+
+.cc-gratitude-writing-box {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 260px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #b8d1ca;
+  border-radius: 16px;
+  background: #fcfefd;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.cc-gratitude-writing-box:focus-within {
+  border-color: #0aa497;
+  box-shadow: 0 0 0 3px rgba(10, 164, 151, 0.08);
+}
+
+.cc-gratitude-writing-box textarea {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  padding: 18px 20px 42px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #103e49;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.cc-gratitude-writing-box textarea::placeholder {
+  color: #82989e;
+}
+
+.cc-gratitude-counter {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: #82989e;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* =========================================
+   JOURNAL BUTTONS
+========================================= */
+
+.cc-gratitude-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.cc-gratitude-clear,
+.cc-gratitude-save,
+.cc-gratitude-write-again {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 24px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-gratitude-clear {
+  background: #ffffff;
+  border: 1px solid #95c9bb;
+  color: #008578;
+}
+
+.cc-gratitude-clear:hover:not(:disabled) {
+  background: #edf8f2;
+}
+
+.cc-gratitude-save {
+  background: #008578;
+  border: 1px solid #008578;
+  color: #ffffff;
+}
+
+.cc-gratitude-save:hover:not(:disabled) {
+  background: #006e65;
+}
+
+.cc-gratitude-clear:disabled,
+.cc-gratitude-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SUCCESS STATE
+========================================= */
+
+.cc-gratitude-success {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 340px;
+  padding: 20px;
+  text-align: center;
+}
+
+.cc-gratitude-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #dff4e9;
+  color: #0aa497;
+  font-size: 44px;
+}
+
+.cc-gratitude-success h2 {
+  margin: 0;
+  color: #103e49;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cc-gratitude-success p {
+  max-width: 420px;
+  margin: 0;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cc-gratitude-completed-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-top: 6px;
+  background: #dff4e9;
+  border-radius: 30px;
+  color: #008578;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-gratitude-write-again {
+  margin-top: 8px;
+  background: #ffffff;
+  border: 1px solid #95d5bb;
+  color: #008578;
+}
+
+.cc-gratitude-write-again:hover {
+  background: #edf8f2;
+}
+
+/* =========================================
+   PRIVACY MESSAGE
+========================================= */
+
+.cc-gratitude-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 15px auto 0;
+  color: #608089;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cc-gratitude-privacy svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.cc-gratitude-bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.cc-gratitude-explore,
+.cc-gratitude-finish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-gratitude-explore {
+  background: transparent;
+  border: 1px solid #0aa497;
+  color: #008578;
+}
+
+.cc-gratitude-explore:hover {
+  background: #dff4e9;
+}
+
+.cc-gratitude-finish {
+  background: #0aa497;
+  border: 1px solid #0aa497;
+  color: #ffffff;
+}
+
+.cc-gratitude-finish:hover {
+  background: #008578;
+}
+
+.cc-gratitude-page button:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SMALLER LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+
+  .cc-gratitude-heading {
+    padding-top: 20px;
+    margin-bottom: 28px;
+  }
+
+  .cc-gratitude-container {
+    max-width: 1050px;
+    gap: 20px;
+  }
+
+  .cc-gratitude-image {
+    height: 175px;
+  }
+
+  .cc-gratitude-benefits-content {
+    padding-top: 14px;
+  }
+
+  .cc-gratitude-benefits-content h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .cc-gratitude-benefit {
+    margin-bottom: 12px;
+  }
+
+  .cc-gratitude-journal {
+    padding: 20px;
+  }
+
+  .cc-gratitude-writing-box,
+  .cc-gratitude-writing-box textarea {
+    min-height: 220px;
+  }
+
+  .cc-gratitude-bottom {
+    padding-top: 18px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .cc-gratitude-container {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    gap: 20px;
+  }
+
+  .cc-gratitude-benefits {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .cc-gratitude-image {
+    height: 100%;
+    min-height: 190px;
+  }
+
+  .cc-gratitude-benefits-content {
+    padding: 8px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .cc-gratitude-page {
+    padding: 18px 16px;
+  }
+
+  .cc-gratitude-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-gratitude-heading h1 {
+    font-size: 28px;
+    gap: 10px;
+  }
+
+  .cc-gratitude-heading h1 svg {
+    font-size: 27px;
+  }
+
+  .cc-gratitude-heading p {
+    font-size: 14px;
+  }
+
+  .cc-gratitude-benefits {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cc-gratitude-image {
+    height: 190px;
+  }
+
+  .cc-gratitude-journal {
+    padding: 18px;
+  }
+
+  .cc-gratitude-intro h2 {
+    font-size: 19px;
+  }
+
+  .cc-gratitude-writing-box,
+  .cc-gratitude-writing-box textarea {
+    min-height: 280px;
+  }
+
+  .cc-gratitude-actions {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cc-gratitude-clear,
+  .cc-gratitude-save {
+    padding: 10px 17px;
+    font-size: 13px;
+  }
+
+  .cc-gratitude-bottom {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cc-gratitude-explore,
+  .cc-gratitude-finish {
+    padding: 11px 18px;
+    font-size: 12px;
+  }
+}
+/* =========================================
+   GRATITUDE JOURNAL — SINGLE CARD DESIGN
+========================================= */
+
+.cc-gratitude-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  align-items: stretch;
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+}
+
+/* Remove individual card styling */
+
+.cc-gratitude-benefits,
+.cc-gratitude-journal {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Left section */
+
+.cc-gratitude-image {
+  height: 210px;
+  border-radius: 16px;
+}
+
+.cc-gratitude-benefits-content {
+  padding: 18px 0 0;
+}
+
+.cc-gratitude-benefits-content h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+/* Right section */
+
+.cc-gratitude-journal {
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-gratitude-writing-box,
+.cc-gratitude-writing-box textarea {
+  min-height: 260px;
+}
+
+.cc-gratitude-actions {
+  margin-top: 20px;
+}
+
+/* Smaller laptop screens */
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .cc-gratitude-container {
+    max-width: 1050px;
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .cc-gratitude-image {
+    height: 175px;
+  }
+
+  .cc-gratitude-writing-box,
+  .cc-gratitude-writing-box textarea {
+    min-height: 220px;
+  }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .cc-gratitude-container {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .cc-gratitude-benefits {
+    border: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cc-gratitude-container {
+    padding: 16px;
+  }
+
+  .cc-gratitude-image {
+    height: 190px;
+  }
+
+  .cc-gratitude-writing-box,
+  .cc-gratitude-writing-box textarea {
+    min-height: 280px;
+  }
+}
+/* GRATITUDE JOURNAL — MATCH VENTING JOURNAL */
+
+.cc-gratitude-container {
+  width: 90%;
+  max-width: 900px;
+  padding: 24px 28px;
+  gap: 24px;
+  border-radius: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.cc-gratitude-heading {
+  margin-bottom: 50px;
+}
+
+/* Compact photograph */
+
+.cc-gratitude-image {
+  height: 170px;
+  border-radius: 14px;
+}
+
+/* Gratitude benefits */
+
+.cc-gratitude-benefits-content {
+  padding: 16px 0 0;
+}
+
+.cc-gratitude-benefits-content h2 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.cc-gratitude-benefit {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cc-gratitude-benefit-icon {
+  width: 35px;
+  height: 35px;
+  font-size: 19px;
+}
+
+.cc-gratitude-benefit p {
+  font-size: 13px;
+}
+
+/* Journal writing area */
+
+.cc-gratitude-intro h2 {
+  font-size: 20px;
+}
+
+.cc-gratitude-intro p {
+  font-size: 13px;
+}
+
+.cc-gratitude-writing-box,
+.cc-gratitude-writing-box textarea {
+  min-height: 230px;
+}
+
+.cc-gratitude-actions {
+  margin-top: 16px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 900px) {
+  .cc-gratitude-container {
+    width: 100%;
+    max-width: 650px;
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cc-gratitude-container {
+    padding: 18px;
+  }
+
+  .cc-gratitude-heading {
+    margin-bottom: 28px;
+  }
+}
+/* =========================================
+   ANGRY PAGE — CALMING ILLUSTRATION
+========================================= */
+
+.cc-angry-visual-photo {
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eaf7f0;
+}
+
+.cc-angry-visual-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Align illustration with the guidance */
+
+.cc-angry-pause-content {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 28px;
+}
+
+/* Smaller laptop screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .cc-angry-visual-photo {
+    height: 230px;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .cc-angry-pause-content {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cc-angry-visual-photo {
+    height: 230px;
+  }
+}
+/* =========================================
+   ANGRY PAGE — COMPLETE CSS
+========================================= */
+
+.cc-angry-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back Button */
+
+.cc-angry-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Heading */
+
+.cc-angry-heading {
+  text-align: center;
+  padding-top: 38px;
+  margin-bottom: 50px;
+}
+
+.cc-angry-heading h1 {
+  margin: 0 0 14px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+}
+
+.cc-angry-heading p {
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Main White Card */
+
+.cc-angry-panel {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+}
+
+/* Image and Guidance Layout */
+
+.cc-angry-pause-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 28px;
+}
+
+/* Calming Image */
+
+.cc-angry-visual-photo {
+  width: 100%;
+  height: 260px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eaf7f0;
+}
+
+.cc-angry-visual-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Guidance */
+
+.cc-angry-guidance h2 {
+  margin: 0 0 10px;
+  color: #103e49;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cc-angry-intro {
+  margin: 0 0 20px;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cc-angry-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.cc-angry-tip:last-child {
+  margin-bottom: 0;
+}
+
+.cc-angry-tip svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #008578;
+  font-size: 19px;
+}
+
+.cc-angry-tip p {
+  margin: 0;
+  color: #103e49;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Gentle Reminder */
+
+.cc-angry-reminder {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #edf8f3;
+}
+
+.cc-angry-reminder > svg {
+  flex-shrink: 0;
+  color: #008578;
+  font-size: 30px;
+}
+
+.cc-angry-reminder h3 {
+  margin: 0 0 6px;
+  color: #103e49;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cc-angry-reminder p {
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Ready Section */
+
+.cc-angry-ready-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.cc-angry-ready-section p {
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+  text-align: center;
+}
+
+.cc-angry-ready {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #008578;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-angry-ready:hover {
+  background: #006e65;
+}
+
+/* =========================================
+   STAGE 2 — ACTIVITY SELECTION
+========================================= */
+
+.cc-angry-activity-heading {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.cc-angry-activity-heading h2 {
+  margin: 0 0 10px;
+  color: #103e49;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cc-angry-activity-heading p {
+  margin: 0;
+  color: #608089;
+  font-size: 14px;
+}
+
+/* Activity Cards */
+
+.cc-angry-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cc-angry-activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 200px;
+  padding: 18px 15px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.cc-angry-activity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(30, 80, 65, 0.08);
+}
+
+/* Activity Colours */
+
+.cc-angry-activity-card.blue {
+  background: #e7f5f5;
+  border-color: #d5ecec;
+}
+
+.cc-angry-activity-card.peach {
+  background: #fcf4e8;
+  border-color: #f2e6d4;
+}
+
+.cc-angry-activity-card.purple {
+  background: #f1edf9;
+  border-color: #e5ddf4;
+}
+
+.cc-angry-activity-card.green {
+  background: #e6f5eb;
+  border-color: #d6ecdd;
+}
+
+/* Activity Icons */
+
+.cc-angry-activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 12px;
+}
+
+.cc-angry-activity-icon svg {
+  font-size: 40px;
+}
+
+.cc-angry-activity-card.blue .cc-angry-activity-icon {
+  color: #008578;
+}
+
+.cc-angry-activity-card.peach .cc-angry-activity-icon {
+  color: #ad7736;
+}
+
+.cc-angry-activity-card.purple .cc-angry-activity-icon {
+  color: #8062b2;
+}
+
+.cc-angry-activity-card.green .cc-angry-activity-icon {
+  color: #438b58;
+}
+
+.cc-angry-activity-card h3 {
+  margin: 0 0 8px;
+  color: #103e49;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cc-angry-activity-card p {
+  flex: 1;
+  margin: 0 0 12px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cc-angry-activity-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: #008578;
+  font-size: 18px;
+}
+
+/* I Need More Time */
+
+.cc-angry-more-time {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.cc-angry-more-time button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: transparent;
+  color: #008578;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-angry-more-time button:hover {
+  background: #edf8f3;
+}
+
+/* Safety Message */
+
+.cc-angry-support {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 90%;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+  box-sizing: border-box;
+}
+
+.cc-angry-support > svg {
+  flex-shrink: 0;
+  color: #008578;
+  font-size: 23px;
+}
+
+.cc-angry-support p {
+  margin: 0;
+  color: #608089;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cc-angry-support strong {
+  color: #103e49;
+}
+
+/* Bottom Navigation */
+
+.cc-angry-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-angry-finish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-angry-finish:hover {
+  background: #008578;
+}
+
+.cc-angry-page button:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* Smaller Laptop Screens */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .cc-angry-heading {
+    padding-top: 25px;
+    margin-bottom: 30px;
+  }
+
+  .cc-angry-panel {
+    padding: 20px 24px;
+  }
+
+  .cc-angry-visual-photo {
+    height: 230px;
+  }
+
+  .cc-angry-reminder {
+    margin-top: 18px;
+    padding: 14px 18px;
+  }
+
+  .cc-angry-ready-section {
+    margin-top: 18px;
+  }
+
+  .cc-angry-bottom {
+    padding-top: 18px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cc-angry-panel,
+  .cc-angry-support {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .cc-angry-page {
+    padding: 18px 16px;
+  }
+
+  .cc-angry-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-angry-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-angry-heading p {
+    font-size: 14px;
+  }
+
+  .cc-angry-panel {
+    padding: 18px;
+  }
+
+  .cc-angry-pause-content {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cc-angry-visual-photo {
+    height: 230px;
+  }
+
+  .cc-angry-guidance h2,
+  .cc-angry-activity-heading h2 {
+    font-size: 21px;
+  }
+
+  .cc-angry-activity-grid {
+    gap: 12px;
+  }
+
+  .cc-angry-activity-card {
+    padding: 14px;
+    min-height: 180px;
+  }
+
+  .cc-angry-activity-card h3 {
+    font-size: 14px;
+  }
+
+  .cc-angry-activity-card p {
+    font-size: 12px;
+  }
+
+  .cc-angry-bottom {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   ANGRY PAGE — PHOTOGRAPH ACTIVITY CARDS
+========================================= */
+
+.cc-angry-activity-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cc-angry-activity-card {
+  padding: 10px;
+  min-height: 0;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+/* Activity photographs */
+
+.cc-angry-activity-image {
+  width: 100%;
+  height: 125px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.cc-angry-activity-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep faces visible */
+
+.cc-angry-activity-card:nth-child(1)
+.cc-angry-activity-image img {
+  object-position: center top;
+}
+
+/* Card title */
+
+.cc-angry-activity-card h3 {
+  margin: 0 5px 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Card description */
+
+.cc-angry-activity-card p {
+  flex: 1;
+  margin: 0 5px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Arrow button */
+
+.cc-angry-activity-arrow {
+  width: 32px;
+  height: 32px;
+  margin: 0 4px 4px 0;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 900px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cc-angry-activity-image {
+    height: 150px;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .cc-angry-activity-grid {
+    gap: 12px;
+  }
+
+  .cc-angry-activity-image {
+    height: 115px;
+  }
+
+  .cc-angry-activity-card h3 {
+    font-size: 14px;
+  }
+
+  .cc-angry-activity-card p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ANGRY PAGE — FIX IMAGE CROPPING */
+
+.cc-angry-activity-image {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.cc-angry-activity-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Breathe & Reset — preserve the entire face */
+
+.cc-angry-activity-card:nth-child(1)
+.cc-angry-activity-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Go for a Walk */
+
+.cc-angry-activity-card:nth-child(2)
+.cc-angry-activity-image img {
+  object-position: center;
+}
+
+/* Venting Journal */
+
+.cc-angry-activity-card:nth-child(3)
+.cc-angry-activity-image img {
+  object-position: center 30%;
+}
+
+/* Prevent image zooming on hover */
+
+.cc-angry-activity-card:hover
+.cc-angry-activity-image img {
+  transform: none;
+}
+/* =========================================
+   EXPLORE HOBBIES — ACTIVITY LIBRARY
+========================================= */
+
+.cc-library-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* Back Button */
+
+.cc-library-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Page Heading */
+
+.cc-library-heading {
+  text-align: center;
+  padding-top: 25px;
+  margin-bottom: 32px;
+}
+
+.cc-library-heading h1 {
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-library-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ACTIVITY GRID
+========================================= */
+
+.cc-library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 28px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Individual Cards */
+
+.cc-library-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+}
+
+/* Activity Photographs */
+
+.cc-library-image {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f5fbf8;
+}
+
+.cc-library-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Breathing & Meditation — No Face Cropping */
+
+.cc-library-card:nth-child(2)
+.cc-library-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Dance — No Face Cropping */
+
+.cc-library-card:nth-child(3)
+.cc-library-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Prevent Image Zoom */
+
+.cc-library-card:hover
+.cc-library-image img {
+  transform: none;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.cc-library-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px 7px 5px;
+}
+
+.cc-library-card-body h2 {
+  margin: 0 0 6px;
+  color: #103e49;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cc-library-card-body p {
+  flex: 1;
+  margin: 0 0 12px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Activity Buttons */
+
+.cc-library-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-library-card-button:hover {
+  background: #dff4e9;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.cc-library-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.cc-library-finish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-library-finish:hover {
+  background: #008578;
+}
+
+.cc-library-page button:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SMALLER LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+
+  .cc-library-heading {
+    padding-top: 20px;
+    margin-bottom: 24px;
+  }
+
+  .cc-library-grid {
+    max-width: 850px;
+    gap: 18px 24px;
+  }
+
+  .cc-library-image {
+    height: 120px;
+  }
+
+  .cc-library-card-body {
+    padding: 8px 6px 4px;
+  }
+
+  .cc-library-card-body p {
+    margin-bottom: 9px;
+  }
+
+  .cc-library-bottom {
+    padding-top: 18px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .cc-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+    gap: 20px;
+  }
+
+  .cc-library-image {
+    height: 155px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .cc-library-page {
+    padding: 18px 16px;
+  }
+
+  .cc-library-heading {
+    padding-top: 50px;
+    margin-bottom: 28px;
+  }
+
+  .cc-library-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-library-heading p {
+    font-size: 14px;
+  }
+
+  .cc-library-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    gap: 20px;
+  }
+
+  .cc-library-image {
+    height: 165px;
+  }
+
+  .cc-library-bottom {
+    justify-content: center;
+  }
+}
+
+/* =========================================
+   EXPLORE HOBBIES
+========================================= */
+
+.cc-library-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 32px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.cc-library-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.cc-library-heading {
+  text-align: center;
+  padding-top: 25px;
+  margin-bottom: 25px;
+}
+
+.cc-library-heading h1 {
+  margin: 0 0 12px;
+  color: #103e49;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+}
+
+.cc-library-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #608089;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+.cc-library-categories {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 auto 30px;
+}
+
+.cc-library-category {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 90px;
+  padding: 9px 20px;
+  border: 1px solid #b5dbca;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #527b73;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cc-library-category:hover {
+  background: #e1f4eb;
+  color: #008578;
+}
+
+.cc-library-category.active {
+  background: #008578;
+  border-color: #008578;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 133, 120, 0.12);
+}
+
+/* =========================================
+   ACTIVITY GRID
+========================================= */
+
+.cc-library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px 28px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ACTIVITY CARDS
+========================================= */
+
+.cc-library-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(30, 80, 65, 0.06);
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease;
+}
+
+.cc-library-card:hover {
+  box-shadow: 0 10px 25px rgba(30, 80, 65, 0.12);
+}
+
+/* =========================================
+   ACTIVITY PHOTOGRAPHS
+========================================= */
+
+.cc-library-image {
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f2f8f5;
+}
+
+.cc-library-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Prevent image zoom and face cropping */
+
+.cc-library-card:hover .cc-library-image img {
+  transform: none;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.cc-library-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 11px 7px 5px;
+}
+
+/* Category Labels */
+
+.cc-library-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Active */
+
+.cc-library-tag.active {
+  background: #fcebd9;
+  color: #b77b38;
+}
+
+/* Creative */
+
+.cc-library-tag.creative {
+  background: #eee8fa;
+  color: #8266ad;
+}
+
+/* Social */
+
+.cc-library-tag.social {
+  background: #e3effb;
+  color: #527fa8;
+}
+
+/* Mindful */
+
+.cc-library-tag.mindful {
+  background: #e2f3e9;
+  color: #43866a;
+}
+
+/* Activity Title */
+
+.cc-library-card-body h2 {
+  margin: 0 0 7px;
+  color: #103e49;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Activity Description */
+
+.cc-library-card-body p {
+  flex: 1;
+  margin: 0 0 12px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ACTIVITY BUTTONS
+========================================= */
+
+.cc-library-card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: #f2fbf7;
+  color: #075c55;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cc-library-card-button:hover {
+  background: #dff4e9;
+  border-color: #78c6a7;
+}
+
+.cc-library-card-button svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.cc-library-bottom {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 28px;
+  padding-bottom: 5px;
+}
+
+.cc-library-finish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: 1px solid #0aa497;
+  border-radius: 30px;
+  background: #0aa497;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-library-finish:hover {
+  background: #008578;
+  border-color: #008578;
+}
+
+/* Keyboard Accessibility */
+
+.cc-library-page button:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SMALLER LAPTOP SCREENS
+========================================= */
+
+@media (min-width: 901px) and (max-height: 800px) {
+
+  .cc-library-heading {
+    padding-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .cc-library-categories {
+    margin-bottom: 24px;
+  }
+
+  .cc-library-grid {
+    max-width: 850px;
+    gap: 20px 24px;
+  }
+
+  .cc-library-image {
+    height: 130px;
+  }
+
+  .cc-library-card-body {
+    padding: 9px 6px 4px;
+  }
+
+  .cc-library-card-body p {
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .cc-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+    gap: 20px;
+  }
+
+  .cc-library-image {
+    height: 155px;
+  }
+
+  .cc-library-categories {
+    gap: 8px;
+  }
+
+  .cc-library-category {
+    min-width: 75px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .cc-library-page {
+    padding: 18px 16px;
+  }
+
+  .cc-library-heading {
+    padding-top: 50px;
+    margin-bottom: 22px;
+  }
+
+  .cc-library-heading h1 {
+    font-size: 28px;
+  }
+
+  .cc-library-heading p {
+    font-size: 14px;
+  }
+
+  .cc-library-categories {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cc-library-category {
+    min-width: 0;
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+
+  .cc-library-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    gap: 20px;
+  }
+
+  .cc-library-image {
+    height: 165px;
+  }
+
+  .cc-library-bottom {
+    justify-content: center;
+    padding-top: 25px;
+  }
+}
+/* =========================================
+   EXPLORE HOBBIES — REFINED CARD LAYOUT
+========================================= */
+
+.cc-library-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 960px;
+  column-gap: 50px;
+  row-gap: 36px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Card Size */
+
+.cc-library-card {
+  padding: 10px;
+  border-radius: 22px;
+  min-width: 0;
+}
+
+/* Photograph Container */
+
+.cc-library-image {
+  width: 100%;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Full Width Photographs */
+
+.cc-library-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Coffee Break */
+
+.cc-library-photo.coffee-break {
+  object-position: center 40%;
+}
+
+/* Breathing & Meditation */
+
+.cc-library-photo.stress-relief {
+  object-position: center 10%;
+}
+
+/* Dance It Out */
+
+.cc-library-photo.dance {
+  object-position: center 5%;
+}
+
+/* Go for a Walk */
+
+.cc-library-photo.walking {
+  object-position: center 20%;
+}
+
+/* Venting Journal */
+
+.cc-library-photo.venting-journal {
+  object-position: center 30%;
+}
+
+/* Gratitude Journal */
+
+.cc-library-photo.gratitude-journal {
+  object-position: center 30%;
+}
+
+/* Talk to Someone */
+
+.cc-library-photo.talk-to-someone {
+  object-position: center top;
+}
+
+/* Calm Companion */
+
+.cc-library-photo.calm-companion {
+  object-position: center 20%;
+}
+
+/* Card Content */
+
+.cc-library-card-body {
+  padding: 12px 8px 7px;
+}
+
+.cc-library-card-body h2 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.cc-library-card-body p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.cc-library-card-button {
+  padding: 10px 12px;
+}
+
+/* Spacing Above Cards */
+
+.cc-library-categories {
+  margin-bottom: 38px;
+}
+
+.cc-library-heading {
+  margin-bottom: 28px;
+}
+
+/* No Image Zoom */
+
+.cc-library-card:hover .cc-library-image img {
+  transform: none;
+}
+
+/* Bottom Button Spacing */
+
+.cc-library-bottom {
+  padding-top: 36px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .cc-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 650px;
+    column-gap: 30px;
+    row-gap: 30px;
+  }
+
+  .cc-library-image {
+    height: 175px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .cc-library-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    gap: 28px;
+  }
+
+  .cc-library-image {
+    height: 190px;
+  }
+
+  .cc-library-categories {
+    margin-bottom: 28px;
+  }
+}
+/* EXPLORE HOBBIES — COMPACT CARD HEIGHT */
+
+.cc-library-card {
+  padding: 10px;
+}
+
+/* Slightly shorter photographs */
+
+.cc-library-image {
+  height: 160px;
+}
+
+/* Reduce internal spacing */
+
+.cc-library-card-body {
+  padding: 9px 7px 5px;
+}
+
+.cc-library-tag {
+  padding: 3px 9px;
+  margin-bottom: 6px;
+}
+
+.cc-library-card-body h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.cc-library-card-body p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* Slightly smaller buttons */
+
+.cc-library-card-button {
+  padding: 8px 12px;
+}
+
+/* Maintain generous spacing between cards */
+
+.cc-library-grid {
+  column-gap: 50px;
+  row-gap: 36px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .cc-library-grid {
+    gap: 30px;
+  }
+
+  .cc-library-image {
+    height: 160px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .cc-library-grid {
+    gap: 28px;
+  }
+
+  .cc-library-image {
+    height: 175px;
+  }
+}
+/* =========================================
+   ANGRY PAGE — UPDATED ACTIVITY CARDS
+========================================= */
+
+.cc-angry-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+/* Activity Cards */
+
+.cc-angry-activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  padding: 11px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  cursor: default;
+}
+
+/* Preserve Pastel Colours */
+
+.cc-angry-activity-card.blue {
+  background: #e7f5f5;
+  border: 1px solid #d5ecec;
+}
+
+.cc-angry-activity-card.peach {
+  background: #fcf4e8;
+  border: 1px solid #f2e6d4;
+}
+
+.cc-angry-activity-card.purple {
+  background: #f1edf9;
+  border: 1px solid #e5ddf4;
+}
+
+/* Activity Photographs */
+
+.cc-angry-activity-image {
+  width: 100%;
+  height: 155px;
+  overflow: hidden;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+
+.cc-angry-activity-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Breathing — Prioritize Face Visibility */
+
+.cc-angry-activity-card:nth-child(1)
+.cc-angry-activity-image img {
+  object-fit: cover;
+  object-position: center 10%;
+}
+
+/* Walking Photograph */
+
+.cc-angry-activity-card:nth-child(2)
+.cc-angry-activity-image img {
+  object-position: center;
+}
+
+/* Venting Journal Photograph */
+
+.cc-angry-activity-card:nth-child(3)
+.cc-angry-activity-image img {
+  object-position: center 30%;
+}
+
+/* Activity Title */
+
+.cc-angry-activity-card h3 {
+  margin: 0 5px 7px;
+  color: #103e49;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Activity Description */
+
+.cc-angry-activity-card p {
+  flex: 1;
+  margin: 0 5px 14px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   INDIVIDUAL ACTIVITY BUTTONS
+========================================= */
+
+.cc-angry-activity-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 1px solid #95d5bb;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #075c55;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-angry-activity-button:hover {
+  background: #dff4e9;
+  border-color: #78c6a7;
+}
+
+.cc-angry-activity-button svg {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Prevent Card Movement and Image Zoom */
+
+.cc-angry-activity-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.cc-angry-activity-card:hover
+.cc-angry-activity-image img {
+  transform: none;
+}
+
+/* Spacing */
+
+.cc-angry-activity-heading {
+  margin-bottom: 30px;
+}
+
+.cc-angry-more-time {
+  margin-top: 30px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cc-angry-activity-image {
+    height: 160px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .cc-angry-activity-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 24px;
+  }
+
+  .cc-angry-activity-image {
+    height: 175px;
+  }
+
+  .cc-angry-activity-card h3 {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   CALMCAMPUS — PROFILE DASHBOARD
+========================================= */
+
+.cc-profile-page {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 30px 36px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #f5fbf8 0%,
+    #e3f6ef 50%,
+    #f5fbf8 100%
+  );
+  color: #103e49;
+}
+
+.cc-profile-page *,
+.cc-profile-page *::before,
+.cc-profile-page *::after {
+  box-sizing: border-box;
+}
+
+.cc-profile-page button,
+.cc-profile-page input,
+.cc-profile-page select {
+  font-family: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.cc-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.cc-profile-welcome h1 {
+  margin: 0 0 9px;
+  font-size: clamp(25px, 2.6vw, 36px);
+  font-weight: 700;
+  color: #103e49;
+  letter-spacing: -0.7px;
+}
+
+.cc-profile-welcome p {
+  margin: 0;
+  color: #608089;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cc-profile-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 1px solid #cfe5db;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #008578;
+  cursor: pointer;
+}
+
+.cc-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d9f0e5;
+  color: #008578;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cc-profile-account-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.cc-profile-account-info strong {
+  color: #103e49;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cc-profile-account-info span {
+  color: #608089;
+  font-size: 11px;
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.cc-profile-top-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.cc-profile-middle-grid,
+.cc-profile-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.cc-profile-card {
+  min-width: 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px rgba(30, 80, 65, 0.045);
+}
+
+.cc-profile-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-profile-card h2 svg {
+  flex-shrink: 0;
+  color: #008578;
+  font-size: 21px;
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.cc-profile-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 180px;
+  overflow: hidden;
+  padding: 24px 28px;
+  border: 1px solid #c9e4d7;
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e5f4eb 0%,
+      rgba(229, 244, 235, 0.97) 35%,
+      rgba(229, 244, 235, 0.7) 60%,
+      rgba(229, 244, 235, 0.05) 100%
+    ),
+    url("/images/profile-banner.jpg") center right / cover;
+}
+
+.cc-profile-banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 80%;
+}
+
+.cc-profile-banner-label {
+  color: #43866a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.cc-profile-banner h2 {
+  margin: 10px 0 9px;
+  color: #103e49;
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 700;
+}
+
+.cc-profile-banner p {
+  margin: 0 0 18px;
+  color: #527b73;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.cc-profile-primary,
+.cc-profile-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 21px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cc-profile-primary {
+  background: #008578;
+  color: #ffffff;
+  border: 1px solid #008578;
+}
+
+.cc-profile-primary:hover {
+  background: #006e64;
+}
+
+.cc-profile-outline {
+  background: #f5fbf8;
+  color: #008578;
+  border: 1px solid #95d5bb;
+}
+
+.cc-profile-outline:hover {
+  background: #dff4e9;
+}
+
+.cc-profile-primary:disabled,
+.cc-profile-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cc-profile-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 0;
+  background: transparent;
+  border: none;
+  color: #008578;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cc-profile-text-button:hover {
+  color: #005c52;
+  text-decoration: underline;
+}
+
+/* =========================================
+   OVERALL GOAL PROGRESS
+========================================= */
+
+.cc-profile-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cc-profile-progress p {
+  margin: 19px 0 14px;
+  color: #527b73;
+  font-size: 14px;
+}
+
+.cc-profile-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cc-profile-progress-track {
+  flex: 1;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e7eeeb;
+}
+
+.cc-profile-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #69c69d,
+    #008578
+  );
+  transition: width 0.4s ease;
+}
+
+.cc-profile-progress-row strong {
+  color: #008578;
+  font-size: 17px;
+}
+
+.cc-profile-progress-note {
+  margin-top: 14px;
+  color: #608089;
+  font-size: 12px;
+}
+
+/* =========================================
+   WELLNESS STATISTICS
+========================================= */
+
+.cc-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.cc-profile-stat {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+  padding: 17px 20px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+}
+
+.cc-profile-stat.green {
+  background: #eaf7ef;
+  border-color: #d2e9dc;
+}
+
+.cc-profile-stat.purple {
+  background: #f1edf9;
+  border-color: #e5ddf4;
+}
+
+.cc-profile-stat.peach {
+  background: #fcf4e8;
+  border-color: #f0e4d1;
+}
+
+.cc-profile-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 51px;
+  height: 51px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+.cc-profile-stat.green .cc-profile-stat-icon {
+  background: #d5eee1;
+  color: #008578;
+}
+
+.cc-profile-stat.purple .cc-profile-stat-icon {
+  background: #e6daf6;
+  color: #8266ad;
+}
+
+.cc-profile-stat.peach .cc-profile-stat-icon {
+  background: #f7e5ca;
+  color: #b77b38;
+}
+
+.cc-profile-stat h2 {
+  margin: 0 0 4px;
+  font-size: 29px;
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-profile-stat p {
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CARD HEADINGS
+========================================= */
+
+.cc-profile-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cc-profile-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* =========================================
+   PERSONAL GOALS
+========================================= */
+
+.cc-profile-goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-profile-goal {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #e7efeb;
+  border-radius: 11px;
+  background: #f6f9f7;
+  transition: background 0.2s ease;
+}
+
+.cc-profile-goal.completed {
+  background: #e6f5eb;
+  border-color: #d5eadd;
+}
+
+.cc-profile-goal input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #008578;
+  cursor: pointer;
+}
+
+.cc-profile-goal-icon {
+  flex-shrink: 0;
+  color: #43866a;
+  font-size: 18px;
+}
+
+.cc-profile-goal-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #103e49;
+}
+
+.cc-profile-goal.completed .cc-profile-goal-title {
+  color: #527b73;
+}
+
+.cc-profile-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 28px;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #78948b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cc-profile-icon-button:hover {
+  background: #dcefe5;
+  color: #008578;
+}
+
+.cc-profile-icon-button.delete:hover {
+  background: #fce9e9;
+  color: #b95353;
+}
+
+.cc-profile-small-note {
+  margin: 17px 0 0;
+  font-size: 11px;
+  color: #608089;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MOOD OVERVIEW
+========================================= */
+
+.cc-profile-select {
+  max-width: 130px;
+  padding: 7px 10px;
+  border: 1px solid #cfe5db;
+  border-radius: 8px;
+  background: #f8fcfa;
+  color: #527b73;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cc-profile-chart {
+  width: 100%;
+  min-width: 0;
+  height: 210px;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.cc-profile-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.cc-profile-mood-empty {
+  min-height: 210px;
+}
+
+.cc-profile-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e8f5ed;
+  color: #43866a;
+  font-size: 23px;
+}
+
+.cc-profile-empty h3 {
+  margin: 3px 0;
+  font-size: 15px;
+  color: #103e49;
+}
+
+.cc-profile-empty p {
+  max-width: 290px;
+  margin: 0;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RECENT ACTIVITIES
+========================================= */
+
+.cc-profile-activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-profile-activity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7efeb;
+}
+
+.cc-profile-activity:first-child {
+  padding-top: 0;
+}
+
+.cc-profile-activity:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cc-profile-activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e6f5ed;
+  color: #008578;
+  font-size: 18px;
+}
+
+.cc-profile-activity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-profile-activity-info h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #103e49;
+  overflow-wrap: anywhere;
+}
+
+.cc-profile-activity-info span {
+  font-size: 11px;
+  color: #608089;
+}
+
+.cc-profile-completed-icon {
+  flex-shrink: 0;
+  color: #50aa78;
+  font-size: 19px;
+}
+
+/* =========================================
+   INTERESTS
+========================================= */
+
+.cc-profile-interest-description {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #608089;
+}
+
+.cc-profile-interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cc-profile-interest {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 25px;
+  background: #e8f5ed;
+  color: #327d73;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.cc-profile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 0 8px;
+  color: #608089;
+}
+
+.cc-profile-footer svg {
+  color: #008578;
+}
+
+.cc-profile-footer p {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.cc-profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 62, 73, 0.3);
+  backdrop-filter: blur(3px);
+}
+
+.cc-profile-modal {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid #cfe5db;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(16, 62, 73, 0.15);
+}
+
+.cc-profile-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #edf7f1;
+  color: #008578;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cc-profile-modal h2 {
+  margin: 0 30px 10px 0;
+  color: #103e49;
+  font-size: 23px;
+}
+
+.cc-profile-modal p {
+  margin: 0 0 22px;
+  color: #608089;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cc-profile-modal label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #103e49;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cc-profile-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c5d9d6;
+  border-radius: 10px;
+  background: #f9fcfa;
+  color: #103e49;
+  font-size: 14px;
+  outline: none;
+}
+
+.cc-profile-input:focus {
+  border-color: #008578;
+  box-shadow: 0 0 0 3px rgba(0, 133, 120, 0.1);
+}
+
+.cc-profile-input[readonly] {
+  color: #78948b;
+  background: #f0f4f2;
+}
+
+.cc-profile-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.cc-profile-error {
+  margin-top: 14px !important;
+  color: #b95353 !important;
+}
+
+/* Interest Selection */
+
+.cc-profile-interest-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cc-profile-interest-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #dce9e3;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #103e49;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cc-profile-interest-option.selected {
+  background: #e5f5ec;
+  border-color: #008578;
+  color: #008578;
+}
+
+.cc-profile-interest-option svg {
+  flex-shrink: 0;
+}
+
+/* Accessibility */
+
+.cc-profile-page button:focus-visible,
+.cc-profile-page select:focus-visible,
+.cc-profile-page input:focus-visible {
+  outline: 2px solid #008578;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SMALLER LAPTOPS
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .cc-profile-page {
+    padding: 24px;
+  }
+
+  .cc-profile-top-grid,
+  .cc-profile-middle-grid,
+  .cc-profile-bottom-grid,
+  .cc-profile-stats {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .cc-profile-card {
+    padding: 18px;
+  }
+
+  .cc-profile-stat {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .cc-profile-card h2 {
+    font-size: 16px;
+  }
+
+  .cc-profile-goal {
+    gap: 8px;
+    padding: 9px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
+
+  .cc-profile-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-profile-middle-grid,
+  .cc-profile-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-profile-banner {
+    min-height: 175px;
+  }
+
+  .cc-profile-stat {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cc-profile-header {
+    align-items: flex-start;
+  }
+
+  .cc-profile-account-info {
+    display: none;
+  }
+
+  .cc-profile-account > svg {
+    display: none;
+  }
+
+  .cc-profile-account {
+    padding: 4px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .cc-profile-page {
+    padding: 20px 15px;
+  }
+
+  .cc-profile-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .cc-profile-welcome h1 {
+    font-size: 24px;
+  }
+
+  .cc-profile-welcome p {
+    font-size: 12px;
+  }
+
+  .cc-profile-banner {
+    padding: 22px 18px;
+  }
+
+  .cc-profile-banner-content {
+    max-width: 95%;
+  }
+
+  .cc-profile-stats {
+    gap: 8px;
+  }
+
+  .cc-profile-stat {
+    padding: 12px 6px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .cc-profile-stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .cc-profile-stat h2 {
+    font-size: 23px;
+  }
+
+  .cc-profile-stat p {
+    font-size: 10px;
+  }
+
+  .cc-profile-card {
+    padding: 16px;
+    border-radius: 17px;
+  }
+
+  .cc-profile-card-heading {
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .cc-profile-goal-title {
+    font-size: 12px;
+  }
+
+  .cc-profile-modal {
+    padding: 24px 18px;
+  }
+
+  .cc-profile-interest-options {
+    gap: 8px;
+  }
+
+  .cc-profile-interest-option {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+/* =========================================
+   PROFILE DASHBOARD — UPDATED IMAGE BANNER
+========================================= */
+
+.cc-profile-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(30, 80, 65, 0.045);
+}
+
+/* Plain Dashboard Image */
+
+.cc-profile-banner-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Banner Text */
+
+.cc-profile-banner-content {
+  position: static;
+  max-width: 100%;
+  padding: 18px 22px;
+}
+
+.cc-profile-banner h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-profile-banner p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #608089;
+  line-height: 1.6;
+}
+
+.cc-profile-banner .cc-profile-primary {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .cc-profile-banner-image {
+    height: 180px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .cc-profile-banner-image {
+    height: 150px;
+  }
+
+  .cc-profile-banner-content {
+    padding: 16px;
+  }
+
+  .cc-profile-banner h2 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   PROFILE DASHBOARD — FINAL REVISED LAYOUT
+========================================= */
+
+/* Equal width dashboard cards */
+
+.cc-profile-top-grid,
+.cc-profile-middle-grid,
+.cc-profile-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+/* =========================================
+   WELCOME CARD
+========================================= */
+
+.cc-profile-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #cfe5db;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(30, 80, 65, 0.045);
+}
+
+/* Show the middle portion of the photograph */
+
+.cc-profile-banner-image {
+  display: block;
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+/* Welcome card content */
+
+.cc-profile-banner-content {
+  position: static;
+  max-width: 100%;
+  padding: 16px 22px;
+}
+
+.cc-profile-banner h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #103e49;
+}
+
+.cc-profile-banner p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #608089;
+  line-height: 1.6;
+}
+
+.cc-profile-banner .cc-profile-primary {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+/* =========================================
+   MOOD OVERVIEW
+========================================= */
+
+.cc-profile-top-grid > .cc-profile-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cc-profile-chart {
+  width: 100%;
+  height: 210px;
+  min-height: 210px;
+  flex: 1;
+}
+
+.cc-profile-mood-empty {
+  flex: 1;
+  min-height: 190px;
+}
+
+.cc-profile-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* =========================================
+   GOALS AND RECENT ACTIVITIES
+========================================= */
+
+.cc-profile-middle-grid > .cc-profile-card {
+  min-width: 0;
+}
+
+/* =========================================
+   PROGRESS CARD
+========================================= */
+
+.cc-profile-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 170px;
+}
+
+.cc-profile-progress p {
+  margin: 20px 0 14px;
+}
+
+.cc-profile-progress-note {
+  margin-top: 14px;
+}
+
+/* =========================================
+   SMALLER LAPTOPS
+========================================= */
+
+@media (max-width: 1200px) {
+  .cc-profile-top-grid,
+  .cc-profile-middle-grid,
+  .cc-profile-bottom-grid {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
+  .cc-profile-top-grid,
+  .cc-profile-middle-grid,
+  .cc-profile-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .cc-profile-banner-image {
+    height: 180px;
+    object-position: center 65%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .cc-profile-banner-image {
+    height: 150px;
+    object-position: center 65%;
+  }
+
+  .cc-profile-banner-content {
+    padding: 16px;
+  }
+
+  .cc-profile-banner h2 {
+    font-size: 20px;
+  }
+
+  .cc-profile-banner p {
+    font-size: 12px;
+  }
+
+  .cc-profile-chart {
+    height: 200px;
+    min-height: 200px;
+  }
+}
+/* ========================================
+   KINDNESS RIPPLE - COMPACT SCREEN LAYOUT
+======================================== */
+
+.kr-page {
+  height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.kr-container {
+  width: 100%;
+  max-width: 950px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kr-header {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.kr-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.kr-header h1 {
+  font-size: clamp(28px, 4vh, 38px);
+  margin: 8px 0;
+}
+
+.kr-header p {
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 650px;
+}
+
+/* Responsive ripple animation size */
+
+.kr-water {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 390px;
+  max-height: 390px;
+  margin: 4px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.kr-water svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+
+/* Compact quote */
+
+.kr-message {
+  flex-shrink: 0;
+  font-size: clamp(18px, 2.6vh, 24px);
+  margin: 4px auto 14px;
+  line-height: 1.4;
+}
+
+/* Compact animation button */
+
+.kr-controls {
+  flex-shrink: 0;
+}
+
+.kr-release-btn {
+  padding: 11px 24px;
+  font-size: 13px;
+}
+
+.kr-values {
+  flex-shrink: 0;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 15px 0 12px;
+}
+
+/* Navigation footer */
+
+.kr-footer {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 850px;
+  padding-top: 14px;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+.kr-back-btn,
+.kr-forward-btn {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+/* Smaller laptop screens */
+
+@media (max-height: 800px) and (min-width: 601px) {
+  .kr-page {
+    padding: 16px 28px;
+  }
+
+  .kr-water {
+    max-width: 340px;
+    max-height: 340px;
+  }
+
+  .kr-header h1 {
+    font-size: 32px;
+  }
+
+  .kr-message {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .kr-values {
+    margin: 12px 0;
+  }
+}
+
+/* Mobile and very short screens */
+
+@media (max-width: 600px), (max-height: 550px) {
+  .kr-page {
+    height: auto;
+    min-height: 100dvh;
+    padding: 24px 16px;
+  }
+
+  .kr-container {
+    height: auto;
+  }
+
+  .kr-water {
+    flex: none;
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    aspect-ratio: 400 / 390;
+  }
+
+  .kr-header h1 {
+    font-size: 30px;
+  }
+
+  .kr-header p {
+    font-size: 13px;
+  }
+
+  .kr-message {
+    font-size: 19px;
+  }
+
+  .kr-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .kr-back-btn,
+  .kr-forward-btn {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
 

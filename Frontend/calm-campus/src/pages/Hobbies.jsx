@@ -1,385 +1,331 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import ActivityCard from "../components/ActivityCard";
 
-// All available hobbies
-const activities = [
-  {
-    id: "art",
-    title: "Art & Painting",
-    description: "Express yourself through colors.",
-    icon: "🎨",
-    category: "Creative",
-    color: "creative",
-  },
-  {
-    id: "sports",
-    title: "Sports & Fitness",
-    description: "Move, play, and recharge your energy.",
-    icon: "👟",
-    category: "Sports",
-    color: "sports",
-  },
-  {
-    id: "music",
-    title: "Music & Singing",
-    description: "Find your rhythm and unwind.",
-    icon: "🎧",
-    category: "Music",
-    color: "music",
-  },
-  {
-    id: "social",
-    title: "Meet New Friends",
-    description: "Connect through shared interests.",
-    icon: "☕",
-    category: "Social",
-    color: "social",
-  },
-  {
-    id: "wellness",
-    title: "Yoga & Mindfulness",
-    description: "Relax your mind and body.",
-    icon: "🧘‍♀️",
-    category: "Wellness",
-    color: "wellness",
-  },
-  {
-    id: "journal",
-    title: "Journaling",
-    description: "Put your thoughts into words.",
-    icon: "📖",
-    category: "Creative",
-    color: "journal",
-  },
-];
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiCoffee,
+  FiWind,
+  FiMusic,
+  FiSun,
+  FiEdit3,
+  FiHeart,
+  FiMessageCircle,
+  FiUsers,
+} from "react-icons/fi";
 
-// Filter categories
+// Activity Images
+
+import coffeeImage from "../assets/coffee-break.jpg";
+import breathingImage from "../assets/breathing.jpg";
+import danceImage from "../assets/dance.jpg";
+import walkingImage from "../assets/walking.jpg";
+import ventingImage from "../assets/venting-journal.jpg";
+import gratitudeImage from "../assets/gratitude-journal.jpg";
+import talkImage from "../assets/talk-to-someone.jpg";
+import companionImage from "../assets/calm-companion.jpg";
+
+// Categories
+
 const categories = [
-  { name: "All", icon: "▦" },
-  { name: "Creative", icon: "🎨" },
-  { name: "Sports", icon: "🏃" },
-  { name: "Music", icon: "♫" },
-  { name: "Social", icon: "♧" },
-  { name: "Wellness", icon: "🪷" },
+  "All",
+  "Active",
+  "Creative",
+  "Social",
+  "Mindful",
 ];
 
-// Recommendations based on the selected emotion
-const moodRecommendations = {
-  Angry: {
-    emoji: "😠",
-    title: "Feeling Angry?",
-    message: "Move your body.",
-    category: "Sports",
-    activityId: "sports",
-  },
-  Lonely: {
-    emoji: "🥺",
-    title: "Feeling Lonely?",
-    message: "Connect with others.",
-    category: "Social",
-    activityId: "social",
-  },
-  Sad: {
-    emoji: "😔",
-    title: "Feeling Sad?",
-    message: "Try something creative.",
-    category: "Creative",
-    activityId: "art",
-  },
-  Happy: {
-    emoji: "😊",
-    title: "Feeling Happy?",
-    message: "Enjoy what you love.",
-    category: "All",
-    activityId: null,
-  },
-  "Not Sure": {
-    emoji: "🤷‍♀️",
-    title: "Not Sure?",
-    message: "Explore at your own pace.",
-    category: "All",
-    activityId: null,
-  },
-  "Exam Stress": {
-    emoji: "📚",
-    title: "Feeling Stressed?",
-    message: "Take a mindful break.",
-    category: "Wellness",
-    activityId: "wellness",
-  },
-};
+// Activities
 
-function Hobbies() {
+const hobbies = [
+  {
+    title: "Coffee Break",
+    description: "Enjoy a warm drink and a peaceful moment.",
+    button: "Take a Break",
+    image: coffeeImage,
+    icon: FiCoffee,
+    category: "Mindful",
+    route: "/coffee-break",
+    position: "center",
+  },
+  {
+    title: "Breathing & Meditation",
+    description: "Slow down and reconnect with yourself.",
+    button: "Find Your Calm",
+    image: breathingImage,
+    icon: FiWind,
+    category: "Mindful",
+    route: "/stress-relief",
+    position: "center",
+    preserveImage: true,
+  },
+  {
+    title: "Dance It Out",
+    description: "Lift your spirits with music and movement.",
+    button: "Let's Dance",
+    image: danceImage,
+    icon: FiMusic,
+    category: "Active",
+    route: "/dance",
+    position: "center top",
+    preserveImage: true,
+  },
+  {
+    title: "Go for a Walk",
+    description: "Enjoy some fresh air and gentle movement.",
+    button: "Let's Walk",
+    image: walkingImage,
+    icon: FiSun,
+    category: "Active",
+    route: "/walking",
+    position: "center",
+  },
+  {
+    title: "Venting Journal",
+    description: "Let your thoughts and feelings flow freely.",
+    button: "Start Writing",
+    image: ventingImage,
+    icon: FiEdit3,
+    category: "Creative",
+    route: "/venting-journal",
+    position: "center",
+  },
+  {
+    title: "Gratitude Journal",
+    description: "Appreciate the little moments in your life.",
+    button: "Practice Gratitude",
+    image: gratitudeImage,
+    icon: FiHeart,
+    category: "Creative",
+    route: "/gratitude-journal",
+    position: "center",
+  },
+  {
+    title: "Talk to Someone",
+    description: "Reconnect with someone you trust.",
+    button: "Connect Now",
+    image: talkImage,
+    icon: FiUsers,
+    category: "Social",
+    route: "/talk-to-someone",
+    position: "center top",
+    preserveImage: true,
+  },
+  {
+    title: "Calm Companion",
+    description: "A supportive space to express your feelings.",
+    button: "Let's Talk",
+    image: companionImage,
+    icon: FiMessageCircle,
+    category: "Social",
+    route: "/calm-companion",
+    position: "center",
+    preserveImage: true,
+  },
+];
+
+export default function Hobbies() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Receive the mood selected on the Emotion Check-In page
-  const mood = location.state?.mood || "";
+  const mood = location.state?.mood || null;
+  const activities = location.state?.activities || [];
+  const previousPage = location.state?.from || "/checkin";
 
-  const recommendation = moodRecommendations[mood];
-
-  // State management
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedActivities, setSelectedActivities] = useState([]);
-  const [showRecommendation, setShowRecommendation] = useState(true);
-  const [activeActivity, setActiveActivity] = useState(null);
-
-  // Filter activities by category
-  const visibleActivities = activities.filter(
-    (activity) =>
-      activeCategory === "All" ||
-      activity.category === activeCategory
+  const [selectedCategory, setSelectedCategory] = useState(
+    location.state?.selectedCategory || "All"
   );
 
-  // Select or deselect a hobby
-  const toggleActivity = (id) => {
-    setSelectedActivities((previous) =>
-      previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id]
-    );
-  };
+  // Filter Activities
 
-  // Open an activity
-  const handleExplore = (activity) => {
-    if (activity.id === "wellness") {
-      // Reuse the existing Breathing & Meditation page
-      navigate("/stress-relief", {
-        state: {
-          mood,
-          from: "/hobbies",
-        },
-      });
-      return;
-    }
+  const filteredHobbies =
+    selectedCategory === "All"
+      ? hobbies
+      : hobbies.filter(
+          (hobby) => hobby.category === selectedCategory
+        );
 
-    // Show the details popup for other hobbies
-    setActiveActivity(activity);
-  };
+  // Open Selected Activity
 
-  // Select an activity from the popup
-  const handleChooseActivity = () => {
-    if (!activeActivity) return;
-
-    setSelectedActivities((previous) =>
-      previous.includes(activeActivity.id)
-        ? previous
-        : [...previous, activeActivity.id]
-    );
-
-    setActiveActivity(null);
-  };
-
-  // Apply a personalized recommendation
-  const handleRecommendation = () => {
-    if (!recommendation) return;
-
-    setActiveCategory(recommendation.category);
-
-    if (recommendation.activityId) {
-      setSelectedActivities((previous) =>
-        previous.includes(recommendation.activityId)
-          ? previous
-          : [...previous, recommendation.activityId]
-      );
-    }
-  };
-
-  // Continue to Reflection
-  const handleDone = () => {
-    const chosenActivities = selectedActivities
-      .map((id) => activities.find((activity) => activity.id === id))
-      .filter(Boolean)
-      .map((activity) => activity.title);
-
-    navigate("/reflection", {
+  const handleActivity = (route) => {
+    navigate(route, {
       state: {
         mood,
-        activities: chosenActivities,
+        activities,
+        from: "/hobbies",
+        selectedCategory,
+      },
+    });
+  };
+
+  // Back Navigation
+
+  const handleBack = () => {
+    navigate(
+      previousPage === "/hobbies"
+        ? "/checkin"
+        : previousPage,
+      {
+        state: {
+          mood,
+          activities,
+          ready: previousPage === "/angry",
+        },
+      }
+    );
+  };
+
+  // Finish and Reflect
+
+  const handleFinish = () => {
+    navigate("/kindness-ripple", {
+      state: {
+        mood,
+        activities,
+        from: "/hobbies",
       },
     });
   };
 
   return (
-    <main className="hobbies-page">
-      {/* Decorative background */}
-      <div className="hobbies-background-shape hobbies-shape-one" />
-      <div className="hobbies-background-shape hobbies-shape-two" />
+    <main className="cc-library-page">
 
-      {/* Back button: Logo is now in the shared Navbar */}
-      <header className="hobbies-header">
-        <button
-          type="button"
-          className="hobbies-back-btn"
-          onClick={() =>
-            navigate("/checkin", {
-              state: { mood },
-            })
-          }
-        >
-          ← Back
-        </button>
+      {/* Back Button */}
+
+      <button
+        type="button"
+        className="cc-library-back"
+        onClick={handleBack}
+      >
+        <FiArrowLeft />
+        Back
+      </button>
+
+      {/* Page Heading */}
+
+      <header className="cc-library-heading">
+
+        <h1>Explore Hobbies 🌿</h1>
+
+        <p>
+          Find activities that match your mood,
+          interests, and routine.
+        </p>
+
       </header>
 
-      {/* Personalized mood recommendation */}
-      {recommendation && showRecommendation && (
-        <aside className="hobbies-recommendation">
-          <span
-            className="recommendation-emoji"
-            aria-hidden="true"
-          >
-            {recommendation.emoji}
-          </span>
+      {/* Category Filters */}
 
-          <div className="recommendation-copy">
-            <strong>{recommendation.title}</strong>
+      <div
+        className="cc-library-categories"
+        role="group"
+        aria-label="Filter activities by category"
+      >
 
-            <span>Recommendation:</span>
-
-            <button
-              type="button"
-              className="recommendation-action"
-              onClick={handleRecommendation}
-            >
-              {recommendation.message}
-            </button>
-          </div>
+        {categories.map((category) => (
 
           <button
             type="button"
-            className="recommendation-close"
-            onClick={() => setShowRecommendation(false)}
-            aria-label="Dismiss recommendation"
+            key={category}
+            className={`cc-library-category ${
+              selectedCategory === category
+                ? "active"
+                : ""
+            }`}
+            aria-pressed={selectedCategory === category}
+            onClick={() => setSelectedCategory(category)}
           >
-            ×
+            {category}
           </button>
-        </aside>
-      )}
 
-      {/* Main content */}
-      <section className="hobbies-content">
-        <div className="hobbies-title">
-          <h1>Explore Hobbies</h1>
+        ))}
 
-          <p>
-            Find activities that match your mood and help you feel better.
-          </p>
-        </div>
+      </div>
 
-        {/* Category filters */}
-        <div
-          className="hobbies-filters"
-          aria-label="Activity categories"
-        >
-          {categories.map((category) => (
-            <button
-              type="button"
-              key={category.name}
-              className={`hobbies-filter ${
-                activeCategory === category.name ? "active" : ""
-              }`}
-              onClick={() => setActiveCategory(category.name)}
-              aria-pressed={activeCategory === category.name}
+      {/* Activity Cards */}
+
+      <section className="cc-library-grid">
+
+        {filteredHobbies.map((hobby) => {
+
+          const Icon = hobby.icon;
+
+          return (
+
+            <article
+              className="cc-library-card"
+              key={hobby.title}
             >
-              <span aria-hidden="true">
-                {category.icon}
-              </span>
 
-              {category.name}
-            </button>
-          ))}
-        </div>
+              {/* Activity Image */}
 
-        {/* Hobby cards */}
-        <div className="hobbies-grid">
-          {visibleActivities.map((activity) => (
-            <ActivityCard
-              key={activity.id}
-              activity={activity}
-              selected={selectedActivities.includes(activity.id)}
-              onSelect={toggleActivity}
-              onExplore={handleExplore}
-            />
-          ))}
-        </div>
+              <div className="cc-library-image">
 
-        {/* Done button */}
-        <button
-          type="button"
-          className="hobbies-done-btn"
-          onClick={handleDone}
-        >
-          Done <span aria-hidden="true">→</span>
-        </button>
+              <img
+              src={hobby.image}
+              alt={hobby.title}
+              className={`cc-library-photo ${
+              hobby.route.replace("/", "")
+              }`}
+              />
+              </div>
+
+              {/* Activity Details */}
+
+              <div className="cc-library-card-body">
+
+                <span
+                  className={`cc-library-tag ${hobby.category.toLowerCase()}`}
+                >
+                  {hobby.category}
+                </span>
+
+                <h2>{hobby.title}</h2>
+
+                <p>{hobby.description}</p>
+
+                <button
+                  type="button"
+                  className="cc-library-card-button"
+                  onClick={() =>
+                    handleActivity(hobby.route)
+                  }
+                >
+
+                  <Icon size={16} />
+
+                  {hobby.button}
+
+                  <FiArrowRight size={15} />
+
+                </button>
+
+              </div>
+
+            </article>
+
+          );
+        })}
+
       </section>
 
-      {/* Activity details popup */}
-      {activeActivity && (
-        <div
-          className="hobby-modal-overlay"
-          onClick={() => setActiveActivity(null)}
+      {/* Bottom Navigation */}
+
+      <div className="cc-library-bottom">
+
+        <button
+          type="button"
+          className="cc-library-finish"
+          onClick={handleFinish}
         >
-          <section
-            className="hobby-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="hobby-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="hobby-modal-close"
-              onClick={() => setActiveActivity(null)}
-              aria-label="Close activity details"
-            >
-              ×
-            </button>
+          Finish &amp; Reflect
+          <FiArrowRight />
+        </button>
 
-            <div
-              className="hobby-modal-icon"
-              aria-hidden="true"
-            >
-              {activeActivity.icon}
-            </div>
+      </div>
 
-            <h2 id="hobby-modal-title">
-              {activeActivity.title}
-            </h2>
-
-            <p>{activeActivity.description}</p>
-
-            <p className="hobby-modal-tip">
-              {activeActivity.id === "art" &&
-                "Try sketching something around you or painting for 10 minutes."}
-
-              {activeActivity.id === "sports" &&
-                "Try a short walk, gentle stretching, or a game you enjoy."}
-
-              {activeActivity.id === "music" &&
-                "Listen to a favorite song, sing, or try a simple rhythm."}
-
-              {activeActivity.id === "social" &&
-                "Message a friend, invite someone for coffee, or join a student activity."}
-
-              {activeActivity.id === "journal" &&
-                "Write three sentences about your day or something you're grateful for."}
-            </p>
-
-            <button
-              type="button"
-              className="hobby-modal-select"
-              onClick={handleChooseActivity}
-            >
-              Choose This Activity
-            </button>
-          </section>
-        </div>
-      )}
     </main>
   );
 }
-
-export default Hobbies;
 

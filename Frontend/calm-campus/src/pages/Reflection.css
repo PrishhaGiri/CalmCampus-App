@@ -1,0 +1,476 @@
+
+/* ========================================
+   CALMCAMPUS - FINAL REFLECTION
+======================================== */
+
+.cc-reflect-final-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  color: #24594f;
+  background: linear-gradient(
+    135deg,
+    #f5faf7 0%,
+    #eaf5ef 55%,
+    #f4f8f3 100%
+  );
+  box-sizing: border-box;
+}
+
+.cc-reflect-final-page * {
+  box-sizing: border-box;
+}
+
+.cc-reflect-final-container {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+
+/* Back Button */
+
+.cc-reflect-final-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.cc-reflect-final-back:hover {
+  color: #00665c;
+}
+
+/* Main Celebration Card */
+
+.cc-reflect-final-card {
+  width: 100%;
+  padding: 24px 36px;
+  border: 1px solid #d5e8dc;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    #edf7ef,
+    #e5f2e9
+  );
+  box-shadow: 0 12px 40px rgba(36, 89, 79, 0.06);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heart Illustration */
+
+.cc-reflect-final-illustration {
+  width: 220px;
+  max-width: 100%;
+  margin: 0 auto 8px;
+}
+
+.cc-reflect-final-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Gentle Heart Animation */
+
+.cc-reflect-final-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ccReflectHeartbeat 3s ease-in-out infinite;
+}
+
+@keyframes ccReflectHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Celebration Heading */
+
+.cc-reflect-final-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #578575;
+  margin-bottom: 10px;
+}
+
+.cc-reflect-final-card h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 650;
+  line-height: 1.3;
+  color: #24594f;
+  margin: 0 0 12px;
+}
+
+.cc-reflect-final-message {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #56796e;
+  margin: 0;
+}
+
+/* Dividers */
+
+.cc-reflect-final-divider {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: #cfe3d6;
+  margin: 18px 0;
+}
+
+/* Optional Reflection Question */
+
+.cc-reflect-final-question {
+  width: 100%;
+  max-width: 680px;
+}
+
+.cc-reflect-final-question h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #24594f;
+  line-height: 1.5;
+  margin: 0 0 15px;
+}
+
+/* Emotion Cards */
+
+.cc-reflect-final-feelings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.cc-reflect-final-feeling {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 95px;
+  padding: 12px 8px;
+  border: 1.5px solid #d2e5d9;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #24594f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cc-reflect-final-emoji {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.cc-reflect-final-feeling:hover {
+  transform: translateY(-3px);
+  border-color: #80b79f;
+  background: #f7fcf8;
+}
+
+.cc-reflect-final-feeling.cc-reflect-final-selected {
+  background: #cde8d8;
+  border-color: #008578;
+  box-shadow: 0 4px 12px rgba(0, 133, 120, 0.08);
+  font-weight: 600;
+}
+
+/* Reassurance Text */
+
+.cc-reflect-final-reassurance {
+  color: #58796d;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 13px 0 0;
+}
+
+/* Completion Status */
+
+.cc-reflect-final-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #397968;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.cc-reflect-final-status svg {
+  color: #008578;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Main Button */
+
+.cc-reflect-final-finish {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 24px;
+  background: #008578;
+  border: 1px solid #008578;
+  border-radius: 30px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cc-reflect-final-finish:hover {
+  background: #006d63;
+  border-color: #006d63;
+  box-shadow: 0 5px 16px rgba(0, 133, 120, 0.15);
+}
+
+.cc-reflect-final-finish svg {
+  font-size: 17px;
+}
+
+/* Footer Message */
+
+.cc-reflect-final-footer {
+  color: #68857e;
+  font-size: 13px;
+  font-style: italic;
+  margin: 14px 0 0;
+}
+
+/* Keyboard Accessibility */
+
+.cc-reflect-final-page button:focus-visible {
+  outline: 3px solid #008578;
+  outline-offset: 4px;
+}
+
+/* Compact Laptop Layout */
+
+@media (max-height: 850px) and (min-width: 651px) {
+
+  .cc-reflect-final-page {
+    padding: 12px 24px;
+  }
+
+  .cc-reflect-final-card {
+    padding: 18px 30px;
+  }
+
+  .cc-reflect-final-illustration {
+    width: 180px;
+    margin-bottom: 4px;
+  }
+
+  .cc-reflect-final-card h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .cc-reflect-final-message {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cc-reflect-final-divider {
+    margin: 13px 0;
+  }
+
+  .cc-reflect-final-feeling {
+    min-height: 82px;
+    padding: 10px 6px;
+    gap: 6px;
+  }
+
+  .cc-reflect-final-emoji {
+    font-size: 27px;
+  }
+
+  .cc-reflect-final-question h2 {
+    margin-bottom: 10px;
+  }
+
+  .cc-reflect-final-status {
+    margin-bottom: 12px;
+  }
+
+  .cc-reflect-final-footer {
+    margin-top: 10px;
+  }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 650px) {
+
+  .cc-reflect-final-page {
+    padding: 18px 14px;
+    align-items: flex-start;
+  }
+
+  .cc-reflect-final-card {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+
+  .cc-reflect-final-illustration {
+    width: 175px;
+  }
+
+  .cc-reflect-final-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .cc-reflect-final-card h1 {
+    font-size: 25px;
+  }
+
+  .cc-reflect-final-message {
+    font-size: 13px;
+  }
+
+  .cc-reflect-final-question h2 {
+    font-size: 15px;
+  }
+
+  .cc-reflect-final-feelings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cc-reflect-final-feeling {
+    min-height: 88px;
+  }
+
+  .cc-reflect-final-divider {
+    margin: 16px 0;
+  }
+
+  .cc-reflect-final-finish {
+    font-size: 14px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cc-reflect-final-heart {
+    animation: none;
+  }
+
+  .cc-reflect-final-page * {
+    transition: none !important;
+  }
+
+  .cc-reflect-final-feeling:hover {
+    transform: none;
+  }
+}
+/* Refined reflection card width */
+
+.cc-reflect-final-container {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cc-reflect-final-card {
+  padding: 24px 32px;
+}
+
+.cc-reflect-final-message {
+  max-width: 580px;
+}
+
+.cc-reflect-final-question {
+  max-width: 580px;
+}
+
+.cc-reflect-final-feelings {
+  gap: 10px;
+}
+
+.cc-reflect-final-feeling {
+  min-height: 82px;
+  padding: 10px 8px;
+}
+
+.cc-reflect-final-finish {
+  max-width: 580px;
+}
+
+@media (max-width: 650px) {
+  .cc-reflect-final-card {
+    padding: 22px 16px;
+  }
+
+  .cc-reflect-final-feeling {
+    min-height: 80px;
+  }
+}
+/* Position Back button at the top-left corner */
+
+.cc-reflect-final-page {
+  position: relative;
+  padding-top: 60px;
+}
+
+.cc-reflect-final-back {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  margin: 0;
+  z-index: 10;
+}
+
+@media (max-width: 650px) {
+  .cc-reflect-final-page {
+    padding-top: 55px;
+  }
+
+  .cc-reflect-final-back {
+    top: 18px;
+    left: 16px;
+  }
+}

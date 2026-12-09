@@ -1,0 +1,621 @@
+
+/* ========================================
+   CALMCAMPUS NOTIFICATIONS
+======================================== */
+
+/* Notification bell */
+
+.cc-notification-bell {
+  position: fixed;
+  top: 14px;
+  right: 24px;
+  z-index: 90;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1px solid #c5e5dc;
+  border-radius: 50%;
+
+  color: #168c80;
+  font-size: 22px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(22, 140, 128, 0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cc-notification-bell:hover {
+  background: #e6f7f0;
+  transform: translateY(-2px);
+}
+
+.cc-notification-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #168c80;
+  border: 2px solid white;
+}
+
+/* Desktop notification dialog */
+
+.cc-notification-dialog {
+  position: fixed;
+  inset: 66px 24px auto auto;
+
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 90px);
+
+  padding: 0;
+  margin: 0;
+
+  border: 1px solid #d8eae2;
+  border-radius: 22px;
+  background: #ffffff;
+
+  color: #173b43;
+
+  box-shadow: 0 18px 60px rgba(18, 89, 73, 0.16);
+  overflow: auto;
+}
+
+.cc-notification-dialog[open] {
+  animation: cc-notification-appear 0.2s ease;
+}
+
+.cc-notification-dialog::backdrop {
+  background: rgba(15, 57, 45, 0.08);
+}
+
+@keyframes cc-notification-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cc-notification-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Header */
+
+.cc-notification-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 22px 18px;
+  border-bottom: 1px solid #e6efea;
+}
+
+.cc-notification-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-notification-heading h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #24594f;
+}
+
+.cc-notification-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: #648779;
+  line-height: 1.5;
+}
+
+.cc-notification-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: #f0f7f3;
+
+  color: #527d68;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.cc-notification-icon-btn:hover {
+  background: #dcefe5;
+}
+
+.cc-notification-back {
+  display: none;
+}
+
+/* Unread toolbar */
+
+.cc-notification-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 22px;
+}
+
+.cc-notification-toolbar span {
+  font-size: 12px;
+  color: #648779;
+}
+
+.cc-notification-toolbar button {
+  border: none;
+  padding: 5px 0;
+  background: transparent;
+  color: #168c80;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-notification-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Notification list */
+
+.cc-notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px 20px;
+}
+
+.cc-notification-date {
+  padding: 0 6px 3px;
+  color: #648779;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cc-notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  padding: 15px 12px;
+
+  border: 1px solid #e7efeb;
+  border-radius: 15px;
+
+  background: white;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.cc-notification-item.unread {
+  background: #f0f7f2;
+  border-color: #e1eee5;
+}
+
+.cc-notification-item:hover {
+  background: #e8f4ed;
+}
+
+.cc-notification-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  font-size: 19px;
+  color: #527d68;
+}
+
+.cc-notification-item-icon.checkin {
+  background: #f8edcf;
+  color: #a28a45;
+}
+
+.cc-notification-item-icon.kindness {
+  background: #f5e2e8;
+  color: #b77b90;
+}
+
+.cc-notification-item-icon.selfcare {
+  background: #e1eddd;
+  color: #64845d;
+}
+
+.cc-notification-item-icon.weekly {
+  background: #e9e2f4;
+  color: #8775a4;
+}
+
+.cc-notification-item-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cc-notification-item-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  color: #24594f;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.cc-notification-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #168c80;
+  border-radius: 50%;
+}
+
+.cc-notification-message {
+  color: #648779;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cc-notification-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #168c80;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Footer */
+
+.cc-notification-footer {
+  padding: 16px;
+  border-top: 1px solid #e6efea;
+}
+
+.cc-notification-footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  padding: 8px;
+
+  border: none;
+  background: transparent;
+  color: #527d68;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cc-notification-footer button:hover {
+  color: #168c80;
+}
+
+/* Empty state */
+
+.cc-notification-empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: #648779;
+}
+
+.cc-notification-empty > svg {
+  font-size: 34px;
+  color: #168c80;
+}
+
+.cc-notification-empty h3 {
+  color: #24594f;
+  font-size: 17px;
+}
+
+.cc-notification-empty p {
+  font-size: 13px;
+}
+
+/* Notification preferences */
+
+.cc-notification-settings {
+  padding: 18px 22px 22px;
+}
+
+.cc-notification-settings-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+
+  border-radius: 13px;
+  background: #edf7f0;
+  color: #527d68;
+  margin-bottom: 12px;
+}
+
+.cc-notification-settings-intro svg {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.cc-notification-settings-intro p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cc-notification-preference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 17px 0;
+  border-bottom: 1px solid #e6efea;
+  cursor: pointer;
+}
+
+.cc-notification-preference strong {
+  font-size: 14px;
+  color: #24594f;
+}
+
+.cc-notification-preference p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #648779;
+}
+
+/* Toggle switches */
+
+.cc-notification-switch {
+  appearance: none;
+  -webkit-appearance: none;
+
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+
+  margin: 0;
+  border: none;
+  border-radius: 20px;
+  background: #b8c9bf;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cc-notification-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.cc-notification-switch:checked {
+  background: #168c80;
+}
+
+.cc-notification-switch:checked::before {
+  transform: translateX(18px);
+}
+
+/* Reminder time */
+
+.cc-notification-time {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.cc-notification-time label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #24594f;
+}
+
+.cc-notification-time input {
+  padding: 11px 14px;
+  border: 1px solid #cce3d8;
+  border-radius: 10px;
+  background: #f7fcf9;
+  color: #24594f;
+}
+
+.cc-notification-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 12px;
+
+  border: none;
+  border-radius: 12px;
+  background: #168c80;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cc-notification-save:hover {
+  background: #106f66;
+}
+
+.cc-notification-note {
+  margin: 14px 0 0;
+  color: #648779;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Keyboard accessibility */
+
+.cc-notification-bell:focus-visible,
+.cc-notification-panel button:focus-visible,
+.cc-notification-panel input:focus-visible {
+  outline: 3px solid #168c80;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE — FULL SCREEN NOTIFICATIONS
+======================================== */
+
+@media (max-width: 768px) {
+
+  .cc-notification-bell {
+    top: 12px;
+    right: 12px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+    background: #e6f7f0;
+    border-color: #a8d9cb;
+
+    box-shadow: none;
+  }
+
+  .cc-notification-dialog {
+    inset: 0;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100dvh;
+    max-height: none;
+
+    border: none;
+    border-radius: 0;
+    background: #f7fcfa;
+  }
+
+  .cc-notification-dialog::backdrop {
+    background: #f7fcfa;
+  }
+
+  .cc-notification-panel {
+    min-height: 100dvh;
+  }
+
+  .cc-notification-header {
+    align-items: center;
+    padding: 20px 16px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    background: white;
+  }
+
+  .cc-notification-heading h2 {
+    font-size: 21px;
+  }
+
+  .cc-notification-heading p {
+    font-size: 11px;
+  }
+
+  .cc-notification-back {
+    display: flex;
+  }
+
+  .cc-notification-close {
+    display: none;
+  }
+
+  .cc-notification-toolbar {
+    padding: 20px 18px;
+  }
+
+  .cc-notification-list {
+    gap: 12px;
+    padding: 0 16px 24px;
+  }
+
+  .cc-notification-item {
+    padding: 17px 14px;
+  }
+
+  .cc-notification-item-title {
+    font-size: 15px;
+  }
+
+  .cc-notification-message {
+    font-size: 13px;
+  }
+
+  .cc-notification-action {
+    font-size: 13px;
+  }
+
+  .cc-notification-footer {
+    margin-top: auto;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    background: white;
+  }
+
+  .cc-notification-settings {
+    padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-notification-dialog,
+  .cc-notification-bell,
+  .cc-notification-switch,
+  .cc-notification-switch::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

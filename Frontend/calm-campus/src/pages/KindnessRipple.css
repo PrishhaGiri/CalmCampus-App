@@ -1,0 +1,78 @@
+.kr-page {
+  position: relative;
+  min-height: 100dvh;
+  padding: 26px 24px 20px;
+  background: radial-gradient(ellipse at 50% 45%, #e0f3e8, #f7fcf9 80%);
+  color: #24594f;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.kr-page * { box-sizing: border-box; }
+.kr-container { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; }
+.kr-header { padding: 10px 80px 0; margin-bottom: 0; }
+.kr-eyebrow { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #008578; }
+.kr-header h1 { font-family: Georgia, serif; font-size: clamp(32px, 4vw, 46px); font-weight: 400; letter-spacing: -1px; line-height: 1.2; color: #24594f; margin: 12px 0 10px; }
+.kr-header p { font-size: 15px; color: #52766b; line-height: 1.7; max-width: 520px; margin: 0 auto; }
+.kr-water { width: 100%; max-width: 500px; margin: 0 auto 8px; }
+.kr-water svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kr-drop { opacity: 0; }
+.kr-band { opacity: 0; transform-origin: 200px 210px; }
+.kr-heart { transform-origin: 200px 210px; }
+.kr-active .kr-drop { animation: krFall 1.1s cubic-bezier(.5, .05, .8, .4) both; }
+.kr-active .kr-band { animation: krBreathe 3.2s ease-out both; animation-delay: var(--kr-delay); }
+.kr-active .kr-heart { animation: krHeartbeat 1.4s 1.1s ease-out; }
+@keyframes krFall {
+  0% { opacity: 1; transform: translateY(-155px); }
+  94% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes krBreathe {
+  0% { opacity: 0; transform: scale(.98); }
+  12% { opacity: .8; transform: scale(1.035); }
+  25% { opacity: .55; transform: scale(.975); }
+  40% { opacity: .5; transform: scale(1.018); }
+  55% { opacity: .3; transform: scale(.99); }
+  72% { opacity: .15; transform: scale(1.006); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes krHeartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.065); }
+  50% { transform: scale(.985); }
+  75% { transform: scale(1.015); }
+}
+.kr-stage { min-height: 190px; max-width: 570px; margin: 0 auto; }
+.kr-message { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(22px, 2.7vw, 29px); color: #397968; line-height: 1.35; margin: 0 0 8px; }
+.kr-description { color: #52766b; font-size: 14px; line-height: 1.6; max-width: 440px; margin: 0 auto 16px; }
+.kr-controls { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 10px; }
+.kr-release-btn, .kr-forward-btn { border: 1px solid #008578; border-radius: 30px; background: #008578; color: #fff; padding: 14px 26px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 5px 20px rgba(0,133,120,.13); transition: background .2s, transform .2s, box-shadow .2s; }
+.kr-forward-btn { min-width: 245px; padding: 16px 38px; font-size: 17px; }
+.kr-release-btn:hover:not(:disabled), .kr-forward-btn:hover { background: #006f65; transform: translateY(-2px); box-shadow: 0 7px 22px rgba(0,133,120,.18); }
+.kr-release-btn:disabled { cursor: default; opacity: .8; }
+.kr-release-btn:active, .kr-forward-btn:active { transform: translateY(0); }
+.kr-back-btn, .kr-skip-btn, .kr-replay-btn { background: transparent; border: none; color: #426f62; font: inherit; font-size: 14px; cursor: pointer; padding: 8px 12px; border-radius: 8px; }
+.kr-back-btn { position: absolute; top: 18px; left: 12px; color: #00796e; font-weight: 600; }
+.kr-replay-btn { font-size: 12px; }
+.kr-back-btn:hover, .kr-skip-btn:hover, .kr-replay-btn:hover { color: #006f65; text-decoration: underline; }
+.kr-values { border-top: 1px solid #cde5d7; padding-top: 15px; font-size: 10px; font-weight: 500; letter-spacing: 2px; color: #52766b; margin: 12px auto 0; max-width: 850px; }
+.kr-page button:focus-visible { outline: 3px solid #24594f; outline-offset: 4px; }
+@media (max-height: 800px) and (min-width: 601px) {
+  .kr-page { padding-top: 18px; }
+  .kr-water { max-width: 470px; }
+  .kr-header h1 { font-size: 36px; }
+}
+@media (max-width: 600px) {
+  .kr-page { padding: 16px 16px 20px; }
+  .kr-header { padding: 42px 0 0; }
+  .kr-back-btn { top: 12px; left: 4px; }
+  .kr-header h1 { font-size: 32px; }
+  .kr-header p { font-size: 14px; }
+  .kr-eyebrow { font-size: 9px; letter-spacing: 2px; }
+  .kr-water { max-width: 390px; }
+  .kr-message { font-size: 23px; }
+  .kr-forward-btn { min-width: 0; width: min(100%, 290px); }
+  .kr-values { font-size: 9px; letter-spacing: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-page *, .kr-page *::before, .kr-page *::after { animation: none !important; transition: none !important; }
+}

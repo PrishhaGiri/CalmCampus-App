@@ -1,0 +1,601 @@
+
+/* ========================================
+   CALMCAMPUS - PAY IT FORWARD
+======================================== */
+
+.pf-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-width: 680px;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #d5e7da;
+  border-radius: 28px;
+  background: #edf6ee;
+  color: #24594f;
+  font-family: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 80px rgba(24, 65, 52, .2);
+  animation: pfAppear .35s ease-out;
+}
+
+.pf-dialog::backdrop {
+  background: rgba(24, 53, 45, .38);
+  backdrop-filter: blur(6px);
+}
+
+.pf-dialog * {
+  box-sizing: border-box;
+}
+
+.pf-content {
+  position: relative;
+  padding: 30px 34px 22px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #e0efe1,
+    #f5faf5 85%
+  );
+  text-align: center;
+}
+
+@keyframes pfAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close button */
+
+.pf-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5e5d9;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .8);
+  color: #397968;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.pf-close:hover {
+  background: #dceee2;
+}
+
+/* Header */
+
+.pf-header {
+  padding: 0 10px;
+}
+
+.pf-eyebrow {
+  display: block;
+  color: #548575;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+}
+
+.pf-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #24594f;
+  margin: 0 0 12px;
+}
+
+.pf-header p {
+  color: #65867b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 3px 0;
+}
+
+/* ========================================
+   INTERACTIVE KINDNESS FLOWER
+======================================== */
+
+.pf-flower {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 1;
+  margin: 14px auto;
+  isolation: isolate;
+}
+
+.pf-petal {
+  position: absolute;
+  width: 36%;
+  height: 32%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border: 3px solid rgba(255, 255, 255, .85);
+  border-radius: 48%;
+  background: var(--petal-color);
+  color: #345e51;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(45, 90, 65, .05);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+  animation: pfBloom .55s ease-out both;
+}
+
+.pf-petal:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(45, 90, 65, .14);
+  filter: saturate(1.12);
+  z-index: 2;
+}
+
+.pf-petal:active {
+  transform: scale(.98);
+}
+
+.pf-petal-icon {
+  font-size: clamp(22px, 3vw, 29px);
+  line-height: 1.2;
+}
+
+.pf-petal-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Individual flower petal positions */
+
+.pf-petal-0 {
+  left: 32%;
+  top: 0;
+  animation-delay: .04s;
+}
+
+.pf-petal-1 {
+  left: 64%;
+  top: 17%;
+  animation-delay: .08s;
+}
+
+.pf-petal-2 {
+  left: 64%;
+  top: 51%;
+  animation-delay: .12s;
+}
+
+.pf-petal-3 {
+  left: 32%;
+  top: 68%;
+  animation-delay: .16s;
+}
+
+.pf-petal-4 {
+  left: 0;
+  top: 51%;
+  animation-delay: .20s;
+}
+
+.pf-petal-5 {
+  left: 0;
+  top: 17%;
+  animation-delay: .24s;
+}
+
+/* Flower centre */
+
+.pf-flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 27%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    #fff8df,
+    #f6e9b9
+  );
+  border: 4px solid #fff;
+  border-radius: 50%;
+  color: #a48d53;
+  box-shadow: 0 5px 18px rgba(100, 100, 60, .1);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pf-flower-center span {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.pf-flower-center small {
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+@keyframes pfBloom {
+  from {
+    opacity: 0;
+    transform: scale(.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pf-quote {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #65867b;
+  margin: 10px 0 18px;
+}
+
+/* ========================================
+   PERSONALIZED KINDNESS LETTER
+======================================== */
+
+.pf-back {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  margin: 0 0 15px;
+  border: none;
+  background: transparent;
+  color: #008578;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pf-letter {
+  width: 100%;
+  max-width: 490px;
+  margin: 18px auto 15px;
+  padding: 20px 24px;
+  border: 1px solid #e3dfce;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    #fffefa,
+    #faf8ee
+  );
+  box-shadow: 0 8px 25px rgba(60, 85, 65, .06);
+  text-align: left;
+  animation: pfAppear .3s ease-out;
+}
+
+.pf-letter-icon {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.pf-letter label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #456c5e;
+  margin-bottom: 7px;
+}
+
+.pf-letter input,
+.pf-letter textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  margin-bottom: 14px;
+  border: 1px solid #d7e3d9;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .85);
+  color: #345e51;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pf-letter textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.pf-letter input:focus,
+.pf-letter textarea:focus {
+  outline: 2px solid #80b79f;
+  outline-offset: 1px;
+}
+
+/* Decorative wax seal */
+
+.pf-seal {
+  width: 45px;
+  height: 45px;
+  margin: 8px auto;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #28a897,
+    #00786d
+  );
+  color: #ffffff;
+  border: 4px double #b9dfcf;
+  border-radius: 50%;
+  font-size: 25px;
+  box-shadow: 0 4px 10px rgba(0, 133, 120, .12);
+}
+
+.pf-letter-signature {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #69897b;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+/* ========================================
+   BUTTONS AND NAVIGATION
+======================================== */
+
+.pf-share-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pf-primary-btn,
+.pf-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: 1px solid #008578;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.pf-primary-btn {
+  background: #008578;
+  color: #fff;
+}
+
+.pf-primary-btn:hover {
+  background: #006d63;
+}
+
+.pf-secondary-btn {
+  background: transparent;
+  color: #008578;
+  border-color: #a9cfc1;
+}
+
+.pf-secondary-btn:hover {
+  background: #e0f1e7;
+}
+
+.pf-primary-btn:disabled,
+.pf-secondary-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.pf-status {
+  color: #397968;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 10px auto;
+  max-width: 460px;
+}
+
+.pf-status:empty {
+  display: none;
+}
+
+.pf-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 13px;
+  margin-top: 16px;
+  border-top: 1px solid #cfe3d6;
+}
+
+.pf-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #397968;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.pf-skip:hover {
+  color: #006d63;
+  text-decoration: underline;
+}
+
+.pf-dialog button:focus-visible {
+  outline: 3px solid #008578;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   COMPACT LAPTOP SCREENS
+======================================== */
+
+@media (max-height: 800px) {
+
+  .pf-content {
+    padding: 24px 28px 18px;
+  }
+
+  .pf-flower {
+    width: min(290px, 100%);
+    margin: 12px auto;
+  }
+
+  .pf-header h1 {
+    font-size: 28px;
+  }
+
+  .pf-letter {
+    padding: 15px 20px;
+    margin: 12px auto;
+  }
+
+  .pf-letter textarea {
+    min-height: 90px;
+  }
+
+  .pf-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .pf-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 22px;
+  }
+
+  .pf-content {
+    padding: 28px 15px 18px;
+  }
+
+  .pf-header h1 {
+    font-size: 26px;
+  }
+
+  .pf-header p {
+    font-size: 12px;
+  }
+
+  .pf-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .pf-flower {
+    width: min(300px, 100%);
+  }
+
+  .pf-petal-title {
+    font-size: 10px;
+  }
+
+  .pf-petal-icon {
+    font-size: 24px;
+  }
+
+  .pf-letter {
+    padding: 18px 15px;
+  }
+
+  .pf-letter input,
+  .pf-letter textarea {
+    font-size: 16px;
+  }
+
+  .pf-share-actions {
+    gap: 8px;
+  }
+
+  .pf-primary-btn,
+  .pf-secondary-btn {
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pf-dialog,
+  .pf-dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pf-petal:hover {
+    transform: none;
+  }
+}
+.pf-petal-title {
+  max-width: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+}
+
+.pf-header .pf-preference-question {
+  color: #24594f;
+  font-size: 14px;
+  font-weight: 600;
+  max-width: 420px;
+  margin: 10px auto 0;
+}
+
+@media (max-width: 600px) {
+  .pf-petal-title {
+    font-size: 10px;
+    max-width: 85px;
+  }
+
+  .pf-header .pf-preference-question {
+    font-size: 13px;
+  }
+}

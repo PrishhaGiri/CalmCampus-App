@@ -15,8 +15,8 @@ function EmotionCheckIn() {
 
   const moods = [
     {
-      label: "Exam Stress",
-      icon: "📚",
+      label: "Stressed",
+      icon: "😥",
       color: "exam",
     },
     {
@@ -72,16 +72,20 @@ function EmotionCheckIn() {
         });
       }
 
-      // Keep the original navigation behavior.
-      if (selectedMood === "Exam Stress") {
-        navigate("/stress-relief", {
-          state: { mood: selectedMood },
-        });
-      } else {
-        navigate("/hobbies", {
-          state: { mood: selectedMood },
-        });
-      }
+    // Each emotion opens its own activity page.
+const moodRoutes = {
+  "Stressed": "/stress-relief",
+  "Lonely": "/lonely",
+  "Sad": "/sad",
+  "Happy": "/happy",
+  "Angry": "/angry",
+  "Not Sure": "/hobbies",
+};
+
+navigate(moodRoutes[selectedMood], {
+  state: { mood: selectedMood },
+});
+     
     } catch (err) {
       setError(
         err.message || "Unable to save your mood. Please try again."

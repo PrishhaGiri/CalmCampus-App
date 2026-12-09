@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+// Breathing pattern
 const PHASES = [
   { label: "Breathe In", duration: 4 },
   { label: "Hold", duration: 4 },
@@ -9,43 +10,11 @@ const PHASES = [
 ];
 
 const TOTAL_CYCLES = 5;
+
 const CYCLE_SECONDS = PHASES.reduce(
   (total, phase) => total + phase.duration,
   0
 );
-
-const MEDITATION_STEPS = [
-  {
-    title: "Find a Comfortable Position",
-    text: "Sit comfortably with your feet resting on the floor, or lie down somewhere quiet. Relax your shoulders and allow your hands to rest naturally. You may close your eyes or soften your gaze.",
-    tip: "Take your time. There is no need to rush.",
-  },
-  {
-    title: "Notice Your Breathing",
-    text: "Bring your attention to your natural breathing. Notice the air entering and leaving your body. You do not need to change the rhythm of your breath.",
-    tip: "Simply observe each breath as it comes and goes.",
-  },
-  {
-    title: "Relax Your Body",
-    text: "Gently notice any tension in your forehead, jaw, shoulders, or hands. If comfortable, allow those areas to soften. Feel the support of the chair or ground beneath you.",
-    tip: "Let your body settle at its own pace.",
-  },
-  {
-    title: "Let Thoughts Come and Go",
-    text: "You might notice thoughts about exams, assignments, or your day. That is completely normal. Imagine each thought as a cloud passing through the sky, then gently return your attention to the present.",
-    tip: "You don't need to stop thinking to practice mindfulness.",
-  },
-  {
-    title: "Practice a Moment of Kindness",
-    text: "Think of something small that brings you comfort, or a person you appreciate. Silently remind yourself: 'I am doing my best, and I deserve moments of rest.'",
-    tip: "Even a short pause can be meaningful.",
-  },
-  {
-    title: "Return to the Present",
-    text: "Notice the sounds around you and the feeling of your feet or body against the surface beneath you. Gently move your fingers and toes. When you are ready, look around the room.",
-    tip: "Carry this moment of awareness into your day.",
-  },
-];
 
 function StressRelief() {
   const navigate = useNavigate();
@@ -54,7 +23,10 @@ function StressRelief() {
   const mood = location.state?.mood || "Exam Stress";
   const cameFromHobbies = location.state?.from === "/hobbies";
 
-  // Breathing exercise
+  // ========================================
+  // BREATHING EXERCISE STATE
+  // ========================================
+
   const [breathingStatus, setBreathingStatus] = useState("idle");
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(4);
@@ -62,16 +34,24 @@ function StressRelief() {
   const [breathingFinished, setBreathingFinished] = useState(false);
 
   const timerRef = useRef(null);
+
   const breathingRef = useRef({
     phaseIndex: 0,
     secondsLeft: 4,
     cycles: 0,
   });
 
-  // Guided meditation
-  const [meditationStep, setMeditationStep] = useState(0);
-  const [meditationStarted, setMeditationStarted] = useState(false);
+  // ========================================
+  // GUIDED MEDITATION AUDIO STATE
+  // ========================================
+
+  const audioRef = useRef(null);
   const [meditationFinished, setMeditationFinished] = useState(false);
+  const [audioError, setAudioError] = useState(false);
+
+  // ========================================
+  // BREATHING TIMER
+  // ========================================
 
   const clearTimer = () => {
     if (timerRef.current !== null) {
@@ -84,11 +64,13 @@ function StressRelief() {
     return () => {
       if (timerRef.current !== null) {
         clearInterval(timerRef.current);
+        timerRef.current = null;
       }
     };
   }, []);
 
-  // Start breathing from the beginning
+  // Start breathing exercise
+
   const startBreathing = () => {
     clearTimer();
 
@@ -105,18 +87,21 @@ function StressRelief() {
     setBreathingStatus("running");
   };
 
-  // Pause breathing
+  // Pause breathing exercise
+
   const pauseBreathing = () => {
     clearTimer();
     setBreathingStatus("paused");
   };
 
-  // Resume from the same phase and second
+  // Resume breathing exercise
+
   const resumeBreathing = () => {
     setBreathingStatus("running");
   };
 
-  // Clicking the circle controls the exercise
+  // Control breathing using the circle
+
   const handleCircleClick = () => {
     if (breathingStatus === "running") {
       pauseBreathing();
@@ -128,6 +113,7 @@ function StressRelief() {
   };
 
   // Automatic breathing timer
+
   useEffect(() => {
     if (breathingStatus !== "running") return;
 
@@ -140,7 +126,8 @@ function StressRelief() {
         return;
       }
 
-      // A complete cycle ends after exhaling
+      // Complete one breathing cycle
+
       if (current.phaseIndex === PHASES.length - 1) {
         current.cycles += 1;
         setCompletedCycles(current.cycles);
@@ -157,6 +144,7 @@ function StressRelief() {
       }
 
       // Move to the next breathing phase
+
       current.phaseIndex =
         (current.phaseIndex + 1) % PHASES.length;
 
@@ -173,38 +161,59 @@ function StressRelief() {
     };
   }, [breathingStatus]);
 
-  // Meditation functions
-  const startMeditation = () => {
-    setMeditationStep(0);
-    setMeditationStarted(true);
+  // ========================================
+  // MEDITATION AUDIO FUNCTIONS
+  // ========================================
+
+  const handleMeditationEnded = () => {
+    setMeditationFinished(true);
+  };
+
+  const handleMeditationReplay = () => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.currentTime = 0;
     setMeditationFinished(false);
-  };
 
-  const nextMeditation = () => {
-    if (meditationStep < MEDITATION_STEPS.length - 1) {
-      setMeditationStep((previous) => previous + 1);
-    } else {
-      setMeditationStarted(false);
-      setMeditationFinished(true);
-    }
-  };
-
-  const previousMeditation = () => {
-    setMeditationStep((previous) => Math.max(0, previous - 1));
-  };
-
-  // Navigation
-  const handleBack = () => {
-    navigate(cameFromHobbies ? "/hobbies" : "/checkin", {
-      state: { mood },
+    audio.play().catch(() => {
+      // User can press Play manually.
     });
   };
 
-  const handleExploreHobbies = () => {
-    navigate("/hobbies", {
-      state: { mood },
-    });
-  };
+  // ========================================
+  // NAVIGATION
+  // ========================================
+
+ const handleBack = () => {
+  if (audioRef.current) {
+    audioRef.current.pause();
+  }
+
+  const previousPage = location.state?.from || "/checkin";
+
+  navigate(previousPage, {
+    state: {
+      ...location.state,
+      mood,
+    },
+  });
+};
+
+const handleExploreHobbies = () => {
+  if (audioRef.current) {
+    audioRef.current.pause();
+  }
+
+  navigate("/hobbies", {
+    state: {
+      ...location.state,
+      mood,
+      from: "/stress-relief",
+    },
+  });
+};
 
   const handleFinish = () => {
     const activities = [];
@@ -217,7 +226,11 @@ function StressRelief() {
       activities.push("Guided Meditation");
     }
 
-    navigate("/reflection", {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+
+    navigate("/kindness-ripple", {
       state: {
         mood,
         activities,
@@ -226,7 +239,10 @@ function StressRelief() {
     });
   };
 
-  // Breathing animation calculations
+  // ========================================
+  // BREATHING ANIMATION CALCULATIONS
+  // ========================================
+
   const currentPhase = PHASES[phaseIndex];
 
   const phaseProgress =
@@ -253,7 +269,8 @@ function StressRelief() {
           100,
           Math.max(
             0,
-            (elapsedSeconds / (TOTAL_CYCLES * CYCLE_SECONDS)) *
+            (elapsedSeconds /
+              (TOTAL_CYCLES * CYCLE_SECONDS)) *
               100
           )
         );
@@ -268,51 +285,77 @@ function StressRelief() {
       ? 1
       : 1 - phaseProgress * 0.16;
 
+  // ========================================
+  // PAGE UI
+  // ========================================
+
   return (
     <main className="cc-calm-page">
+
+      {/* BACK BUTTON */}
+
+      <button
+        type="button"
+        className="cc-calm-back"
+        onClick={handleBack}
+      >
+        ← Back
+      </button>
+
       <div className="cc-calm-container">
 
-        {/* BACK BUTTON */}
-        <button
-          type="button"
-          className="cc-calm-back"
-          onClick={handleBack}
-        >
-          ← Back
-        </button>
-
         {/* PAGE HEADING */}
+
         <header className="cc-calm-heading">
-          <span className="cc-calm-heading-flower">🪷</span>
+          <span className="cc-calm-heading-flower">
+            🪷
+          </span>
 
           <h1>Find Your Calm</h1>
 
           <p>
-            Take a mindful break. Breathe, relax, and recharge.
+            Take a mindful break. Breathe, relax,
+            and recharge.
           </p>
         </header>
 
+        {/* =====================================
+            TWO-CARD SIDE-BY-SIDE LAYOUT
+        ===================================== */}
+
         <div className="cc-calm-grid">
 
-          {/* ===================================
-              BREATHING EXERCISE
-          =================================== */}
+          {/* =====================================
+              LEFT CARD: BREATHING EXERCISE
+          ===================================== */}
+
           <section className="cc-calm-card">
 
+            {/* BREATHING CARD HEADING */}
+
             <div className="cc-calm-card-heading">
-              <span className="cc-calm-card-icon">🌬️</span>
+
+              <span className="cc-calm-card-icon">
+                🌬️
+              </span>
 
               <div>
                 <h2>Breathing Exercise</h2>
+
                 <p>
-                  Follow the circle and focus on your breath.
+                  Follow the circle and focus
+                  on your breath.
                 </p>
               </div>
+
             </div>
+
+            {/* BREATHING WORKSPACE */}
 
             <div className="cc-breathing-workspace">
 
-              {/* INTERACTIVE PURPLE CIRCLE */}
+              {/* LEFT SIDE: BREATHING CIRCLE */}
+
               <div className="cc-breathing-left">
 
                 <div
@@ -321,6 +364,7 @@ function StressRelief() {
                     "--progress": `${progress}%`,
                   }}
                 >
+
                   <button
                     type="button"
                     className="cc-breathing-circle"
@@ -336,6 +380,7 @@ function StressRelief() {
                         : "Start breathing exercise"
                     }
                   >
+
                     <strong>
                       {breathingStatus === "idle"
                         ? "Tap to Begin"
@@ -354,10 +399,13 @@ function StressRelief() {
                         ? "✓"
                         : "4 · 4 · 6"}
                     </span>
+
                   </button>
+
                 </div>
 
-                {/* CYCLE PROGRESS */}
+                {/* BREATHING CYCLE COUNTER */}
+
                 <p className="cc-breath-cycle">
                   {breathingStatus === "finished"
                     ? "Session completed!"
@@ -367,7 +415,10 @@ function StressRelief() {
                       )} of ${TOTAL_CYCLES}`}
                 </p>
 
+                {/* CYCLE PROGRESS DOTS */}
+
                 <div className="cc-breath-dots">
+
                   {Array.from(
                     { length: TOTAL_CYCLES },
                     (_, index) => (
@@ -381,13 +432,17 @@ function StressRelief() {
                       />
                     )
                   )}
+
                 </div>
+
               </div>
 
-              {/* BREATHING INSTRUCTIONS */}
+              {/* RIGHT SIDE: BREATHING PHASES */}
+
               <div className="cc-breathing-right">
 
                 <div className="cc-breath-phases">
+
                   {PHASES.map((phase, index) => (
                     <div
                       key={phase.label}
@@ -398,17 +453,24 @@ function StressRelief() {
                           : ""
                       }`}
                     >
+
                       <span className="cc-phase-dot" />
 
                       <span>{phase.label}</span>
 
-                      <strong>{phase.duration}s</strong>
+                      <strong>
+                        {phase.duration}s
+                      </strong>
+
                     </div>
                   ))}
+
                 </div>
 
-                {/* SIMPLE CLICK-TO-BREATHE MESSAGE */}
+                {/* BREATHING INSTRUCTIONS */}
+
                 <p className="cc-breath-hint">
+
                   {breathingStatus === "idle" &&
                     "Tap the circle to begin breathing."}
 
@@ -420,138 +482,135 @@ function StressRelief() {
 
                   {breathingStatus === "finished" &&
                     "Wonderful! Tap the circle to practice again."}
+
                 </p>
 
               </div>
+
             </div>
+
           </section>
 
-          {/* ===================================
-              GUIDED MEDITATION
-          =================================== */}
+          {/* END OF BREATHING CARD */}
+
+
+          {/* =====================================
+              RIGHT CARD: GUIDED MEDITATION AUDIO
+          ===================================== */}
+
           <section className="cc-calm-card">
 
+            {/* MEDITATION CARD HEADING */}
+
             <div className="cc-calm-card-heading">
-              <span className="cc-calm-card-icon">🧘</span>
+
+              <span className="cc-calm-card-icon">
+                🧘
+              </span>
 
               <div>
-                <h2>Guided Meditation</h2>
+
+                <h2>Guided Meditation Audio</h2>
+
                 <p>
-                  A peaceful, self-paced mindfulness practice.
+                  Listen, relax, and take a mindful break.
                 </p>
+
               </div>
+
             </div>
 
-            {/* MEDITATION ILLUSTRATION */}
+            {/* ORIGINAL MEDITATION ILLUSTRATION */}
+
             <div className="cc-meditation-illustration">
+
               <div className="cc-meditation-sun" />
+
               <div className="cc-meditation-hill hill-one" />
+
               <div className="cc-meditation-hill hill-two" />
 
               <span className="cc-meditation-emoji">
                 🧘‍♀️
               </span>
+
             </div>
 
-            {/* MEDITATION CONTENT */}
+            {/* SIMPLIFIED AUDIO PLAYER */}
+
             <div className="cc-meditation-content">
 
-              {!meditationStarted && !meditationFinished && (
-                <>
-                  <span className="cc-meditation-eyebrow">
-                    A moment for yourself
-                  </span>
+              <audio
+                ref={audioRef}
+                controls
+                preload="metadata"
+                className="cc-meditation-audio-player"
+                onEnded={handleMeditationEnded}
+                onError={() => setAudioError(true)}
+                onLoadedMetadata={() => setAudioError(false)}
+                aria-label="Guided meditation audio"
+              >
 
-                  <h3>Ready to slow down?</h3>
+                <source
+                  src="/audio/guided-meditation.mp3"
+                  type="audio/mpeg"
+                />
 
-                  <p>
-                    Follow six gentle steps to relax your body,
-                    observe your thoughts, and return to the
-                    present. Take as long as you need with
-                    each step.
-                  </p>
+                Your browser does not support audio playback.
 
-                  <button
-                    type="button"
-                    className="cc-meditation-start"
-                    onClick={startMeditation}
-                  >
-                    Begin Meditation →
-                  </button>
-                </>
+              </audio>
+
+              {audioError && (
+                <p
+                  role="alert"
+                  className="cc-audio-error"
+                >
+                  Audio could not be loaded.
+                  Please try again.
+                </p>
               )}
 
-              {meditationStarted && (
-                <>
-                  <span className="cc-meditation-eyebrow">
-                    Step {meditationStep + 1} of{" "}
-                    {MEDITATION_STEPS.length}
-                  </span>
+              <p className="cc-meditation-audio-hint">
+                Press Play to begin. You can pause
+                whenever you need.
+              </p>
 
-                  <h3>
-                    {MEDITATION_STEPS[meditationStep].title}
-                  </h3>
-
-                  <p>
-                    {MEDITATION_STEPS[meditationStep].text}
-                  </p>
-
-                  <p className="cc-meditation-tip">
-                    🌿 {MEDITATION_STEPS[meditationStep].tip}
-                  </p>
-
-                  <div className="cc-meditation-actions">
-                    <button
-                      type="button"
-                      className="cc-meditation-previous"
-                      onClick={previousMeditation}
-                      disabled={meditationStep === 0}
-                    >
-                      ← Previous
-                    </button>
-
-                    <button
-                      type="button"
-                      className="cc-meditation-start"
-                      onClick={nextMeditation}
-                    >
-                      {meditationStep ===
-                      MEDITATION_STEPS.length - 1
-                        ? "Complete ✓"
-                        : "Next Step →"}
-                    </button>
-                  </div>
-                </>
-              )}
+              {/* MEDITATION COMPLETION MESSAGE */}
 
               {meditationFinished && (
-                <>
-                  <span className="cc-meditation-eyebrow">
-                    Practice completed
-                  </span>
+
+                <div className="cc-meditation-completed">
 
                   <h3>Beautifully Done! 🌸</h3>
 
                   <p>
                     You took a moment to care for yourself.
-                    Notice how you feel before returning
-                    to your day.
                   </p>
 
                   <button
                     type="button"
                     className="cc-meditation-start"
-                    onClick={startMeditation}
+                    onClick={handleMeditationReplay}
                   >
                     Practice Again ↻
                   </button>
-                </>
+
+                </div>
+
               )}
+
             </div>
+
           </section>
+
+          {/* END OF MEDITATION CARD */}
+
         </div>
 
-        {/* BOTTOM NAVIGATION */}
+        {/* =====================================
+            BOTTOM NAVIGATION
+        ===================================== */}
+
         <div className="cc-calm-bottom">
 
           <button
@@ -571,7 +630,9 @@ function StressRelief() {
           </button>
 
         </div>
+
       </div>
+
     </main>
   );
 }

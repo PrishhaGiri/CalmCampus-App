@@ -2,49 +2,19 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-const feelings = [
-  { id: "better", icon: "😊", label: "Much Better" },
-  { id: "calm", icon: "😌", label: "Calmer" },
-  { id: "same", icon: "😐", label: "About the Same" },
-  { id: "unsure", icon: "🤔", label: "Not Sure" },
-];
+import {
+  FiArrowRight,
+  FiArrowLeft,
+  FiCheckCircle,
+} from "react-icons/fi";
 
-const invitations = [
-  {
-    id: "coffee",
-    icon: "☕",
-    title: "Let's Grab Coffee!",
-    message:
-      "Hey! Would you like to grab a coffee sometime this week? It would be nice to catch up! ☕",
-  },
-  {
-    id: "walk",
-    icon: "🌿",
-    title: "Let's Go for a Walk!",
-    message:
-      "Hey! Want to take a little break and go for a walk together? 🌿",
-  },
-  {
-    id: "study",
-    icon: "📚",
-    title: "Let's Study Together!",
-    message:
-      "Hey! Want to have a study session together? We can keep each other motivated! 📚",
-  },
-  {
-    id: "music",
-    icon: "🎶",
-    title: "Let's Enjoy Some Music!",
-    message:
-      "Hey! Want to hang out and listen to some music together? 🎶",
-  },
-  {
-    id: "checkin",
-    icon: "💚",
-    title: "Just Checking In",
-    message:
-      "Hey! Just wanted to check in. How have you been doing lately? 💚",
-  },
+import "./Reflection.css";
+
+const feelings = [
+  { id: "worse", icon: "😔", label: "Worse" },
+  { id: "same", icon: "😐", label: "About the Same" },
+  { id: "better", icon: "🙂", label: "Better" },
+  { id: "much-better", icon: "😊", label: "Much Better" },
 ];
 
 function Reflection() {
@@ -55,280 +25,207 @@ function Reflection() {
   const activities = location.state?.activities || [];
 
   const [feeling, setFeeling] = useState("");
-  const [reflection, setReflection] = useState("");
-  const [showShareModal, setShowShareModal] = useState(false);
-  const [selectedInvitation, setSelectedInvitation] = useState("coffee");
-  const [customMessage, setCustomMessage] = useState(
-    invitations[0].message
-  );
-  const [copyStatus, setCopyStatus] = useState("");
-
-  const chosenInvitation = invitations.find(
-    (invitation) => invitation.id === selectedInvitation
-  );
-
-  const handleInvitationSelect = (invitation) => {
-    setSelectedInvitation(invitation.id);
-    setCustomMessage(invitation.message);
-    setCopyStatus("");
-  };
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(customMessage);
-      setCopyStatus("Invitation copied!");
-    } catch {
-      setCopyStatus(
-        "Unable to copy automatically. Please select and copy the message."
-      );
-    }
-  };
-
-  const handleShare = async () => {
-    if (!customMessage.trim()) return;
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "Share the Calm",
-          text: customMessage,
-        });
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          setCopyStatus("Sharing unavailable. Try copying the message.");
-        }
-      }
-    } else {
-      await handleCopy();
-    }
-  };
 
   const handleFinish = () => {
-    // Reflection is currently kept in local component state.
-    // We can save it to the database when the backend is ready.
-    navigate("/checkin", { replace: true });
+    navigate("/profile", {
+      replace: true,
+      state: {
+        ...location.state,
+        mood,
+        activities,
+        feeling: feeling || null,
+        sessionCompleted: true,
+        completedAt: new Date().toISOString(),
+      },
+    });
   };
 
   return (
-    <main className="reflection-page">
-      <div className="reflection-decoration reflection-deco-left" />
-      <div className="reflection-decoration reflection-deco-right" />
+    <main className="cc-reflect-final-page">
 
-      <div className="reflection-container">
+      <div className="cc-reflect-final-container">
+
+        {/* Back Button */}
+
         <button
           type="button"
-          className="reflection-back"
-          onClick={() =>
-            navigate("/hobbies", {
-              state: { mood },
-            })
-          }
+          className="cc-reflect-final-back"
+          onClick={() => navigate("/kindness-ripple", {
+            state: location.state,
+          })}
         >
-          ← Back
+          <FiArrowLeft />
+          Back
         </button>
 
-        <div className="reflection-heading">
-          <span className="reflection-heading-icon">🌸</span>
-          <h1>Take a Moment to Reflect</h1>
-          <p>
-            Every small step toward feeling better matters.
-          </p>
-        </div>
+        <section className="cc-reflect-final-card">
 
-        {activities.length > 0 && (
-          <div className="reflection-activity-summary">
-            <span>Activities you explored:</span>
-            <strong>{activities.join(", ")}</strong>
-          </div>
-        )}
+          {/* Heart Illustration */}
 
-        <section className="reflection-panel">
-          <h2>How do you feel now?</h2>
-          <p className="reflection-section-subtitle">
-            There's no right or wrong answer. Just check in with yourself.
-          </p>
+          <div
+            className="cc-reflect-final-illustration"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 280 170">
 
-          <div className="reflection-feelings">
-            {feelings.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`reflection-feeling-card ${
-                  feeling === item.id
-                    ? "reflection-feeling-selected"
-                    : ""
-                }`}
-                onClick={() => setFeeling(item.id)}
-                aria-pressed={feeling === item.id}
+              <circle
+                cx="140"
+                cy="85"
+                r="73"
+                fill="#dcefe3"
+                stroke="#b9dbca"
+              />
+
+              <circle
+                cx="140"
+                cy="85"
+                r="55"
+                fill="#d1e9dc"
+                stroke="#b9dbca"
+              />
+
+              <circle
+                cx="140"
+                cy="85"
+                r="39"
+                fill="#c0dfd0"
+                stroke="#b0d5c3"
+              />
+
+              <g className="cc-reflect-final-heart">
+
+                <circle
+                  cx="140"
+                  cy="85"
+                  r="32"
+                  fill="#008578"
+                />
+
+                <path
+                  d="M140 102 C96 74 123 55 140 75 C157 55 184 74 140 102"
+                  fill="#ffffff"
+                />
+
+              </g>
+
+              <g
+                stroke="#80b79f"
+                strokeWidth="2.5"
+                strokeLinecap="round"
               >
-                <span className="reflection-feeling-icon">
-                  {item.icon}
-                </span>
-                <span>{item.label}</span>
-              </button>
-            ))}
+                <path d="M43 40 h9 M47.5 35.5 v9" />
+                <path d="M99 12 h9 M103.5 7.5 v9" />
+                <path d="M228 45 h9 M232.5 40.5 v9" />
+                <path d="M33 120 h9 M37.5 115.5 v9" />
+                <path d="M246 114 h9 M250.5 109.5 v9" />
+                <path d="M191 155 h9 M195.5 150.5 v9" />
+              </g>
+
+            </svg>
           </div>
 
-          <div className="reflection-journal">
-            <label htmlFor="reflection-notes">
-              A moment of reflection
-              <span> (optional)</span>
-            </label>
+          {/* Celebration Message */}
 
-            <textarea
-              id="reflection-notes"
-              rows="3"
-              maxLength={1000}
-              placeholder="What helped you today? How are you feeling?"
-              value={reflection}
-              onChange={(event) =>
-                setReflection(event.target.value)
-              }
-            />
+          <span className="cc-reflect-final-eyebrow">
+            A MOMENT WORTH CELEBRATING
+          </span>
 
-            <span className="reflection-character-count">
-              {reflection.length}/1000
-            </span>
-          </div>
-        </section>
+          <h1>You showed up for yourself today.</h1>
 
-        <section className="reflection-ripple">
-          <div className="reflection-ripple-icon">💚</div>
+          <p className="cc-reflect-final-message">
+            And that is something to be proud of.
+            No matter how you feel right now,
+            taking a moment for yourself matters.
+          </p>
 
-          <div className="reflection-ripple-content">
-            <h2>A little kindness can create a ripple.</h2>
-            <p>
-              Invite someone to share a moment of calm and
-              spread positivity together.
+          <div className="cc-reflect-final-divider" />
+
+          {/* Optional Reflection */}
+
+          <section
+            className="cc-reflect-final-question"
+            aria-labelledby="final-reflection-question"
+          >
+
+            <h2 id="final-reflection-question">
+              How do you feel compared to when you started?
+            </h2>
+
+            <div className="cc-reflect-final-feelings">
+
+              {feelings.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`cc-reflect-final-feeling ${
+                    feeling === item.id
+                      ? "cc-reflect-final-selected"
+                      : ""
+                  }`}
+                  aria-pressed={feeling === item.id}
+                  onClick={() =>
+                    setFeeling(
+                      feeling === item.id ? "" : item.id
+                    )
+                  }
+                >
+                  <span
+                    className="cc-reflect-final-emoji"
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+
+                  <span>{item.label}</span>
+
+                </button>
+              ))}
+
+            </div>
+
+            <p
+              className="cc-reflect-final-reassurance"
+              aria-live="polite"
+            >
+              {feeling
+                ? "Thank you for checking in with yourself."
+                : "Optional · Every feeling is valid."}
             </p>
+
+          </section>
+
+          <div className="cc-reflect-final-divider" />
+
+          {/* Completion Status */}
+
+          <div className="cc-reflect-final-status">
+            <FiCheckCircle />
+            <span>Wellness session completed</span>
           </div>
+
+          {/* Navigate to Profile */}
 
           <button
             type="button"
-            className="reflection-share-button"
-            onClick={() => setShowShareModal(true)}
+            className="cc-reflect-final-finish"
+            onClick={handleFinish}
           >
-            Share the Calm <span>→</span>
+            View My Journey
+            <FiArrowRight />
           </button>
+
+          <p className="cc-reflect-final-footer">
+            Keep growing, at your own pace. 🌱
+          </p>
+
         </section>
 
-        <button
-          type="button"
-          className="reflection-finish-button"
-          onClick={handleFinish}
-        >
-          Finish <span>✓</span>
-        </button>
-
-        <p className="reflection-footer-message">
-          Thank you for taking a moment for yourself today. 🌿
-        </p>
       </div>
 
-      {/* Share the Calm popup */}
-      {showShareModal && (
-        <div
-          className="reflection-modal-overlay"
-          onClick={() => setShowShareModal(false)}
-        >
-          <section
-            className="reflection-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="share-calm-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="reflection-modal-close"
-              onClick={() => setShowShareModal(false)}
-              aria-label="Close Share the Calm"
-            >
-              ×
-            </button>
-
-            <div className="reflection-modal-heading">
-              <span>💚</span>
-              <h2 id="share-calm-title">Share the Calm</h2>
-              <p>
-                Choose an activity to invite someone to enjoy
-                and spread positivity.
-              </p>
-            </div>
-
-            <div className="reflection-invitation-grid">
-              {invitations.map((invitation) => (
-                <button
-                  key={invitation.id}
-                  type="button"
-                  className={`reflection-invitation-card ${
-                    selectedInvitation === invitation.id
-                      ? "reflection-invitation-selected"
-                      : ""
-                  }`}
-                  onClick={() =>
-                    handleInvitationSelect(invitation)
-                  }
-                  aria-pressed={
-                    selectedInvitation === invitation.id
-                  }
-                >
-                  <span className="reflection-invitation-icon">
-                    {invitation.icon}
-                  </span>
-
-                  <span>{invitation.title}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="reflection-message-area">
-              <label htmlFor="reflection-invitation-message">
-                Personalize your invitation
-              </label>
-
-              <textarea
-                id="reflection-invitation-message"
-                rows="3"
-                maxLength={500}
-                value={customMessage}
-                onChange={(event) => {
-                  setCustomMessage(event.target.value);
-                  setCopyStatus("");
-                }}
-              />
-            </div>
-
-            <div className="reflection-share-actions">
-              <button
-                type="button"
-                className="reflection-copy-button"
-                onClick={handleCopy}
-                disabled={!customMessage.trim()}
-              >
-                Copy Invitation
-              </button>
-
-              <button
-                type="button"
-                className="reflection-send-button"
-                onClick={handleShare}
-                disabled={!customMessage.trim()}
-              >
-                Share Invitation →
-              </button>
-            </div>
-
-            {copyStatus && (
-              <p className="reflection-copy-status" role="status">
-                {copyStatus}
-              </p>
-            )}
-          </section>
-        </div>
-      )}
     </main>
   );
 }
 
 export default Reflection;
+
+

@@ -1,0 +1,89 @@
+/* Profile dashboard — scoped to this page */
+.cc-profile-page { --profile-teal:#008578; --profile-ink:#24594f; --profile-muted:#58766b; box-sizing:border-box; width:100%; max-width:1280px; margin:0 auto; padding:28px 32px; color:var(--profile-ink); }
+.cc-profile-page * { box-sizing:border-box; }
+.cc-profile-page .cc-profile-header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; }
+.cc-profile-page .cc-profile-welcome h1 { font-size:clamp(23px,3vw,32px); margin:0 0 6px; color:var(--profile-ink); }
+.cc-profile-page p { color:var(--profile-muted); line-height:1.55; }
+.cc-profile-page .cc-profile-welcome p { margin:0; font-size:14px; }
+.cc-profile-page button { font:inherit; cursor:pointer; }
+.cc-profile-page button:disabled { opacity:.55; cursor:not-allowed; }
+.cc-profile-page button:focus-visible,.cc-profile-page input:focus-visible,.cc-profile-page select:focus-visible { outline:2px solid #008578; outline-offset:3px; }
+.cc-profile-page .cc-profile-account { display:flex; align-items:center; gap:10px; border:1px solid #d4e5db; border-radius:40px; background:white; color:var(--profile-ink); padding:7px 14px 7px 7px; }
+.cc-profile-page .cc-profile-avatar { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dceee3; font-weight:700; }
+.cc-profile-page .cc-profile-account-info { display:flex; flex-direction:column; text-align:left; font-size:13px; }
+.cc-profile-page .cc-profile-account-info span { font-size:11px; color:var(--profile-muted); }
+.cc-profile-page .cc-profile-top-grid,.cc-profile-page .cc-profile-middle-grid,.cc-profile-page .cc-profile-bottom-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-bottom:18px; align-items:stretch; }
+.cc-profile-page .cc-profile-banner,.cc-profile-page .cc-profile-card { min-width:0; border:1px solid #dce9df; border-radius:18px; background:#fff; box-shadow:0 3px 14px #24594f08; overflow:hidden; }
+.cc-profile-page .cc-profile-banner { display:flex; flex-direction:column; background:#e8f2e9; }
+.cc-profile-page .cc-profile-banner-image { display:block; width:100%; height:155px; object-fit:cover; object-position:center 65%; }
+.cc-profile-page .cc-profile-banner-content { padding:17px 22px 20px; flex:1; }
+.cc-profile-page .cc-profile-banner-eyebrow { font-size:10px; letter-spacing:1.8px; color:#397968; font-weight:600; }
+.cc-profile-page .cc-profile-banner h2 { font-family:Georgia,serif; font-weight:400; font-size:27px; margin:7px 0; }
+.cc-profile-page .cc-profile-banner p { font-size:13px; margin:0 0 13px; }
+.cc-profile-page .cc-profile-primary,.cc-profile-page .cc-profile-outline { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:24px; padding:10px 17px; font-size:13px; font-weight:600; border:1px solid #008578; }
+.cc-profile-page .cc-profile-primary { background:#008578; color:white; }
+.cc-profile-page .cc-profile-outline { background:white; color:#00766a; }
+.cc-profile-page .cc-profile-primary:hover:not(:disabled) { background:#006e64; }
+.cc-profile-page .cc-profile-card { padding:20px; }
+.cc-profile-page .cc-profile-card-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.cc-profile-page .cc-profile-card h2 { display:flex; align-items:center; gap:8px; font-size:17px; margin:0; color:var(--profile-ink); }
+.cc-profile-page .cc-profile-card h2 svg { color:#008578; flex-shrink:0; }
+.cc-profile-page .cc-profile-select { border:1px solid #dce9df; background:#f7faf7; color:var(--profile-ink); border-radius:8px; padding:7px; font-size:12px; }
+.cc-profile-page .cc-profile-mood-card { display:flex; flex-direction:column; }
+.cc-profile-page .cc-profile-chart { width:100%; height:220px; min-width:0; }
+.cc-profile-page .cc-profile-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:18px 8px; }
+.cc-profile-page .cc-profile-empty p { font-size:13px; margin:0; }
+.cc-profile-page .cc-profile-empty h3 { font-size:15px; margin:4px 0 0; }
+.cc-profile-page .cc-profile-mood-empty { flex:1; padding:10px 0; }
+.cc-profile-page .cc-profile-sprout { display:grid; place-items:center; width:100%; min-height:125px; border-radius:12px; background-color:#f2f8f3; background-image:linear-gradient(#e4eee6 1px,transparent 1px),linear-gradient(90deg,#e4eee6 1px,transparent 1px); background-size:24px 24px; }
+.cc-profile-page .cc-profile-empty-icon { display:grid; place-items:center; width:45px; height:45px; background:#edf5ee; color:#008578; border-radius:50%; font-size:22px; }
+.cc-profile-page .cc-profile-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-bottom:18px; }
+.cc-profile-page .cc-profile-stat { display:flex; align-items:center; gap:13px; background:white; border:1px solid #dce9df; border-radius:15px; padding:17px; }
+.cc-profile-page .cc-profile-stat-icon,.cc-profile-page .cc-profile-activity-icon { display:grid; place-items:center; width:42px; height:42px; flex-shrink:0; border-radius:12px; background:#e2f1e7; color:#008578; font-size:20px; }
+.cc-profile-page .cc-profile-stat.purple .cc-profile-stat-icon { background:#eee8f5; color:#775c9a; }
+.cc-profile-page .cc-profile-stat.peach .cc-profile-stat-icon { background:#faeadd; color:#9d6847; }
+.cc-profile-page .cc-profile-stat h2 { margin:0; font-size:25px; }
+.cc-profile-page .cc-profile-stat p { margin:2px 0 0; font-size:12px; }
+.cc-profile-page .cc-profile-text-button,.cc-profile-page .cc-profile-icon-button { display:inline-flex; align-items:center; gap:5px; background:none; border:0; color:#00766a; padding:5px; font-size:12px; }
+.cc-profile-page .cc-profile-icon-button.delete { color:#a35a55; }
+.cc-profile-page .cc-profile-goal-list,.cc-profile-page .cc-profile-activity-list { display:flex; flex-direction:column; gap:9px; }
+.cc-profile-page .cc-profile-goal,.cc-profile-page .cc-profile-activity { display:flex; align-items:center; gap:9px; padding:10px; background:#f5f9f5; border-radius:10px; }
+.cc-profile-page .cc-profile-goal input { accent-color:#008578; width:16px; height:16px; flex-shrink:0; }
+.cc-profile-page .cc-profile-goal-icon { color:#008578; flex-shrink:0; }
+.cc-profile-page .cc-profile-goal-title,.cc-profile-page .cc-profile-activity-info { flex:1; min-width:0; font-size:13px; overflow-wrap:anywhere; }
+.cc-profile-page .cc-profile-goal.completed .cc-profile-goal-title { text-decoration:line-through; color:#58766b; }
+.cc-profile-page .cc-profile-activity h3 { font-size:14px; margin:0 0 4px; }
+.cc-profile-page .cc-profile-activity-info span,.cc-profile-page .cc-profile-small-note,.cc-profile-page .cc-profile-interest-description { font-size:12px; color:var(--profile-muted); }
+.cc-profile-page .cc-profile-completed-icon { color:#008578; }
+.cc-profile-page .cc-profile-interest-list,.cc-profile-page .cc-profile-interest-options { display:flex; flex-wrap:wrap; gap:8px; }
+.cc-profile-page .cc-profile-interest,.cc-profile-page .cc-profile-interest-option { border:1px solid #dce9df; border-radius:20px; background:#f0f7f1; color:var(--profile-ink); padding:8px 12px; font-size:13px; }
+.cc-profile-page .cc-profile-interest-option.selected { border-color:#008578; background:#dceee3; }
+.cc-profile-page .cc-profile-progress-row { display:flex; align-items:center; gap:12px; }
+.cc-profile-page .cc-profile-progress-track { flex:1; height:9px; border-radius:10px; background:#e4efe6; overflow:hidden; }
+.cc-profile-page .cc-profile-progress-fill { height:100%; background:#008578; border-radius:10px; }
+.cc-profile-page .cc-profile-progress-note { display:block; margin-top:14px; font-size:13px; color:var(--profile-muted); }
+.cc-profile-page .cc-profile-footer { display:flex; justify-content:center; align-items:center; gap:8px; font-size:12px; color:#008578; }
+.cc-profile-page .cc-profile-modal-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:16px; background:#183c3555; }
+.cc-profile-page .cc-profile-modal { position:relative; width:min(100%,480px); max-height:90dvh; overflow:auto; padding:26px; border-radius:20px; background:white; }
+.cc-profile-page .cc-profile-modal-close { position:absolute; top:12px; right:12px; border:0; background:none; color:var(--profile-ink); font-size:22px; }
+.cc-profile-page .cc-profile-modal h2 { margin:0 28px 8px 0; font-size:22px; }
+.cc-profile-page .cc-profile-modal label { display:block; margin:14px 0 6px; font-size:13px; font-weight:600; }
+.cc-profile-page .cc-profile-input { width:100%; border:1px solid #c9ded1; border-radius:9px; padding:11px; font:inherit; }
+.cc-profile-page .cc-profile-modal-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.cc-profile-page .cc-profile-error { color:#a33e38; }
+@media(max-width:850px){.cc-profile-page {padding:20px 18px;} .cc-profile-page .cc-profile-stats {gap:9px;} .cc-profile-page .cc-profile-stat {padding:12px;}}
+@media(max-width:650px){.cc-profile-page .cc-profile-top-grid,.cc-profile-page .cc-profile-middle-grid,.cc-profile-page .cc-profile-bottom-grid {grid-template-columns:1fr;} .cc-profile-page .cc-profile-stats {grid-template-columns:1fr;} .cc-profile-page .cc-profile-header {align-items:flex-start; flex-wrap:wrap;} .cc-profile-page .cc-profile-card {padding:16px;}}
+
+/* My Wellness Journey layout */
+.cc-main-content:has(.cc-profile-page){background:#f0f7f4;}
+.cc-profile-page{max-width:900px!important;margin:0 auto!important;background:transparent!important;padding:24px 20px!important;}
+.cc-profile-page .cc-profile-top-grid{display:block;}
+.cc-profile-page .cc-profile-banner{display:flex;flex-direction:row-reverse;align-items:stretch;min-height:0;height:auto;background:#e3efe5;}
+.cc-profile-page .cc-profile-banner-image{width:145px;height:auto;max-height:175px;object-fit:cover;object-position:center;flex-shrink:0;}
+.cc-profile-page .cc-profile-banner-content{padding:18px 22px;min-width:0;}
+.cc-profile-page .cc-profile-banner h2{font-family:inherit;font-weight:600;font-size:23px;}
+.cc-profile-page .cc-profile-stat{background:white;padding:13px;}
+.cc-profile-page .cc-profile-mood-card{margin-bottom:18px;min-height:0;}
+.cc-profile-page .cc-profile-mood-empty{min-height:120px;background:repeating-linear-gradient(to bottom,#f4f8f5 0,#f4f8f5 29px,#e2ece5 30px);border-radius:10px;padding:16px;}
+.cc-profile-page .cc-profile-chart{height:180px;}
+@media(max-width:480px){.cc-profile-page .cc-profile-banner-image{width:100px;max-height:none;}.cc-profile-page .cc-profile-banner-content{padding:14px;}.cc-profile-page .cc-profile-banner h2{font-size:19px;}}
