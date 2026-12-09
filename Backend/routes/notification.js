@@ -1,0 +1,10 @@
+import express from 'express';
+import auth from '../middleware/auth.js';
+import {sync,savePreferences,readAll,readOne} from '../controllers/notification.js';
+const router=express.Router();
+router.use(auth);
+router.post('/sync',sync);
+router.patch('/preferences',savePreferences);
+router.patch('/read-all',readAll);
+router.patch('/:id/read',readOne);
+export default router;

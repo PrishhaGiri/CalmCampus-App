@@ -1,6 +1,6 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import useActivityTracking from "../hooks/useActivityTracking";
 
 // Breathing pattern
 const PHASES = [
@@ -20,8 +20,8 @@ function StressRelief() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const mood = location.state?.mood || "Exam Stress";
-  const cameFromHobbies = location.state?.from === "/hobbies";
+  const mood = location.state?.mood || null;
+  const { completeActivity, getActivityState, saving, error } = useActivityTracking(location.state || {});
 
   // ========================================
   // BREATHING EXERCISE STATE
@@ -72,6 +72,7 @@ function StressRelief() {
   // Start breathing exercise
 
   const startBreathing = () => {
+    if (saving || error) return;
     clearTimer();
 
     breathingRef.current = {
@@ -170,6 +171,7 @@ function StressRelief() {
   };
 
   const handleMeditationReplay = () => {
+    if (saving || error) return;
     const audio = audioRef.current;
 
     if (!audio) return;
@@ -186,58 +188,23 @@ function StressRelief() {
   // NAVIGATION
   // ========================================
 
- const handleBack = () => {
-  if (audioRef.current) {
-    audioRef.current.pause();
-  }
+  useEffect(() => {
+    if (breathingFinished) completeActivity("Deep Breathing Exercise", TOTAL_CYCLES * CYCLE_SECONDS);
+  }, [breathingFinished]);
+  useEffect(() => {
+    if (meditationFinished) completeActivity("Guided Meditation");
+  }, [meditationFinished]);
 
-  const previousPage = location.state?.from || "/checkin";
-
-  navigate(previousPage, {
-    state: {
-      ...location.state,
-      mood,
-    },
-  });
-};
-
-const handleExploreHobbies = () => {
-  if (audioRef.current) {
-    audioRef.current.pause();
-  }
-
-  navigate("/hobbies", {
-    state: {
-      ...location.state,
-      mood,
-      from: "/stress-relief",
-    },
-  });
-};
-
-  const handleFinish = () => {
-    const activities = [];
-
-    if (breathingFinished) {
-      activities.push("Deep Breathing Exercise");
-    }
-
-    if (meditationFinished) {
-      activities.push("Guided Meditation");
-    }
-
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
-
-    navigate("/kindness-ripple", {
-      state: {
-        mood,
-        activities,
-        from: "/stress-relief",
-      },
-    });
+  const go = async (route, back = false) => {
+    if (saving) return;
+    if (breathingFinished && !(await completeActivity("Deep Breathing Exercise", TOTAL_CYCLES * CYCLE_SECONDS))) return;
+    if (meditationFinished && !(await completeActivity("Guided Meditation"))) return;
+    audioRef.current?.pause();
+    navigate(route, { state: getActivityState({ mood, ...(back ? {} : { from: "/stress-relief" }) }) });
   };
+  const handleBack = () => go(location.state?.from || "/checkin", true);
+  const handleExploreHobbies = () => go("/hobbies");
+  const handleFinish = () => go("/kindness-ripple");
 
   // ========================================
   // BREATHING ANIMATION CALCULATIONS
@@ -611,12 +578,14 @@ const handleExploreHobbies = () => {
             BOTTOM NAVIGATION
         ===================================== */}
 
+        {error && <p className="auth-error" role="alert">{error}</p>}
         <div className="cc-calm-bottom">
 
           <button
             type="button"
             className="cc-calm-hobbies"
             onClick={handleExploreHobbies}
+            disabled={saving}
           >
             Explore Hobbies →
           </button>
@@ -625,8 +594,9 @@ const handleExploreHobbies = () => {
             type="button"
             className="cc-calm-reflect"
             onClick={handleFinish}
+            disabled={saving}
           >
-            Finish & Reflect →
+            {saving ? "Saving..." : "Continue →"}
           </button>
 
         </div>

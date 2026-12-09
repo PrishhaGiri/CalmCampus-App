@@ -49,11 +49,15 @@ export const signup = async (req, res) => {
       });
     }
 
-    if (password.length < 8 || password.length > 128) {
-      return res.status(400).json({
-        message: "Password must be between 8 and 128 characters.",
-      });
-    }
+    if (
+  password.length < 8 ||
+  Buffer.byteLength(password, "utf8") > 72
+) {
+  return res.status(400).json({
+    message:
+      "Password must contain at least 8 characters and must not exceed 72 bytes.",
+  });
+}
 
     const existingUser = await User.findOne({
       email: normalizedEmail,

@@ -1,4 +1,4 @@
-  import React, { useState, useId, useEffect } from "react";
+import React, { useState, useId, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./KindnessRipple.css";
 import PayItForward from "../components/PayItForward";
@@ -120,7 +120,7 @@ export default function KindnessRipple() {
         </section>
         <p className="kr-values">SELF-CARE · KINDNESS · CONNECTION</p>
       </div>
-      {showPayItForward && <PayItForward onClose={() => setShowPayItForward(false)} onContinue={handleContinueToReflection} />}
+      {showPayItForward && <PayItForward checkInId={location.state?.checkInId ?? null} onClose={() => setShowPayItForward(false)} onContinue={handleContinueToReflection} />}
     </div>
   );
 }

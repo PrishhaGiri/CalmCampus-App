@@ -1,3 +1,4 @@
+import useActivityTracking from "../hooks/useActivityTracking";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { FiChevronRight, FiRefreshCw } from "react-icons/fi";
@@ -134,20 +135,20 @@ function CalmCompanion() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const mood = location.state?.mood || "Lonely";
+  const mood = location.state?.mood || null;
 
   const [selectedTopic, setSelectedTopic] = useState(null);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [hasCompleted, setHasCompleted] = useState(false);
+  const {completeActivity, getActivityState, saving, error} = useActivityTracking(location.state || {});
 
   const handleTopic = (conversation) => {
     setSelectedTopic(conversation);
     setSelectedAnswer(null);
   };
 
-  const handleAnswer = (answer) => {
-    setSelectedAnswer(answer);
-    setHasCompleted(true);
+  const handleAnswer = async (answer) => {
+    if (saving) return;
+    if (await completeActivity("Calm Companion")) setSelectedAnswer(answer);
   };
 
   const handleRestart = () => {
@@ -155,47 +156,9 @@ function CalmCompanion() {
     setSelectedAnswer(null);
   };
 
-  const completedActivities = [
-    ...new Set([
-      ...(location.state?.activities || []),
-      ...(hasCompleted ? ["Calm Companion"] : []),
-    ]),
-  ];
-
-  const handleBack = () => {
-    const previousPage = location.state?.from || "/lonely";
-
-    navigate(previousPage, {
-      state: {
-        ...location.state,
-        mood,
-        activities: completedActivities,
-      },
-    });
-  };
-
-  const handleActivity = (activity) => {
-    navigate(activity.path, {
-      state: {
-        ...location.state,
-        mood,
-        from: "/calm-companion",
-        activities: completedActivities,
-        recommendedActivity: activity.label,
-      },
-    });
-  };
-
-  const handleFinish = () => {
-    navigate("/kindness-ripple", {
-      state: {
-        ...location.state,
-        mood,
-        activities: completedActivities,
-        from: "/calm-companion",
-      },
-    });
-  };
+  const handleBack = () => { if (!saving) navigate(location.state?.from || "/checkin", {state:getActivityState({mood})}); };
+  const handleActivity = (activity) => { if (!saving) navigate(activity.path, {state:getActivityState({mood,from:"/calm-companion"})}); };
+  const handleFinish = () => { if (!saving) navigate("/kindness-ripple", {state:getActivityState({mood,from:"/calm-companion"})}); };
 
   return (
     <main className="cc-cc-page">
@@ -314,7 +277,8 @@ function CalmCompanion() {
                       key={option.text}
                       type="button"
                       className="cc-cc-option"
-                      onClick={() => handleAnswer(option)}
+                      disabled={saving}
+                       onClick={() => handleAnswer(option)}
                     >
                       <span>{option.text}</span>
                       <FiChevronRight />
@@ -383,6 +347,8 @@ function CalmCompanion() {
 
       {/* Bottom navigation */}
 
+      {error && <p role="alert" className="auth-error">{error} Please select your answer again.</p>}
+      {saving && <p role="status">Saving activity...</p>}
       <div className="cc-cc-bottom">
 
         <button

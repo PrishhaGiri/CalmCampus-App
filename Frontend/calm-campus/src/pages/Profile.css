@@ -87,3 +87,13 @@
 .cc-profile-page .cc-profile-mood-empty{min-height:120px;background:repeating-linear-gradient(to bottom,#f4f8f5 0,#f4f8f5 29px,#e2ece5 30px);border-radius:10px;padding:16px;}
 .cc-profile-page .cc-profile-chart{height:180px;}
 @media(max-width:480px){.cc-profile-page .cc-profile-banner-image{width:100px;max-height:none;}.cc-profile-page .cc-profile-banner-content{padding:14px;}.cc-profile-page .cc-profile-banner h2{font-size:19px;}}
+.cc-profile-page .cc-profile-session-card { margin-bottom:18px; }
+.cc-profile-page .cc-profile-chart { height:240px; }
+
+/* Responsive native SVG mood chart */
+.cc-profile-page .cc-profile-chart { height:auto; min-height:0; width:100%; }
+.cc-profile-page .cc-mood-svg { display:block; width:100%; height:auto; max-height:280px; }
+.cc-profile-page .cc-mood-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; font-size:12px; }
+.cc-profile-page .cc-mood-legend span { display:inline-flex; align-items:center; gap:5px; }
+.cc-profile-page .cc-mood-legend i { width:10px; height:10px; border-radius:2px; }
+.cc-profile-page .cc-mood-count { text-align:center; font-size:12px; margin:8px 0 0; }

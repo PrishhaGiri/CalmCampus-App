@@ -5,6 +5,10 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import userRoutes from "./routes/user.js";
 import moodRoutes from "./routes/mood.js";
+import activityRoutes from "./routes/activity.js";
+import kindnessRoutes from "./routes/kindness.js";
+import sessionRoutes from "./routes/session.js";
+import notificationRoutes from "./routes/notification.js";
 
 dotenv.config();
 
@@ -15,6 +19,9 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
+      "http://localhost:5174",
+      "http://localhost:5175",
+      "http://localhost:5176",
       "https://calm-campus-app.vercel.app"
     ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
@@ -43,6 +50,10 @@ app.get("/api/health", (req, res) => {
 // API routes
 app.use("/api/users", userRoutes);
 app.use("/api/moods", moodRoutes);
+app.use("/api/activities", activityRoutes);
+app.use("/api/kindness", kindnessRoutes);
+app.use("/api/sessions", sessionRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {

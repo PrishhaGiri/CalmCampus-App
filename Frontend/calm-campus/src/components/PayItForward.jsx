@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 
 import {
@@ -10,6 +9,7 @@ import {
 } from "react-icons/fi";
 
 import "./PayItForward.css";
+import { saveKindness } from "../services/kindness";
 
 const kindnessOptions = [
   {
@@ -66,6 +66,7 @@ const kindnessOptions = [
 export default function PayItForward({
   onClose,
   onContinue,
+  checkInId = null,
 }) {
   const [selected, setSelected] = useState(null);
   const [recipient, setRecipient] = useState("");
@@ -74,6 +75,42 @@ export default function PayItForward({
   const [shareMethod, setShareMethod] = useState(null);
 
   const dialogRef = useRef(null);
+  const busyRef = useRef(false);
+  const recordRef = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
+  const persist = async (record) => {
+    try {
+      const { saved, ...payload } = record;
+      await saveKindness(payload);
+      record.saved = true;
+      setSaveError("");
+      setStatus("Kindness action recorded. Thank you for spreading kindness!");
+    } catch (error) {
+      setSaveError(error.message || "Unable to save kindness action.");
+      setStatus("Your copy or share succeeded, but the history could not be saved.");
+    }
+  };
+
+  const retrySave = async () => {
+    if (busyRef.current || !recordRef.current || recordRef.current.saved) return;
+    busyRef.current = true;
+    setBusy(true);
+    try { await persist(recordRef.current); }
+    finally { busyRef.current = false; setBusy(false); }
+  };
+
+  const resetRecord = () => {
+    recordRef.current = null;
+    setShareMethod(null);
+    setSaveError("");
+  };
+
+  const canLeave = () => !busyRef.current &&
+    (!recordRef.current || recordRef.current.saved || window.confirm("Kindness history is not saved. Leave without saving?"));
+
+  const handleClose = () => { if (canLeave()) onClose(); };
 
   // Open an accessible modal
 
@@ -94,6 +131,8 @@ export default function PayItForward({
   // Select a kindness petal
 
   const handleSelect = (option) => {
+    if (busyRef.current) return;
+    resetRecord();
     setSelected(option);
     setMessage(option.message);
     setStatus("");
@@ -116,59 +155,45 @@ export default function PayItForward({
 
   // Copy kindness message
 
-  const handleCopy = async () => {
-    if (!message.trim()) return;
-
-    try {
-      await navigator.clipboard.writeText(getMessage());
-
-      setShareMethod("copied");
-
-      setStatus(
-        "Your message is copied! You can paste it into your favourite messaging app."
-      );
-    } catch {
-      setStatus(
-        "Clipboard access is unavailable. Please copy your message manually."
-      );
-    }
-  };
-
-  // Native sharing
-
-  const handleShare = async () => {
-    if (!message.trim()) return;
-
-    if (!navigator.share) {
-      await handleCopy();
+  const performAction = async (requestedMethod) => {
+    if (busyRef.current || !selected || !message.trim()) return;
+    if (recordRef.current && !recordRef.current.saved) {
+      await retrySave();
       return;
     }
-
+    busyRef.current = true;
+    setBusy(true);
+    setSaveError("");
+    const method = requestedMethod === "share-completed" && navigator.share
+      ? "share-completed" : "copied";
     try {
-      await navigator.share({
-        text: getMessage(),
-      });
-
-      setShareMethod("share-completed");
-
-      setStatus(
-        "The sharing action is complete. Thank you for spreading kindness."
-      );
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        setStatus(
-          "Sharing is unavailable. You can copy your message instead."
-        );
+      if (method === "copied") await navigator.clipboard.writeText(getMessage());
+      else await navigator.share({ text: getMessage() });
+      setShareMethod(method);
+      if (!recordRef.current) {
+        recordRef.current = {
+          kindnessType: selected.id, shareMethod: method, checkInId,
+          completionId: crypto.randomUUID(), saved: false,
+        };
+        await persist(recordRef.current);
+      } else {
+        setStatus("Message copied or shared. This kindness action is already recorded.");
       }
+    } catch (error) {
+      if (error.name !== "AbortError") setStatus("Copy or share is unavailable. Please try again.");
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
     }
   };
-
-  // Continue to final reflection
-
+  const handleCopy = () => performAction("copied");
+  const handleShare = () => performAction("share-completed");
   const handleContinue = () => {
+    if (!canLeave()) return;
+    const record = recordRef.current;
     onContinue({
-      kindnessType: selected?.id || null,
-      kindnessShareMethod: shareMethod,
+      kindnessType: record?.saved ? record.kindnessType : null,
+      kindnessShareMethod: record?.saved ? record.shareMethod : null,
     });
   };
 
@@ -179,7 +204,7 @@ export default function PayItForward({
       aria-labelledby="pf-heading"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        handleClose();
       }}
     >
       <div className="pf-content">
@@ -189,7 +214,7 @@ export default function PayItForward({
         <button
           type="button"
           className="pf-close"
-          onClick={onClose}
+          onClick={handleClose} disabled={busy}
           aria-label="Close Pay It Forward"
         >
           <FiX />
@@ -268,12 +293,13 @@ export default function PayItForward({
               Endless ripples.
             </p>
 
+            {saveError && <button type="button" className="pf-secondary-btn" disabled={busy} onClick={retrySave}>Retry saving history</button>}
             <div className="pf-footer">
 
               <button
                 type="button"
                 className="pf-skip"
-                onClick={handleContinue}
+                onClick={handleContinue} disabled={busy}
               >
                 Maybe another time
                 <FiArrowRight />
@@ -293,6 +319,8 @@ export default function PayItForward({
               type="button"
               className="pf-back"
               onClick={() => {
+                if (!canLeave()) return;
+                resetRecord();
                 setSelected(null);
                 setStatus("");
               }}
@@ -336,9 +364,11 @@ export default function PayItForward({
                 type="text"
                 placeholder="Their name"
                 value={recipient}
+                disabled={busy || !!saveError}
                 maxLength={80}
                 onChange={(event) => {
-                  setRecipient(event.target.value);
+                  resetRecord();
+                setRecipient(event.target.value);
                   setShareMethod(null);
                   setStatus("");
                 }}
@@ -351,10 +381,12 @@ export default function PayItForward({
               <textarea
                 id="pf-message"
                 value={message}
+                disabled={busy || !!saveError}
                 maxLength={1000}
                 placeholder="Write something from your heart..."
                 onChange={(event) => {
-                  setMessage(event.target.value);
+                  resetRecord();
+                setMessage(event.target.value);
                   setShareMethod(null);
                   setStatus("");
                 }}
@@ -379,7 +411,7 @@ export default function PayItForward({
                 type="button"
                 className="pf-secondary-btn"
                 onClick={handleCopy}
-                disabled={!message.trim()}
+                disabled={busy || !message.trim()}
               >
                 <FiCopy />
                 Copy Message
@@ -389,7 +421,7 @@ export default function PayItForward({
                 type="button"
                 className="pf-primary-btn"
                 onClick={handleShare}
-                disabled={!message.trim()}
+                disabled={busy || !message.trim()}
               >
                 <FiShare2 />
                 Share Kindness
@@ -402,15 +434,17 @@ export default function PayItForward({
               role="status"
               aria-live="polite"
             >
-              {status}
+              {busy ? "Working…" : status}
+              {saveError && <span role="alert"> {saveError}</span>}
             </p>
 
+            {saveError && <button type="button" className="pf-secondary-btn" disabled={busy} onClick={retrySave}>Retry saving history</button>}
             <div className="pf-footer">
 
               <button
                 type="button"
                 className="pf-skip"
-                onClick={handleContinue}
+                onClick={handleContinue} disabled={busy}
               >
                 Continue to Reflection
                 <FiArrowRight />

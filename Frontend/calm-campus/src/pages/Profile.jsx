@@ -1,6 +1,9 @@
+import { updateProfile } from "../services/profile";
 import "./Profile.css";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiRequest } from "../services/api";
+import { getSession } from "../services/auth";
 import profileDashboardImage from "../assets/botanical.jpg";
 
 import {
@@ -24,15 +27,7 @@ import {
   FiUsers,
 } from "react-icons/fi";
 
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+
 
 // Available interests
 
@@ -85,51 +80,92 @@ const goalIcons = {
   routine: FiSun,
 };
 
-// Read locally saved preferences
+export default function Profile() {
+  const auth = getSession();
+  const guest = auth?.mode === "guest";
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
-function readPreferences(key, fallback) {
-  if (!key) return fallback;
+  useEffect(() => {
+    if (guest) return;
+    let active = true;
+    setError("");
+    setData(null);
+    Promise.all([
+      apiRequest("/api/users/me"),
+      apiRequest("/api/moods/mine"),
+      apiRequest("/api/activities/mine"),
+      apiRequest("/api/kindness/mine"),
+      apiRequest("/api/sessions/mine"),
+    ]).then(([account, moods, activities, kindness, sessions]) => {
+      if (active) setData({
+        user: account.user || account,
+        moods: moods.moods || [],
+        activities: activities.activities || [],
+        kindness: kindness.kindness || [],
+        sessions: sessions.sessions || [],
+      });
+    }).catch(err => {
+      if (active) setError(err.message || "Unable to load your journey.");
+    });
+    return () => { active = false; };
+  }, [guest, auth?.user?.id, auth?.user?._id, attempt]);
 
-  try {
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : fallback;
-  } catch {
-    return fallback;
-  }
+  if (!guest && !data) return (
+    <main className="cc-profile-page">
+      <section className="cc-profile-card" aria-live="polite">
+        <h2>{error ? "Unable to load your journey" : "Loading your wellness journey…"}</h2>
+        {error && <><p role="alert">{error}</p><button className="cc-profile-primary" onClick={() => setAttempt(n => n + 1)}>Try again</button></>}
+      </section>
+    </main>
+  );
+  return <ProfileDashboard
+    key={data?.user?._id || data?.user?.id || "guest"}
+    user={guest ? null : data.user}
+    moodEntries={guest ? [] : data.moods}
+    checkIns={guest ? [] : data.moods}
+    activityHistory={guest ? [] : data.activities}
+    kindnessHistory={guest ? [] : data.kindness}
+    sessions={guest ? [] : data.sessions}
+    onUpdateProfile={guest ? undefined : updateProfile}
+  />;
 }
 
-// Save preferences locally
+const moodColors = { Happy: "#69b89b", Sad: "#819bc7", Stressed: "#d9a45e", Lonely: "#a99acb", Angry: "#d78e83", "Not Sure": "#a6b5b0" };
 
-function savePreferences(key, value) {
-  if (!key) return;
-
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Keep the current session usable if storage is unavailable.
-  }
-}
-
-export default function Profile({
-  user = null,
-  moodEntries = [],
-  checkIns = [],
-  activityHistory = [],
-  kindnessHistory = [],
-  onUpdateProfile,
-}) {
-  // Reset local state when the signed-in account changes.
-
+function MoodChart({ data }) {
+  const moods = Object.keys(moodColors);
+  const max = Math.max(1, ...data.map(row => moods.reduce((sum, mood) => sum + row[mood], 0)));
+  const step = Math.max(1, Math.ceil(max / 5));
+  const ceiling = Math.ceil(max / step) * step;
+  const width = 720, left = 40, top = 12, height = 175;
+  const slot = (width - left - 12) / data.length;
+  const barWidth = Math.min(34, slot * 0.7);
   return (
-    <ProfileDashboard
-      key={user?._id || user?.id || "guest"}
-      user={user}
-      moodEntries={moodEntries}
-      checkIns={checkIns}
-      activityHistory={activityHistory}
-      kindnessHistory={kindnessHistory}
-      onUpdateProfile={onUpdateProfile}
-    />
+    <div className="cc-mood-svg-wrap">
+      <svg viewBox="0 0 720 220" role="img" aria-label="Daily emotional check-in counts" className="cc-mood-svg">
+        {Array.from({ length: ceiling / step + 1 }, (_, i) => {
+          const value = i * step;
+          const y = top + height - value / ceiling * height;
+          return <g key={value}><line x1={left} x2={width - 12} y1={y} y2={y} stroke="#e4eee9" strokeDasharray="4 4" /><text x={left - 8} y={y + 4} textAnchor="end" fontSize="12" fill="#58766b">{value}</text></g>;
+        })}
+        {data.map((row, i) => {
+          let cumulative = 0;
+          const x = left + slot * (i + 0.5);
+          return <g key={row.fullDate}>
+            {moods.map(mood => {
+              const count = row[mood];
+              cumulative += count;
+              return count > 0 ? <rect key={mood} x={x - barWidth / 2} y={top + height - cumulative / ceiling * height} width={barWidth} height={count / ceiling * height} fill={moodColors[mood]}><title>{row.fullDate}: {mood} — {count}</title></rect> : null;
+            })}
+            {(data.length <= 7 || i % 5 === 0 || i === data.length - 1) && <text x={x} y={top + height + 19} textAnchor="middle" fontSize="11" fill="#58766b">{row.day}</text>}
+          </g>;
+        })}
+      </svg>
+      <div className="cc-mood-legend">{moods.map(mood => <span key={mood}><i style={{ backgroundColor: moodColors[mood] }} />{mood}</span>)}</div>
+      <p className="cc-mood-count">{data.reduce((sum, row) => sum + moods.reduce((n, mood) => n + row[mood], 0), 0)} check-ins in this period</p>
+    </div>
   );
 }
 
@@ -140,21 +176,19 @@ function ProfileDashboard({
   activityHistory,
   kindnessHistory,
   onUpdateProfile,
+  sessions,
 }) {
   const navigate = useNavigate();
 
-  const userId = user?._id || user?.id;
+  const [preferences, setPreferences] = useState(() => ({
+  goals: Array.isArray(user?.goals)
+    ? user.goals
+    : defaultGoals,
 
-  const storageKey = userId
-    ? `calmcampus-profile-${userId}`
-    : null;
-
-  const [preferences, setPreferences] = useState(() =>
-    readPreferences(storageKey, {
-      goals: defaultGoals,
-      interests: [],
-    })
-  );
+  interests: Array.isArray(user?.interests)
+    ? user.interests
+    : [],
+}));
 
   const goals = preferences.goals;
   const interests = preferences.interests;
@@ -182,11 +216,43 @@ function ProfileDashboard({
   const [showAllActivities, setShowAllActivities] =
     useState(false);
 
-  // Save preferences
+  const saveLock = useRef(false);
+  const [preferenceError, setPreferenceError] = useState("");
 
-  const updatePreferences = (nextPreferences) => {
-    setPreferences(nextPreferences);
-    savePreferences(storageKey, nextPreferences);
+  const updatePreferences = async (changes) => {
+    if (saveLock.current) return false;
+    saveLock.current = true;
+    setSavingProfile(true);
+    setPreferenceError("");
+    try {
+      if (!user) {
+        setPreferences(previous => ({ ...previous, ...changes }));
+      } else {
+        const saved = await updateProfile(changes);
+        for (const field of Object.keys(changes)) {
+          if (!Array.isArray(saved?.[field]) ||
+              JSON.stringify(saved[field]) !== JSON.stringify(changes[field])) {
+            // Compare normalized goal fields rather than MongoDB metadata.
+            const normalize = values => values?.map(({ id, title, icon, completed }) => ({ id, title, icon, completed }));
+            if (field !== "goals" || !Array.isArray(saved?.goals) ||
+                JSON.stringify(normalize(saved.goals)) !== JSON.stringify(normalize(changes.goals))) {
+              throw new Error("The server did not return the saved preferences. Check the backend version.");
+            }
+          }
+        }
+        setPreferences(previous => ({ ...previous,
+          goals: Array.isArray(saved.goals) ? saved.goals : previous.goals,
+          interests: Array.isArray(saved.interests) ? saved.interests : previous.interests,
+        }));
+      }
+      return true;
+    } catch (error) {
+      setPreferenceError(error.message || "Unable to save preferences.");
+      return false;
+    } finally {
+      saveLock.current = false;
+      setSavingProfile(false);
+    }
   };
 
   // Profile information
@@ -227,70 +293,28 @@ function ProfileDashboard({
       color: "purple",
     },
     {
-      label: "Acts of Kindness",
+      label: "Kindness Actions",
       value: kindnessHistory.length,
       icon: FiActivity,
       color: "peach",
     },
   ];
 
-  // Prepare mood chart using actual diary ratings.
-  // Multiple ratings on the same day are averaged.
-
+  // Count categorical check-ins by local calendar day.
   const chartData = useMemo(() => {
-    const result = [];
-
-    const dateKey = (date) =>
-      `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-
-    for (let i = period - 1; i >= 0; i--) {
+    return Array.from({ length: period }, (_, i) => {
       const date = new Date();
-      date.setDate(date.getDate() - i);
-
-      const dailyRatings = moodEntries
-        .filter((entry) => {
-          const entryDate = new Date(
-            entry.date || entry.createdAt
-          );
-
-          return dateKey(entryDate) === dateKey(date);
-        })
-        .map((entry) => Number(entry.rating))
-        .filter(
-          (rating) =>
-            Number.isFinite(rating) &&
-            rating >= 1 &&
-            rating <= 10
-        );
-
-      const average = dailyRatings.length
-        ? Number(
-            (
-              dailyRatings.reduce(
-                (total, rating) => total + rating,
-                0
-              ) / dailyRatings.length
-            ).toFixed(1)
-          )
-        : null;
-
-      result.push({
-        day: date.toLocaleDateString("en-US", {
-          ...(period === 7
-            ? { weekday: "short" }
-            : { month: "short", day: "numeric" }),
-        }),
-        fullDate: date.toLocaleDateString(),
-        rating: average,
+      date.setDate(date.getDate() - (period - 1 - i));
+      const row = { day: date.toLocaleDateString("en-US", period === 7 ? { weekday: "short" } : { month: "short", day: "numeric" }), fullDate: date.toLocaleDateString() };
+      Object.keys(moodColors).forEach(m => { row[m] = 0; });
+      moodEntries.forEach(entry => {
+        const mood = entry.mood === "Exam Stress" ? "Stressed" : entry.mood;
+        if (Object.hasOwn(moodColors, mood) && new Date(entry.createdAt || entry.date).toDateString() === date.toDateString()) row[mood]++;
       });
-    }
-
-    return result;
+      return row;
+    });
   }, [moodEntries, period]);
-
-  const hasMoodData = chartData.some(
-    (entry) => entry.rating !== null
-  );
+  const hasMoodData = chartData.some(row => Object.keys(moodColors).some(m => row[m] > 0));
 
   // Recent activity history
 
@@ -334,9 +358,8 @@ function ProfileDashboard({
 
   // Goal functionality
 
-  const toggleGoal = (id) => {
-    updatePreferences({
-      ...preferences,
+  const toggleGoal = async (id) => {
+    await updatePreferences({
       goals: goals.map((goal) =>
         goal.id === id
           ? { ...goal, completed: !goal.completed }
@@ -346,18 +369,20 @@ function ProfileDashboard({
   };
 
   const openAddGoal = () => {
+    setPreferenceError("");
     setEditingGoal(null);
     setGoalInput("");
     setModal("goal");
   };
 
   const openEditGoal = (goal) => {
+    setPreferenceError("");
     setEditingGoal(goal.id);
     setGoalInput(goal.title);
     setModal("goal");
   };
 
-  const handleSaveGoal = (event) => {
+  const handleSaveGoal = async (event) => {
     event.preventDefault();
 
     const title = goalInput.trim();
@@ -380,23 +405,19 @@ function ProfileDashboard({
           },
         ];
 
-    updatePreferences({
-      ...preferences,
-      goals: updatedGoals,
-    });
+    if (!(await updatePreferences({ goals: updatedGoals }))) return;
 
     setModal(null);
     setGoalInput("");
     setEditingGoal(null);
   };
 
-  const deleteGoal = (id) => {
+  const deleteGoal = async (id) => {
     if (!window.confirm("Remove this wellness goal?")) {
       return;
     }
 
-    updatePreferences({
-      ...preferences,
+    await updatePreferences({
       goals: goals.filter((goal) => goal.id !== id),
     });
   };
@@ -404,6 +425,7 @@ function ProfileDashboard({
   // Interest functionality
 
   const openInterests = () => {
+    setPreferenceError("");
     setSelectedInterests([...interests]);
     setModal("interests");
   };
@@ -416,11 +438,8 @@ function ProfileDashboard({
     );
   };
 
-  const saveInterests = () => {
-    updatePreferences({
-      ...preferences,
-      interests: selectedInterests,
-    });
+  const saveInterests = async () => {
+    if (!(await updatePreferences({ interests: selectedInterests }))) return;
 
     setModal(null);
   };
@@ -440,6 +459,8 @@ function ProfileDashboard({
 
     if (!name) return;
 
+    if (saveLock.current) return;
+    saveLock.current = true;
     setSavingProfile(true);
     setProfileError("");
 
@@ -452,16 +473,16 @@ function ProfileDashboard({
       }
 
       if (onUpdateProfile) {
-        await onUpdateProfile({ name });
+        const saved = await onUpdateProfile({ name });
+        if (saved?.name !== name) throw new Error("Server did not confirm the name update.");
       }
 
       setProfileName(name);
       setModal(null);
-    } catch {
-      setProfileError(
-        "Unable to update your profile. Please try again."
-      );
+    } catch (error) {
+      setProfileError(error.message || "Unable to update your profile.");
     } finally {
+      saveLock.current = false;
       setSavingProfile(false);
     }
   };
@@ -492,6 +513,7 @@ function ProfileDashboard({
           type="button"
           className="cc-profile-account"
           onClick={openProfile}
+          disabled={!onUpdateProfile || savingProfile}
           aria-label="Edit profile"
         >
 
@@ -501,7 +523,7 @@ function ProfileDashboard({
 
           <div className="cc-profile-account-info">
             <strong>{profileName}</strong>
-            <span>Edit Profile</span>
+            <span>{user ? "Account" : "Guest mode"}</span>
           </div>
 
           <FiEdit2 size={15} />
@@ -610,93 +632,7 @@ function ProfileDashboard({
 
             <div className="cc-profile-chart">
 
-              <ResponsiveContainer
-                width="100%"
-                height="100%"
-              >
-
-                <AreaChart
-                  data={chartData}
-                  margin={{
-                    top: 10,
-                    right: 10,
-                    left: -22,
-                    bottom: 0,
-                  }}
-                >
-
-                  <defs>
-                    <linearGradient
-                      id="profileMoodGradient"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="0%"
-                        stopColor="#0aa497"
-                        stopOpacity={0.28}
-                      />
-                      <stop
-                        offset="100%"
-                        stopColor="#0aa497"
-                        stopOpacity={0.02}
-                      />
-                    </linearGradient>
-                  </defs>
-
-                  <CartesianGrid
-                    stroke="#e4eee9"
-                    strokeDasharray="4 4"
-                    vertical={false}
-                  />
-
-                  <XAxis
-                    dataKey="day"
-                    tick={{ fontSize: 11 }}
-                    tickLine={false}
-                    axisLine={false}
-                    minTickGap={20}
-                  />
-
-                  <YAxis
-                    domain={[1, 10]}
-                    ticks={[1, 3, 5, 7, 10]}
-                    tick={{ fontSize: 11 }}
-                    tickLine={false}
-                    axisLine={false}
-                  />
-
-                  <Tooltip
-                    formatter={(value) => [
-                      `${value}/10`,
-                      "Average mood rating",
-                    ]}
-                    labelFormatter={(_, payload) =>
-                      payload?.[0]?.payload?.fullDate || ""
-                    }
-                  />
-
-                  <Area
-                    type="linear"
-                    dataKey="rating"
-                    stroke="#008578"
-                    strokeWidth={2.5}
-                    fill="url(#profileMoodGradient)"
-                    connectNulls={false}
-                    dot={{
-                      r: 3,
-                      fill: "#ffffff",
-                      stroke: "#008578",
-                      strokeWidth: 2,
-                    }}
-                    activeDot={{ r: 5 }}
-                  />
-
-                </AreaChart>
-
-              </ResponsiveContainer>
+              <MoodChart data={chartData} />
 
             </div>
 
@@ -704,7 +640,7 @@ function ProfileDashboard({
 
             <div className="cc-profile-empty cc-profile-mood-empty">
               <h3>Every journey starts somewhere.</h3>
-              <p>Your mood ratings will appear here when recorded.</p>
+              <p>No emotional check-ins recorded in this date range.</p>
             </div>
 
           )}
@@ -712,6 +648,12 @@ function ProfileDashboard({
         </article>
 
 
+      <article className="cc-profile-card cc-profile-session-card">
+        <div className="cc-profile-card-heading"><h2><FiCheckCircle /> Completed Wellness Journeys</h2><strong>{sessions.length}</strong></div>
+        {sessions.length ? <div className="cc-profile-activity-list">{sessions.slice(0, 3).map((session, index) => <div className="cc-profile-activity" key={session._id || index}><div className="cc-profile-activity-info"><h3>{session.mood || "Wellness journey"}</h3><span>{formatDate(session.completedAt)} · {({ worse: "Worse", same: "About the Same", better: "Better", "much-better": "Much Better" })[session.feeling] || "Reflection skipped"}</span></div><FiCheckCircle className="cc-profile-completed-icon" /></div>)}</div> : <p>No saved wellness journeys yet.</p>}
+      </article>
+      {preferenceError && !modal && <p role="alert" className="cc-profile-error">{preferenceError}</p>}
+      {savingProfile && !modal && <p role="status">Saving changes…</p>}
       {/* Goals and Recent Activities */}
       <section className="cc-profile-middle-grid">
         {/* Personal Goals */}
@@ -729,6 +671,7 @@ function ProfileDashboard({
               type="button"
               className="cc-profile-text-button"
               onClick={openAddGoal}
+                    disabled={savingProfile}
             >
               <FiPlus />
               Add Goal
@@ -765,6 +708,7 @@ function ProfileDashboard({
                     type="checkbox"
                     checked={goal.completed}
                     onChange={() => toggleGoal(goal.id)}
+                    disabled={savingProfile}
                     aria-label={`Complete ${goal.title}`}
                   />
 
@@ -779,6 +723,7 @@ function ProfileDashboard({
                     className="cc-profile-icon-button"
                     aria-label={`Edit ${goal.title}`}
                     onClick={() => openEditGoal(goal)}
+                    disabled={savingProfile}
                   >
                     <FiEdit2 />
                   </button>
@@ -788,6 +733,7 @@ function ProfileDashboard({
                     className="cc-profile-icon-button delete"
                     aria-label={`Delete ${goal.title}`}
                     onClick={() => deleteGoal(goal.id)}
+                    disabled={savingProfile}
                   >
                     <FiTrash2 />
                   </button>
@@ -853,7 +799,7 @@ function ProfileDashboard({
                   <div className="cc-profile-activity-info">
 
                     <h3>
-                      {activity.name || activity.title}
+                      {activity.activity || activity.name || activity.title}
                     </h3>
 
                     <span>
@@ -921,6 +867,7 @@ function ProfileDashboard({
               type="button"
               className="cc-profile-text-button"
               onClick={openInterests}
+                disabled={savingProfile}
             >
               <FiEdit2 />
               Edit Interests
@@ -960,6 +907,7 @@ function ProfileDashboard({
                 type="button"
                 className="cc-profile-outline"
                 onClick={openInterests}
+                disabled={savingProfile}
               >
                 <FiPlus />
                 Add Interests
@@ -1065,6 +1013,7 @@ function ProfileDashboard({
               <FiX />
             </button>
 
+            {modal !== "profile" && preferenceError && <p role="alert" className="cc-profile-error">{preferenceError}</p>}
             {/* Add or Edit Goal */}
 
             {modal === "goal" && (
@@ -1093,6 +1042,7 @@ function ProfileDashboard({
                   onChange={(event) =>
                     setGoalInput(event.target.value)
                   }
+                    disabled={savingProfile}
                   maxLength={100}
                   required
                   autoFocus
@@ -1104,6 +1054,7 @@ function ProfileDashboard({
                     type="button"
                     className="cc-profile-outline"
                     onClick={() => setModal(null)}
+                    disabled={savingProfile}
                   >
                     Cancel
                   </button>
@@ -1111,9 +1062,9 @@ function ProfileDashboard({
                   <button
                     type="submit"
                     className="cc-profile-primary"
-                    disabled={!goalInput.trim()}
+                    disabled={savingProfile || !goalInput.trim()}
                   >
-                    Save Goal
+                    {savingProfile ? "Saving…" : "Save Goal"}
                     <FiCheckCircle />
                   </button>
 
@@ -1145,6 +1096,7 @@ function ProfileDashboard({
                     <button
                       type="button"
                       key={interest}
+                      disabled={savingProfile}
                       className={`cc-profile-interest-option ${
                         selectedInterests.includes(interest)
                           ? "selected"
@@ -1176,6 +1128,7 @@ function ProfileDashboard({
                     type="button"
                     className="cc-profile-outline"
                     onClick={() => setModal(null)}
+                    disabled={savingProfile}
                   >
                     Cancel
                   </button>
@@ -1184,8 +1137,9 @@ function ProfileDashboard({
                     type="button"
                     className="cc-profile-primary"
                     onClick={saveInterests}
+                    disabled={savingProfile}
                   >
-                    Save Interests
+                    {savingProfile ? "Saving…" : "Save Interests"}
                     <FiCheckCircle />
                   </button>
 
@@ -1220,7 +1174,8 @@ function ProfileDashboard({
                   onChange={(event) =>
                     setDraftName(event.target.value)
                   }
-                  maxLength={60}
+                    disabled={savingProfile}
+                  maxLength={80}
                   required
                   autoFocus
                 />
@@ -1254,13 +1209,13 @@ function ProfileDashboard({
                 <div className="cc-profile-modal-actions">
 
                   <button
-                    type="button"
-                    className="cc-profile-outline"
-                    disabled={savingProfile}
-                    onClick={() => setModal(null)}
-                  >
-                    Cancel
-                  </button>
+  type="button"
+  className="cc-profile-outline"
+  disabled={savingProfile}
+  onClick={() => setModal(null)}
+>
+  Cancel
+</button>
 
                   <button
                     type="submit"

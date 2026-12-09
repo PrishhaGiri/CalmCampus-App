@@ -7388,7 +7388,7 @@ a.cc-sidebar-link:hover {
 
 /* Keep the page compact on laptops */
 
-@media (min-width: 780-px) and (max-height: 800px) {
+@media (min-width: 780px) and (max-height: 800px)  {
   .cc-nature-walk-banner {
     height: 230px;
   }
@@ -13735,7 +13735,7 @@ a.cc-sidebar-link:hover {
       rgba(229, 244, 235, 0.7) 60%,
       rgba(229, 244, 235, 0.05) 100%
     ),
-    url("/images/profile-banner.jpg") center right / cover;
+    url("./assets/botanical.jpg") center right / cover;
 }
 
 .cc-profile-banner-content {
@@ -14989,4 +14989,88 @@ a.cc-sidebar-link:hover {
     font-size: 12px;
   }
 }
+/* Coffee Break completion button */
+.cc-coffee-complete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 24px auto 0;
+  padding: 12px 28px;
+
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .cc-coffee-complete-btn {
+    width: fit-content;
+    max-width: 100%;
+    padding: 12px 20px;
+    margin: 20px auto 0;
+  }
+}
+/* Coffee Break completion button */
+.cc-coffee-page > .cc-coffee-complete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 8px;
+
+  width: fit-content !important;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 28px auto 0;
+  padding: 12px 28px;
+
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .cc-coffee-page > .cc-coffee-complete-btn {
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+/* Dance page — Back button positioning */
+
+.cc-dance-new-page {
+  position: relative;
+}
+
+.cc-dance-new-page .cc-dance-new-back {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: auto;
+  margin: 0;
+  width: fit-content;
+  z-index: 5;
+}
+
+.cc-dance-new-heading {
+  padding-top: 55px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .cc-dance-new-page .cc-dance-new-back {
+    top: 16px;
+    left: 12px;
+  }
+
+  .cc-dance-new-heading {
+    padding-top: 50px;
+  }
+}

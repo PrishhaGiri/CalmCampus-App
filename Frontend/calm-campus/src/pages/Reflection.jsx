@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -7,6 +7,8 @@ import {
   FiArrowLeft,
   FiCheckCircle,
 } from "react-icons/fi";
+
+import { saveSession } from "../services/session";
 
 import "./Reflection.css";
 
@@ -25,24 +27,66 @@ function Reflection() {
   const activities = location.state?.activities || [];
 
   const [feeling, setFeeling] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleFinish = () => {
-    navigate("/profile", {
-      replace: true,
-      state: {
-        ...location.state,
-        mood,
-        activities,
+  const savingRef = useRef(false);
+  const completionIdRef = useRef(null);
+
+  // Save the completed wellness session
+
+  const handleFinish = async () => {
+    if (savingRef.current) return;
+
+    savingRef.current = true;
+    setSaving(true);
+    setError("");
+
+    try {
+      if (!completionIdRef.current) {
+        completionIdRef.current = crypto.randomUUID();
+      }
+
+      const result = await saveSession({
+        checkInId: location.state?.checkInId || null,
         feeling: feeling || null,
-        sessionCompleted: true,
-        completedAt: new Date().toISOString(),
-      },
-    });
+        completionId: completionIdRef.current,
+      });
+
+      navigate("/profile", {
+        replace: true,
+        state: {
+          ...location.state,
+
+          mood,
+          activities,
+
+          feeling: result.saved
+            ? result.session.feeling
+            : feeling || null,
+
+          sessionCompleted: true,
+
+          sessionId: result.session?._id || null,
+
+          completedAt:
+            result.session?.completedAt ||
+            new Date().toISOString(),
+        },
+      });
+    } catch (err) {
+      setError(
+        err.message ||
+          "Unable to save your journey. Please try again."
+      );
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
+    }
   };
 
   return (
     <main className="cc-reflect-final-page">
-
       <div className="cc-reflect-final-container">
 
         {/* Back Button */}
@@ -50,9 +94,12 @@ function Reflection() {
         <button
           type="button"
           className="cc-reflect-final-back"
-          onClick={() => navigate("/kindness-ripple", {
-            state: location.state,
-          })}
+          disabled={saving}
+          onClick={() =>
+            navigate("/kindness-ripple", {
+              state: location.state,
+            })
+          }
         >
           <FiArrowLeft />
           Back
@@ -163,6 +210,7 @@ function Reflection() {
                       : ""
                   }`}
                   aria-pressed={feeling === item.id}
+                  disabled={saving}
                   onClick={() =>
                     setFeeling(
                       feeling === item.id ? "" : item.id
@@ -198,19 +246,50 @@ function Reflection() {
 
           {/* Completion Status */}
 
-          <div className="cc-reflect-final-status">
+          <div
+            className="cc-reflect-final-status"
+            role="status"
+            aria-live="polite"
+          >
             <FiCheckCircle />
-            <span>Wellness session completed</span>
+
+            <span>
+              {saving
+                ? "Saving your wellness session"
+                : "Wellness journey complete"}
+            </span>
           </div>
 
-          {/* Navigate to Profile */}
+          {/* Save Error Message */}
+
+          {error && (
+            <p
+              role="alert"
+              style={{
+                color: "#b42318",
+                fontSize: "14px",
+                textAlign: "center",
+                lineHeight: "1.5",
+                margin: "10px 0",
+              }}
+            >
+              {error}
+            </p>
+          )}
+
+          {/* Save Session and Navigate to Profile */}
 
           <button
             type="button"
             className="cc-reflect-final-finish"
             onClick={handleFinish}
+            disabled={saving}
+            aria-busy={saving}
           >
-            View My Journey
+            {saving
+              ? "Saving your journey..."
+              : "View My Journey"}
+
             <FiArrowRight />
           </button>
 
@@ -219,9 +298,7 @@ function Reflection() {
           </p>
 
         </section>
-
       </div>
-
     </main>
   );
 }
